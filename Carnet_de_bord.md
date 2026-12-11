@@ -1,0 +1,30 @@
+# Carnet de bord – Exercice TwinHypervisor
+
+## Matériel utilisé
+Ordinateur fixe :
+- Processeur : i9 14900k
+- Ram : 64Go DDR5
+- OS : Windows 11
+- GPU : RTX5080 (même si celui-ci devrait ne pas être utilisé durant ce projet)
+
+Python 3.13.5, venv
+Pour l'instant la libraire IfcOpenShell 0.9.0
+
+En LLM local je pense que j'utiliserai Ollama, avec sûrement qwen3:8b
+
+## 11/12/2026 (vendredi)
+11h-11h30 entretien
+16h reception des fichiers et premier aperçu des fichiers
+17h lecture des papier
+19h30 création du github, rédaction du carnet de bord et début du M1
+~21h, j'ai affiché les différents espaces du fichier IFC et l'étage dans lequel ils se trouvent. J'ai remarqué qu'il n'y avait qu'un seul escalier, or j'avais précédemment utilisé un visionneur pour voir visuellement l'environnement et j'avais repéré 2 escaliers. J'ai alors regardé plus en détail et j'ai remarqué que l'espace de LongName 'Room' a dans son PSET 'OmniClass Table 13 Category': '13-85 21 11: Stairway'. J'ai donc ajouté le document 'omniclass table 13.pdf' dans doc_utilitaire, qui me permet d'avoir la liste de chaque catégorie. Les LongName étant entrés manuellement, je ferais mieux d'aussi afficher le PSET.
+24h Je m'arrête pour ce soir, j'ai commencé à réaliser la sortie de geometry.json et ai pour l'instant fait  la partie sur les niveaux et les espaces
+
+globalement ce que j'ai appris pour l'isntant c'est surtout comment "lire" les fichiers IFC, les différentes informations importantes pour les differents types d'element et comment retrouver les informations qui nous interessent, comment récuperer la géométries des différents éléments.
+
+## Déclaration d'usage de l'IA
+J'utilise un assistant IA, plus précisement Claude Code afin de mieux comprendre les problématiques, les structures et le fonctionnement de certains concepts que je ne maîtrise pas encore, notamment ceux liés au format IFC que je découvre dans le cadre de cet exercice.
+
+J'ai défini les objectifs à partir de l'énoncé et des schémas imposés, choisi les méthodes et les bibliothèques, et pris les décisions de modélisation. Une partie du code a été générée avec l'assistant, puis relue, testée, modifié et vérifiée par moi. Je m'assure de comprendre chaque partie du code afin de pouvoir l'expliquer et la modifier lors de l'entretien.
+
+Je changerai ce passage en fonction de l'évolution du projet si cela venait à changer.
