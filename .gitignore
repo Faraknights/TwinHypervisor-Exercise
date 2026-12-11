@@ -1,0 +1,9 @@
+.DS_Store
+~$*
+
+__pycache__/
+articles/
+Exercice_enonce.pdf
+Exercice_enonce.docx
+
+.venv/
