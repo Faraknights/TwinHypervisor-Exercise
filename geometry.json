@@ -270,9 +270,9 @@
           -8.809
         ]
       ],
-      "surface_m2": 0.0,
+      "surface_m2": 6.889,
       "hauteur_m": 2.881,
-      "occupable": false
+      "occupable": true
     },
     {
       "globalId": "0BTBFw6f90Nfh9rP1dlXre",
@@ -662,9 +662,9 @@
           -11.55
         ]
       ],
-      "surface_m2": 0.0,
+      "surface_m2": 6.889,
       "hauteur_m": 2.881,
-      "occupable": false
+      "occupable": true
     },
     {
       "globalId": "0BTBFw6f90Nfh9rP1dl_3C",
@@ -967,7 +967,347 @@
       "occupable": true
     }
   ],
-  "portes": [],
-  "liaisons": [],
-  "anomalies": []
+  "portes": [
+    {
+      "globalId": "1hOSvn6df7F8_7GcBWlRGQ",
+      "largeur_m": 1.25,
+      "espaces": [
+        "0BTBFw6f90Nfh9rP1dlXrr"
+      ],
+      "sortie": true,
+      "centre_xy": [
+        8.591,
+        -16.178
+      ],
+      "distance_sortie_m": 8.354
+    },
+    {
+      "globalId": "1hOSvn6df7F8_7GcBWlRH8",
+      "largeur_m": 1.25,
+      "espaces": [
+        "0BTBFw6f90Nfh9rP1dl_3Q"
+      ],
+      "sortie": true,
+      "centre_xy": [
+        0.209,
+        -1.622
+      ],
+      "distance_sortie_m": 8.354
+    },
+    {
+      "globalId": "1hOSvn6df7F8_7GcBWlS8Z",
+      "largeur_m": 0.762,
+      "espaces": [
+        "0BTBFw6f90Nfh9rP1dlXrr",
+        "0BTBFw6f90Nfh9rP1dlXru"
+      ],
+      "sortie": false,
+      "centre_xy": [
+        6.288,
+        -9.672
+      ],
+      "distance_sortie_m": null
+    },
+    {
+      "globalId": "1hOSvn6df7F8_7GcBWlS9F",
+      "largeur_m": 0.762,
+      "espaces": [
+        "0BTBFw6f90Nfh9rP1dl_3P",
+        "0BTBFw6f90Nfh9rP1dl_3Q"
+      ],
+      "sortie": false,
+      "centre_xy": [
+        2.512,
+        -8.13
+      ],
+      "distance_sortie_m": null
+    },
+    {
+      "globalId": "1hOSvn6df7F8_7GcBWlSFK",
+      "largeur_m": 0.864,
+      "espaces": [
+        "0BTBFw6f90Nfh9rP1dl_39",
+        "0BTBFw6f90Nfh9rP1dl_3G"
+      ],
+      "sortie": false,
+      "centre_xy": [
+        1.915,
+        -6.188
+      ],
+      "distance_sortie_m": null
+    },
+    {
+      "globalId": "1hOSvn6df7F8_7GcBWlSDm",
+      "largeur_m": 0.864,
+      "espaces": [
+        "0BTBFw6f90Nfh9rP1dlXrb",
+        "0BTBFw6f90Nfh9rP1dlXri"
+      ],
+      "sortie": false,
+      "centre_xy": [
+        6.889,
+        -11.612
+      ],
+      "distance_sortie_m": null
+    },
+    {
+      "globalId": "2OBrcmyk58NupXoVOHUuXp",
+      "largeur_m": 0.864,
+      "espaces": [
+        "0BTBFw6f90Nfh9rP1dl_3A",
+        "0BTBFw6f90Nfh9rP1dl_3G"
+      ],
+      "sortie": false,
+      "centre_xy": [
+        1.85,
+        -11.612
+      ],
+      "distance_sortie_m": null
+    },
+    {
+      "globalId": "2OBrcmyk58NupXoVOHUvVV",
+      "largeur_m": 0.864,
+      "espaces": [
+        "0BTBFw6f90Nfh9rP1dlXrc",
+        "0BTBFw6f90Nfh9rP1dlXri"
+      ],
+      "sortie": false,
+      "centre_xy": [
+        6.91,
+        -6.188
+      ],
+      "distance_sortie_m": null
+    },
+    {
+      "globalId": "2OBrcmyk58NupXoVOHUvR4",
+      "largeur_m": 0.864,
+      "espaces": [
+        "0BTBFw6f90Nfh9rP1dl_3C",
+        "0BTBFw6f90Nfh9rP1dl_3G"
+      ],
+      "sortie": false,
+      "centre_xy": [
+        2.444,
+        -9.438
+      ],
+      "distance_sortie_m": null
+    },
+    {
+      "globalId": "2OBrcmyk58NupXoVOHUvPL",
+      "largeur_m": 0.864,
+      "espaces": [
+        "0BTBFw6f90Nfh9rP1dlXre",
+        "0BTBFw6f90Nfh9rP1dlXri"
+      ],
+      "sortie": false,
+      "centre_xy": [
+        6.356,
+        -8.377
+      ],
+      "distance_sortie_m": null
+    },
+    {
+      "globalId": "1s1jVhK8z0pgKYcr9jt781",
+      "largeur_m": 0.813,
+      "espaces": [
+        "0BTBFw6f90Nfh9rP1dl_CZ"
+      ],
+      "sortie": true,
+      "centre_xy": [
+        3.041,
+        -0.208
+      ],
+      "distance_sortie_m": 7.17
+    },
+    {
+      "globalId": "1s1jVhK8z0pgKYcr9jt7AB",
+      "largeur_m": 0.813,
+      "espaces": [
+        "0BTBFw6f90Nfh9rP1dlXr2"
+      ],
+      "sortie": true,
+      "centre_xy": [
+        5.758,
+        -17.592
+      ],
+      "distance_sortie_m": 7.17
+    },
+    {
+      "globalId": "1aj$VJZFn2TxepZUBcKp$i",
+      "largeur_m": 0.762,
+      "espaces": [
+        "0BTBFw6f90Nfh9rP1dl_3C",
+        "2gRXFgjRn2HPE$YoDLX3FC"
+      ],
+      "sortie": false,
+      "centre_xy": [
+        2.907,
+        -10.032
+      ],
+      "distance_sortie_m": null
+    },
+    {
+      "globalId": "1aj$VJZFn2TxepZUBcKpac",
+      "largeur_m": 0.762,
+      "espaces": [
+        "0BTBFw6f90Nfh9rP1dlXre",
+        "2gRXFgjRn2HPE$YoDLX3FV"
+      ],
+      "sortie": false,
+      "centre_xy": [
+        5.912,
+        -7.783
+      ],
+      "distance_sortie_m": null
+    }
+  ],
+  "liaisons": [
+    {
+      "de": "0BTBFw6f90Nfh9rP1dlXrr",
+      "vers": "0BTBFw6f90Nfh9rP1dlXru",
+      "type": "porte",
+      "distance_de_vers_m": 7.974,
+      "distance_vers_de_m": 2.161
+    },
+    {
+      "de": "0BTBFw6f90Nfh9rP1dl_3P",
+      "vers": "0BTBFw6f90Nfh9rP1dl_3Q",
+      "type": "porte",
+      "distance_de_vers_m": 2.16,
+      "distance_vers_de_m": 7.976
+    },
+    {
+      "de": "0BTBFw6f90Nfh9rP1dl_39",
+      "vers": "0BTBFw6f90Nfh9rP1dl_3G",
+      "type": "porte",
+      "distance_de_vers_m": 6.122,
+      "distance_vers_de_m": 5.597
+    },
+    {
+      "de": "0BTBFw6f90Nfh9rP1dlXrb",
+      "vers": "0BTBFw6f90Nfh9rP1dlXri",
+      "type": "porte",
+      "distance_de_vers_m": 6.123,
+      "distance_vers_de_m": 5.596
+    },
+    {
+      "de": "0BTBFw6f90Nfh9rP1dl_3A",
+      "vers": "0BTBFw6f90Nfh9rP1dl_3G",
+      "type": "porte",
+      "distance_de_vers_m": 6.146,
+      "distance_vers_de_m": 5.327
+    },
+    {
+      "de": "0BTBFw6f90Nfh9rP1dlXrc",
+      "vers": "0BTBFw6f90Nfh9rP1dlXri",
+      "type": "porte",
+      "distance_de_vers_m": 6.131,
+      "distance_vers_de_m": 5.323
+    },
+    {
+      "de": "0BTBFw6f90Nfh9rP1dl_3C",
+      "vers": "0BTBFw6f90Nfh9rP1dl_3G",
+      "type": "porte",
+      "distance_de_vers_m": 3.003,
+      "distance_vers_de_m": 3.327
+    },
+    {
+      "de": "0BTBFw6f90Nfh9rP1dlXre",
+      "vers": "0BTBFw6f90Nfh9rP1dlXri",
+      "type": "porte",
+      "distance_de_vers_m": 2.99,
+      "distance_vers_de_m": 3.312
+    },
+    {
+      "de": "0BTBFw6f90Nfh9rP1dl_3C",
+      "vers": "2gRXFgjRn2HPE$YoDLX3FC",
+      "type": "porte",
+      "distance_de_vers_m": 3.316,
+      "distance_vers_de_m": 1.449
+    },
+    {
+      "de": "0BTBFw6f90Nfh9rP1dlXre",
+      "vers": "2gRXFgjRn2HPE$YoDLX3FV",
+      "type": "porte",
+      "distance_de_vers_m": 3.308,
+      "distance_vers_de_m": 1.474
+    },
+    {
+      "de": "0BTBFw6f90Nfh9rP1dlXr$",
+      "vers": "0BTBFw6f90Nfh9rP1dlXr2",
+      "type": "ouverture",
+      "distance_de_vers_m": 3.665,
+      "distance_vers_de_m": 5.594
+    },
+    {
+      "de": "0BTBFw6f90Nfh9rP1dlXr2",
+      "vers": "0BTBFw6f90Nfh9rP1dlXrr",
+      "type": "ouverture",
+      "distance_de_vers_m": 7.143,
+      "distance_vers_de_m": 5.248
+    },
+    {
+      "de": "0BTBFw6f90Nfh9rP1dlXr$",
+      "vers": "0BTBFw6f90Nfh9rP1dlXrr",
+      "type": "ouverture",
+      "distance_de_vers_m": 5.985,
+      "distance_vers_de_m": 5.976
+    },
+    {
+      "de": "0BTBFw6f90Nfh9rP1dlXrr",
+      "vers": "10mjSDZJj9gPS2PrQaxa3z",
+      "type": "escalier",
+      "distance_de_vers_m": 7.134,
+      "distance_vers_de_m": 2.482
+    },
+    {
+      "de": "0BTBFw6f90Nfh9rP1dlXri",
+      "vers": "10mjSDZJj9gPS2PrQaxa3z",
+      "type": "escalier",
+      "distance_de_vers_m": 3.442,
+      "distance_vers_de_m": 2.602
+    },
+    {
+      "de": "0BTBFw6f90Nfh9rP1dl_3S",
+      "vers": "0BTBFw6f90Nfh9rP1dl_CZ",
+      "type": "ouverture",
+      "distance_de_vers_m": 3.665,
+      "distance_vers_de_m": 5.594
+    },
+    {
+      "de": "0BTBFw6f90Nfh9rP1dl_3Q",
+      "vers": "0BTBFw6f90Nfh9rP1dl_CZ",
+      "type": "ouverture",
+      "distance_de_vers_m": 5.248,
+      "distance_vers_de_m": 7.143
+    },
+    {
+      "de": "0BTBFw6f90Nfh9rP1dl_3Q",
+      "vers": "0BTBFw6f90Nfh9rP1dl_3S",
+      "type": "ouverture",
+      "distance_de_vers_m": 5.976,
+      "distance_vers_de_m": 5.985
+    },
+    {
+      "de": "0BTBFw6f90Nfh9rP1dl_3Q",
+      "vers": "10mjSDZJj9gPS2PrQaxa4o",
+      "type": "escalier",
+      "distance_de_vers_m": 7.134,
+      "distance_vers_de_m": 2.482
+    },
+    {
+      "de": "0BTBFw6f90Nfh9rP1dl_3G",
+      "vers": "10mjSDZJj9gPS2PrQaxa4o",
+      "type": "escalier",
+      "distance_de_vers_m": 3.442,
+      "distance_vers_de_m": 2.602
+    }
+  ],
+  "anomalies": [
+    {
+      "element_globalId": "1aj$VJZFn2TxepZUBcKpac",
+      "description": "Les limites de la porte M_Single-Flush:0762 x 2032mm:0762 x 2032mm:204034 donnent les espaces ['A204', 'A201', 'A205'], mais la chaîne mur -> ouverture -> porte et la position de la porte donnent ['A204', 'A205'].",
+      "traitement": "On garde le résultat de la chaîne mur -> ouverture -> porte."
+    }
+  ]
 }

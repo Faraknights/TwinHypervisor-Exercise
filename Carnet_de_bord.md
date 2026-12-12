@@ -22,6 +22,9 @@ En LLM local je pense que j'utiliserai Ollama, avec sûrement qwen3:8b
 
 globalement ce que j'ai appris pour l'isntant c'est surtout comment "lire" les fichiers IFC, les différentes informations importantes pour les differents types d'element et comment retrouver les informations qui nous interessent, comment récuperer la géométries des différents éléments.
 
+## 12/12/2026 (samedi)
+12h De ce que je vois le papier de Pang parle de IFC4, hors le fichier IFC que j'ai est en IFC2x3 donc là où le parametre IfcVirtualElement est obligatoire en IFC4, il ne l'est pas pour ce fichier et je me retrouve donc sans ce paramètre, or je vois que c'est ce qu'utilise Pang pour calculer les liaison OUVERTURE, je vais devoir utiliser les limites virtuelles et vérifier quel espace s'y trouve.
+
 ## Déclaration d'usage de l'IA
 J'utilise un assistant IA, plus précisement Claude Code afin de mieux comprendre les problématiques, les structures et le fonctionnement de certains concepts que je ne maîtrise pas encore, notamment ceux liés au format IFC que je découvre dans le cadre de cet exercice.
 
