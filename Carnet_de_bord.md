@@ -24,6 +24,8 @@ globalement ce que j'ai appris pour l'isntant c'est surtout comment "lire" les f
 
 ## 12/12/2026 (samedi)
 12h De ce que je vois le papier de Pang parle de IFC4, hors le fichier IFC que j'ai est en IFC2x3 donc là où le parametre IfcVirtualElement est obligatoire en IFC4, il ne l'est pas pour ce fichier et je me retrouve donc sans ce paramètre, or je vois que c'est ce qu'utilise Pang pour calculer les liaison OUVERTURE, je vais devoir utiliser les limites virtuelles et vérifier quel espace s'y trouve.
+16h je viens de finir le calcul de distance avec djikstra, et je pense que je suis bon pour le M1.2, je commence le M1.3
+20h fin du M1.3 et du fichier voxels.py, création aussi du fichier main.py et du fichier output/voxels.json. J'ai d'abord essayé geom.tree d'IfcOpenShell pour le lancer de rayons vers les plafonds, mais c'était trop lent (~25s) pour la maquette plus grosse de l'entretien, je l'ai donc refait avec numpy c'est plus rapide. Avec un visualiseur 3D, j'ai repéré des positions dans les murs et d'autres qui passaient par la trémie de l'escalier jusqu'au plafond de l'étage du dessus, que j'ai corrigées.
 
 ## Déclaration d'usage de l'IA
 J'utilise un assistant IA, plus précisement Claude Code afin de mieux comprendre les problématiques, les structures et le fonctionnement de certains concepts que je ne maîtrise pas encore, notamment ceux liés au format IFC que je découvre dans le cadre de cet exercice.

@@ -8,3 +8,6 @@ Exercice_enonce.pdf
 Exercice_enonce.docx
 
 .venv/
+
+visualiser_voxels.py
+output/voxels.html

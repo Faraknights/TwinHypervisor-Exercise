@@ -292,11 +292,19 @@ def get_geometry(m):
 
     return geometry
 
+def run(m, chemin_sortie="geometry.json"):
+    geometry = get_geometry(m)
+
+    with open(chemin_sortie, "w", encoding="utf-8") as f:
+        json.dump(geometry, f, ensure_ascii=False, indent=2)
+
+    return geometry
+
+
 if __name__ == "__main__":
 
     m = ifcopenshell.open(IFC_FILE)
 
     #show_geometry(m)
 
-    with open("geometry.json", "w", encoding="utf-8") as f:
-        json.dump(get_geometry(m), f, ensure_ascii=False, indent=2)
+    run(m)
