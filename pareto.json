@@ -1,0 +1,1417 @@
+{
+  "scenario": "avec jumeau, mu=0, sans jumeau, mu=0, avec jumeau, mu=3, sans jumeau, mu=3",
+  "parametres_algo": {
+    "technologie": "WiFi 2,4 GHz",
+    "PL0_dB": 37.15,
+    "pertes_dB_par_cm": {
+      "porte_bois": 0.23,
+      "placo": 0.32,
+      "mur_beton": 0.18,
+      "mur_porteur": 0.22
+    },
+    "E_TX_dBm": 20.0,
+    "S_RX_dBm": -65.0,
+    "alpha": 1.0,
+    "beta": 1.0,
+    "mu": [
+      0,
+      3
+    ],
+    "N_it": 300,
+    "N_pop": 40,
+    "N_mu": 160,
+    "gamma_m": 2.0,
+    "N_max": 10,
+    "X_sigma": "omis (perte moyenne)",
+    "graine": 0
+  },
+  "temps_cpu_s": 56.3,
+  "temps_cpu_s_par_scenario": {
+    "avec jumeau, mu=0": 17.7,
+    "sans jumeau, mu=0": 17.4,
+    "avec jumeau, mu=3": 11.0,
+    "sans jumeau, mu=3": 10.2
+  },
+  "front": [
+    {
+      "scenario": "avec jumeau, mu=0",
+      "n_equipements": 1,
+      "couverture": 0.4069,
+      "qualite_lien_moyenne_dBm": -57.35,
+      "connectivite": 0,
+      "f_obj_optimisation": 3880.8,
+      "positions_m": [
+        [
+          1.725,
+          -14.075,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "avec jumeau, mu=0",
+      "n_equipements": 2,
+      "couverture": 0.7624,
+      "qualite_lien_moyenne_dBm": -48.72,
+      "connectivite": 0,
+      "f_obj_optimisation": 7450.1,
+      "positions_m": [
+        [
+          6.725,
+          -3.575,
+          2.375
+        ],
+        [
+          1.725,
+          -14.075,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "avec jumeau, mu=0",
+      "n_equipements": 3,
+      "couverture": 0.8739,
+      "qualite_lien_moyenne_dBm": -44.27,
+      "connectivite": 0,
+      "f_obj_optimisation": 8729.8,
+      "positions_m": [
+        [
+          7.225,
+          -11.575,
+          2.375
+        ],
+        [
+          6.225,
+          -15.075,
+          5.375
+        ],
+        [
+          2.225,
+          -3.575,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "avec jumeau, mu=0",
+      "n_equipements": 4,
+      "couverture": 0.9056,
+      "qualite_lien_moyenne_dBm": -38.22,
+      "connectivite": 0,
+      "f_obj_optimisation": 9533.8,
+      "positions_m": [
+        [
+          3.225,
+          -14.575,
+          2.375
+        ],
+        [
+          5.225,
+          -3.075,
+          2.375
+        ],
+        [
+          6.225,
+          -15.075,
+          5.375
+        ],
+        [
+          2.225,
+          -3.575,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "avec jumeau, mu=0",
+      "n_equipements": 5,
+      "couverture": 0.9238,
+      "qualite_lien_moyenne_dBm": -35.34,
+      "connectivite": 0,
+      "f_obj_optimisation": 9940.6,
+      "positions_m": [
+        [
+          6.225,
+          -12.075,
+          2.375
+        ],
+        [
+          5.225,
+          -3.075,
+          2.375
+        ],
+        [
+          6.225,
+          -15.575,
+          5.375
+        ],
+        [
+          3.225,
+          -13.575,
+          5.375
+        ],
+        [
+          2.225,
+          -3.575,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "avec jumeau, mu=0",
+      "n_equipements": 6,
+      "couverture": 0.9338,
+      "qualite_lien_moyenne_dBm": -32.87,
+      "connectivite": 0,
+      "f_obj_optimisation": 10245.4,
+      "positions_m": [
+        [
+          6.225,
+          -12.575,
+          2.375
+        ],
+        [
+          2.725,
+          -4.575,
+          2.375
+        ],
+        [
+          6.225,
+          -15.075,
+          5.375
+        ],
+        [
+          3.225,
+          -13.575,
+          5.375
+        ],
+        [
+          6.225,
+          -3.575,
+          5.375
+        ],
+        [
+          2.225,
+          -3.075,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "avec jumeau, mu=0",
+      "n_equipements": 7,
+      "couverture": 0.9475,
+      "qualite_lien_moyenne_dBm": -31.85,
+      "connectivite": 0,
+      "f_obj_optimisation": 10446.2,
+      "positions_m": [
+        [
+          6.225,
+          -12.075,
+          2.375
+        ],
+        [
+          3.725,
+          -5.075,
+          2.375
+        ],
+        [
+          2.725,
+          -15.075,
+          5.375
+        ],
+        [
+          6.225,
+          -15.075,
+          5.375
+        ],
+        [
+          1.725,
+          -9.075,
+          5.375
+        ],
+        [
+          6.225,
+          -3.575,
+          5.375
+        ],
+        [
+          2.725,
+          -3.075,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "avec jumeau, mu=0",
+      "n_equipements": 8,
+      "couverture": 0.9535,
+      "qualite_lien_moyenne_dBm": -30.74,
+      "connectivite": 0,
+      "f_obj_optimisation": 10594.8,
+      "positions_m": [
+        [
+          6.225,
+          -12.075,
+          2.375
+        ],
+        [
+          3.225,
+          -5.075,
+          2.375
+        ],
+        [
+          6.225,
+          -15.075,
+          5.375
+        ],
+        [
+          2.725,
+          -14.575,
+          5.375
+        ],
+        [
+          1.725,
+          -9.075,
+          5.375
+        ],
+        [
+          7.225,
+          -9.075,
+          5.375
+        ],
+        [
+          2.725,
+          -3.075,
+          5.375
+        ],
+        [
+          6.225,
+          -3.075,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "avec jumeau, mu=0",
+      "n_equipements": 9,
+      "couverture": 0.957,
+      "qualite_lien_moyenne_dBm": -29.56,
+      "connectivite": 0,
+      "f_obj_optimisation": 10730.7,
+      "positions_m": [
+        [
+          6.225,
+          -12.075,
+          2.375
+        ],
+        [
+          1.725,
+          -5.075,
+          2.375
+        ],
+        [
+          5.225,
+          -4.075,
+          2.375
+        ],
+        [
+          6.225,
+          -15.575,
+          5.375
+        ],
+        [
+          2.725,
+          -14.575,
+          5.375
+        ],
+        [
+          1.725,
+          -9.075,
+          5.375
+        ],
+        [
+          7.225,
+          -9.075,
+          5.375
+        ],
+        [
+          2.725,
+          -3.075,
+          5.375
+        ],
+        [
+          6.225,
+          -3.075,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "avec jumeau, mu=0",
+      "n_equipements": 10,
+      "couverture": 0.9629,
+      "qualite_lien_moyenne_dBm": -28.97,
+      "connectivite": 1,
+      "f_obj_optimisation": 10830.2,
+      "positions_m": [
+        [
+          6.225,
+          -12.075,
+          2.375
+        ],
+        [
+          1.725,
+          -5.075,
+          2.375
+        ],
+        [
+          5.725,
+          -3.075,
+          2.375
+        ],
+        [
+          6.225,
+          -15.075,
+          5.375
+        ],
+        [
+          2.225,
+          -14.075,
+          5.375
+        ],
+        [
+          7.225,
+          -9.575,
+          5.375
+        ],
+        [
+          3.725,
+          -9.075,
+          5.375
+        ],
+        [
+          1.725,
+          -8.075,
+          5.375
+        ],
+        [
+          6.225,
+          -4.075,
+          5.375
+        ],
+        [
+          2.225,
+          -3.075,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "sans jumeau, mu=0",
+      "n_equipements": 1,
+      "couverture": 0.3165,
+      "qualite_lien_moyenne_dBm": -56.03,
+      "connectivite": 0,
+      "f_obj_optimisation": 3085.4,
+      "positions_m": [
+        [
+          2.225,
+          -14.575,
+          2.375
+        ]
+      ]
+    },
+    {
+      "scenario": "sans jumeau, mu=0",
+      "n_equipements": 2,
+      "couverture": 0.6239,
+      "qualite_lien_moyenne_dBm": -47.41,
+      "connectivite": 0,
+      "f_obj_optimisation": 6083.4,
+      "positions_m": [
+        [
+          2.225,
+          -14.575,
+          2.375
+        ],
+        [
+          6.225,
+          -3.575,
+          2.375
+        ]
+      ]
+    },
+    {
+      "scenario": "sans jumeau, mu=0",
+      "n_equipements": 3,
+      "couverture": 0.812,
+      "qualite_lien_moyenne_dBm": -42.81,
+      "connectivite": 0,
+      "f_obj_optimisation": 7943.8,
+      "positions_m": [
+        [
+          2.225,
+          -14.575,
+          2.375
+        ],
+        [
+          2.725,
+          -4.575,
+          2.375
+        ],
+        [
+          7.225,
+          -9.575,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "sans jumeau, mu=0",
+      "n_equipements": 4,
+      "couverture": 0.8997,
+      "qualite_lien_moyenne_dBm": -40.0,
+      "connectivite": 0,
+      "f_obj_optimisation": 9035.4,
+      "positions_m": [
+        [
+          2.225,
+          -14.575,
+          2.375
+        ],
+        [
+          5.225,
+          -4.075,
+          2.375
+        ],
+        [
+          7.225,
+          -9.575,
+          5.375
+        ],
+        [
+          1.725,
+          -6.575,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "sans jumeau, mu=0",
+      "n_equipements": 5,
+      "couverture": 0.9175,
+      "qualite_lien_moyenne_dBm": -35.9,
+      "connectivite": 0,
+      "f_obj_optimisation": 9681.2,
+      "positions_m": [
+        [
+          6.225,
+          -12.575,
+          2.375
+        ],
+        [
+          5.225,
+          -4.075,
+          2.375
+        ],
+        [
+          2.225,
+          -15.075,
+          5.375
+        ],
+        [
+          7.225,
+          -9.075,
+          5.375
+        ],
+        [
+          3.225,
+          -4.075,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "sans jumeau, mu=0",
+      "n_equipements": 6,
+      "couverture": 0.9297,
+      "qualite_lien_moyenne_dBm": -32.54,
+      "connectivite": 0,
+      "f_obj_optimisation": 10190.7,
+      "positions_m": [
+        [
+          6.225,
+          -12.575,
+          2.375
+        ],
+        [
+          2.725,
+          -5.075,
+          2.375
+        ],
+        [
+          6.225,
+          -15.075,
+          5.375
+        ],
+        [
+          2.225,
+          -14.575,
+          5.375
+        ],
+        [
+          6.225,
+          -3.575,
+          5.375
+        ],
+        [
+          2.725,
+          -3.075,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "sans jumeau, mu=0",
+      "n_equipements": 7,
+      "couverture": 0.942,
+      "qualite_lien_moyenne_dBm": -31.58,
+      "connectivite": 0,
+      "f_obj_optimisation": 10383.5,
+      "positions_m": [
+        [
+          6.225,
+          -12.575,
+          2.375
+        ],
+        [
+          2.725,
+          -5.075,
+          2.375
+        ],
+        [
+          6.225,
+          -15.075,
+          5.375
+        ],
+        [
+          2.225,
+          -14.575,
+          5.375
+        ],
+        [
+          1.725,
+          -8.575,
+          5.375
+        ],
+        [
+          6.225,
+          -3.575,
+          5.375
+        ],
+        [
+          2.725,
+          -3.075,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "sans jumeau, mu=0",
+      "n_equipements": 8,
+      "couverture": 0.9525,
+      "qualite_lien_moyenne_dBm": -30.75,
+      "connectivite": 1,
+      "f_obj_optimisation": 10551.7,
+      "positions_m": [
+        [
+          5.725,
+          -12.575,
+          2.375
+        ],
+        [
+          2.725,
+          -5.075,
+          2.375
+        ],
+        [
+          6.225,
+          -15.075,
+          5.375
+        ],
+        [
+          2.225,
+          -14.575,
+          5.375
+        ],
+        [
+          7.225,
+          -9.075,
+          5.375
+        ],
+        [
+          1.725,
+          -8.575,
+          5.375
+        ],
+        [
+          6.225,
+          -3.575,
+          5.375
+        ],
+        [
+          2.725,
+          -3.075,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "sans jumeau, mu=0",
+      "n_equipements": 9,
+      "couverture": 0.9549,
+      "qualite_lien_moyenne_dBm": -29.6,
+      "connectivite": 0,
+      "f_obj_optimisation": 10669.2,
+      "positions_m": [
+        [
+          2.725,
+          -13.575,
+          2.375
+        ],
+        [
+          7.225,
+          -10.575,
+          2.375
+        ],
+        [
+          2.725,
+          -5.075,
+          2.375
+        ],
+        [
+          2.725,
+          -15.075,
+          5.375
+        ],
+        [
+          6.225,
+          -14.575,
+          5.375
+        ],
+        [
+          7.225,
+          -9.075,
+          5.375
+        ],
+        [
+          1.725,
+          -8.575,
+          5.375
+        ],
+        [
+          6.225,
+          -3.575,
+          5.375
+        ],
+        [
+          2.725,
+          -3.075,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "sans jumeau, mu=0",
+      "n_equipements": 10,
+      "couverture": 0.9616,
+      "qualite_lien_moyenne_dBm": -29.0,
+      "connectivite": 1,
+      "f_obj_optimisation": 10794.9,
+      "positions_m": [
+        [
+          2.725,
+          -13.575,
+          2.375
+        ],
+        [
+          7.225,
+          -10.575,
+          2.375
+        ],
+        [
+          2.725,
+          -5.075,
+          2.375
+        ],
+        [
+          2.225,
+          -15.075,
+          5.375
+        ],
+        [
+          6.225,
+          -14.575,
+          5.375
+        ],
+        [
+          1.725,
+          -9.075,
+          5.375
+        ],
+        [
+          7.225,
+          -9.075,
+          5.375
+        ],
+        [
+          3.725,
+          -8.075,
+          5.375
+        ],
+        [
+          6.225,
+          -3.575,
+          5.375
+        ],
+        [
+          2.725,
+          -3.075,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "avec jumeau, mu=3",
+      "n_equipements": 4,
+      "couverture": 0.5752,
+      "qualite_lien_moyenne_dBm": -47.49,
+      "connectivite": 3,
+      "f_obj_optimisation": 6101.1,
+      "positions_m": [
+        [
+          4.725,
+          -13.075,
+          2.375
+        ],
+        [
+          6.225,
+          -15.575,
+          5.375
+        ],
+        [
+          1.725,
+          -14.075,
+          5.375
+        ],
+        [
+          7.225,
+          -12.575,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "avec jumeau, mu=3",
+      "n_equipements": 5,
+      "couverture": 0.6557,
+      "qualite_lien_moyenne_dBm": -45.87,
+      "connectivite": 3,
+      "f_obj_optimisation": 6878.8,
+      "positions_m": [
+        [
+          3.725,
+          -13.575,
+          2.375
+        ],
+        [
+          7.725,
+          -12.075,
+          2.375
+        ],
+        [
+          6.225,
+          -15.575,
+          5.375
+        ],
+        [
+          1.725,
+          -14.075,
+          5.375
+        ],
+        [
+          7.225,
+          -12.575,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "avec jumeau, mu=3",
+      "n_equipements": 6,
+      "couverture": 0.7032,
+      "qualite_lien_moyenne_dBm": -43.51,
+      "connectivite": 3,
+      "f_obj_optimisation": 7466.8,
+      "positions_m": [
+        [
+          4.225,
+          -13.575,
+          2.375
+        ],
+        [
+          7.225,
+          -11.075,
+          2.375
+        ],
+        [
+          5.725,
+          -16.075,
+          5.375
+        ],
+        [
+          1.725,
+          -14.075,
+          5.375
+        ],
+        [
+          6.225,
+          -13.075,
+          5.375
+        ],
+        [
+          7.225,
+          -8.075,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "avec jumeau, mu=3",
+      "n_equipements": 7,
+      "couverture": 0.8857,
+      "qualite_lien_moyenne_dBm": -37.4,
+      "connectivite": 3,
+      "f_obj_optimisation": 9453.3,
+      "positions_m": [
+        [
+          7.225,
+          -11.575,
+          2.375
+        ],
+        [
+          6.225,
+          -5.075,
+          2.375
+        ],
+        [
+          5.225,
+          -1.075,
+          2.375
+        ],
+        [
+          5.725,
+          -15.575,
+          5.375
+        ],
+        [
+          5.725,
+          -12.575,
+          5.375
+        ],
+        [
+          7.225,
+          -9.075,
+          5.375
+        ],
+        [
+          5.725,
+          -3.575,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "avec jumeau, mu=3",
+      "n_equipements": 8,
+      "couverture": 0.8875,
+      "qualite_lien_moyenne_dBm": -35.84,
+      "connectivite": 3,
+      "f_obj_optimisation": 9610.1,
+      "positions_m": [
+        [
+          4.225,
+          -14.075,
+          2.375
+        ],
+        [
+          7.725,
+          -12.075,
+          2.375
+        ],
+        [
+          5.725,
+          -5.575,
+          2.375
+        ],
+        [
+          4.725,
+          -1.575,
+          2.375
+        ],
+        [
+          6.225,
+          -15.575,
+          5.375
+        ],
+        [
+          5.725,
+          -12.575,
+          5.375
+        ],
+        [
+          7.225,
+          -9.075,
+          5.375
+        ],
+        [
+          5.725,
+          -3.575,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "avec jumeau, mu=3",
+      "n_equipements": 9,
+      "couverture": 0.9475,
+      "qualite_lien_moyenne_dBm": -33.12,
+      "connectivite": 3,
+      "f_obj_optimisation": 10329.2,
+      "positions_m": [
+        [
+          7.225,
+          -11.575,
+          2.375
+        ],
+        [
+          6.225,
+          -5.575,
+          2.375
+        ],
+        [
+          2.225,
+          -4.075,
+          2.375
+        ],
+        [
+          5.725,
+          -15.575,
+          5.375
+        ],
+        [
+          5.725,
+          -12.575,
+          5.375
+        ],
+        [
+          7.225,
+          -9.075,
+          5.375
+        ],
+        [
+          3.225,
+          -5.575,
+          5.375
+        ],
+        [
+          6.225,
+          -3.075,
+          5.375
+        ],
+        [
+          2.225,
+          -2.075,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "avec jumeau, mu=3",
+      "n_equipements": 10,
+      "couverture": 0.9487,
+      "qualite_lien_moyenne_dBm": -31.72,
+      "connectivite": 3,
+      "f_obj_optimisation": 10466.8,
+      "positions_m": [
+        [
+          4.225,
+          -14.575,
+          2.375
+        ],
+        [
+          7.225,
+          -12.075,
+          2.375
+        ],
+        [
+          6.225,
+          -5.575,
+          2.375
+        ],
+        [
+          2.225,
+          -4.075,
+          2.375
+        ],
+        [
+          5.725,
+          -16.075,
+          5.375
+        ],
+        [
+          6.225,
+          -12.575,
+          5.375
+        ],
+        [
+          7.225,
+          -9.075,
+          5.375
+        ],
+        [
+          3.225,
+          -5.575,
+          5.375
+        ],
+        [
+          6.225,
+          -3.075,
+          5.375
+        ],
+        [
+          1.725,
+          -2.575,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "sans jumeau, mu=3",
+      "n_equipements": 4,
+      "couverture": 0.5597,
+      "qualite_lien_moyenne_dBm": -47.56,
+      "connectivite": 3,
+      "f_obj_optimisation": 5585.4,
+      "positions_m": [
+        [
+          4.725,
+          -13.075,
+          2.375
+        ],
+        [
+          6.225,
+          -15.575,
+          5.375
+        ],
+        [
+          1.725,
+          -14.075,
+          5.375
+        ],
+        [
+          6.225,
+          -12.575,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "sans jumeau, mu=3",
+      "n_equipements": 5,
+      "couverture": 0.6224,
+      "qualite_lien_moyenne_dBm": -46.15,
+      "connectivite": 3,
+      "f_obj_optimisation": 5771.8,
+      "positions_m": [
+        [
+          4.725,
+          -13.575,
+          2.375
+        ],
+        [
+          6.725,
+          -12.075,
+          2.375
+        ],
+        [
+          6.725,
+          -15.075,
+          5.375
+        ],
+        [
+          1.725,
+          -14.075,
+          5.375
+        ],
+        [
+          5.725,
+          -12.575,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "sans jumeau, mu=3",
+      "n_equipements": 6,
+      "couverture": 0.6644,
+      "qualite_lien_moyenne_dBm": -44.65,
+      "connectivite": 3,
+      "f_obj_optimisation": 6832.6,
+      "positions_m": [
+        [
+          4.725,
+          -14.075,
+          2.375
+        ],
+        [
+          2.225,
+          -15.575,
+          5.375
+        ],
+        [
+          6.225,
+          -14.575,
+          5.375
+        ],
+        [
+          1.725,
+          -13.575,
+          5.375
+        ],
+        [
+          1.725,
+          -8.575,
+          5.375
+        ],
+        [
+          1.725,
+          -6.575,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "sans jumeau, mu=3",
+      "n_equipements": 7,
+      "couverture": 0.6876,
+      "qualite_lien_moyenne_dBm": -44.2,
+      "connectivite": 3,
+      "f_obj_optimisation": 6965.2,
+      "positions_m": [
+        [
+          4.725,
+          -13.075,
+          2.375
+        ],
+        [
+          2.225,
+          -16.075,
+          5.375
+        ],
+        [
+          6.225,
+          -15.575,
+          5.375
+        ],
+        [
+          1.725,
+          -13.075,
+          5.375
+        ],
+        [
+          6.725,
+          -12.575,
+          5.375
+        ],
+        [
+          1.725,
+          -8.575,
+          5.375
+        ],
+        [
+          1.725,
+          -6.575,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "sans jumeau, mu=3",
+      "n_equipements": 8,
+      "couverture": 0.9233,
+      "qualite_lien_moyenne_dBm": -34.43,
+      "connectivite": 3,
+      "f_obj_optimisation": 9534.6,
+      "positions_m": [
+        [
+          4.725,
+          -13.075,
+          2.375
+        ],
+        [
+          1.725,
+          -5.575,
+          2.375
+        ],
+        [
+          6.225,
+          -15.075,
+          5.375
+        ],
+        [
+          2.225,
+          -14.575,
+          5.375
+        ],
+        [
+          1.725,
+          -13.575,
+          5.375
+        ],
+        [
+          1.725,
+          -8.575,
+          5.375
+        ],
+        [
+          1.725,
+          -8.075,
+          5.375
+        ],
+        [
+          2.225,
+          -2.575,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "sans jumeau, mu=3",
+      "n_equipements": 9,
+      "couverture": 0.9325,
+      "qualite_lien_moyenne_dBm": -33.87,
+      "connectivite": 3,
+      "f_obj_optimisation": 9796.8,
+      "positions_m": [
+        [
+          4.725,
+          -13.075,
+          2.375
+        ],
+        [
+          1.725,
+          -5.575,
+          2.375
+        ],
+        [
+          6.225,
+          -15.075,
+          5.375
+        ],
+        [
+          2.225,
+          -14.575,
+          5.375
+        ],
+        [
+          1.725,
+          -13.575,
+          5.375
+        ],
+        [
+          1.225,
+          -10.075,
+          5.375
+        ],
+        [
+          1.725,
+          -8.075,
+          5.375
+        ],
+        [
+          2.225,
+          -4.575,
+          5.375
+        ],
+        [
+          2.725,
+          -2.575,
+          5.375
+        ]
+      ]
+    },
+    {
+      "scenario": "sans jumeau, mu=3",
+      "n_equipements": 10,
+      "couverture": 0.9448,
+      "qualite_lien_moyenne_dBm": -32.49,
+      "connectivite": 3,
+      "f_obj_optimisation": 10011.3,
+      "positions_m": [
+        [
+          4.725,
+          -13.075,
+          2.375
+        ],
+        [
+          1.725,
+          -5.075,
+          2.375
+        ],
+        [
+          4.725,
+          -3.075,
+          2.375
+        ],
+        [
+          6.225,
+          -15.075,
+          5.375
+        ],
+        [
+          2.225,
+          -14.575,
+          5.375
+        ],
+        [
+          1.725,
+          -13.575,
+          5.375
+        ],
+        [
+          1.725,
+          -9.575,
+          5.375
+        ],
+        [
+          1.725,
+          -8.075,
+          5.375
+        ],
+        [
+          2.225,
+          -4.575,
+          5.375
+        ],
+        [
+          2.225,
+          -2.575,
+          5.375
+        ]
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import argparse
 
 import ifcopenshell
 
-from twin import geometry, graphe, voxels
+from twin import geometry, graphe, iwcmc, voxels
 
 
 def main():
@@ -11,6 +11,8 @@ def main():
     parser.add_argument("--parametres", default="parametres.json", help="paramètres de l'exercice")
     parser.add_argument("--observations", default="observations.csv", help="scénario d'incendie")
     parser.add_argument("--sortie", default="output", help="dossier des sorties hors schéma")
+    parser.add_argument("--iterations", type=int, default=iwcmc.parametres.N_IT,
+                        help="itérations du PREP-NSGA (M3), 0 pour sauter le M3")
     args = parser.parse_args()
 
     m = ifcopenshell.open(args.ifc)
@@ -40,6 +42,15 @@ def main():
     print(f"SHACL (formes publiques) : {'conforme' if conforme else 'NON conforme'}")
     for message, nombre in violations.items():
         print(f"  - {nombre} x {message}")
+
+    # M3 - reproduction IWCMC 2024
+    if args.iterations > 0:
+        scenarios, repartition = iwcmc.run(m, vox, "pareto.json", args.iterations)
+        print(f"pareto.json : matériaux des obstacles (part du volume) {repartition}")
+        for s in scenarios:
+            tailles = [f["n_equipements"] for f in s["front"]]
+            plage = f"{min(tailles)} à {max(tailles)} appareils" if tailles else "aucune solution"
+            print(f"  {s['scenario']} : {plage}, {s['temps_cpu_s']} s CPU")
 
 
 if __name__ == "__main__":

@@ -23,9 +23,12 @@ En LLM local je pense que j'utiliserai Ollama, avec sûrement qwen3:8b
 globalement ce que j'ai appris pour l'isntant c'est surtout comment "lire" les fichiers IFC, les différentes informations importantes pour les differents types d'element et comment retrouver les informations qui nous interessent, comment récuperer la géométries des différents éléments.
 
 ## 12/12/2026 (samedi)
+
 12h De ce que je vois le papier de Pang parle de IFC4, hors le fichier IFC que j'ai est en IFC2x3 donc là où le parametre IfcVirtualElement est obligatoire en IFC4, il ne l'est pas pour ce fichier et je me retrouve donc sans ce paramètre, or je vois que c'est ce qu'utilise Pang pour calculer les liaison OUVERTURE, je vais devoir utiliser les limites virtuelles et vérifier quel espace s'y trouve.
 16h je viens de finir le calcul de distance avec djikstra, et je pense que je suis bon pour le M1.2, je commence le M1.3
+
 20h fin du M1.3 et du fichier voxels.py, création aussi du fichier main.py et du fichier output/voxels.json. J'ai d'abord essayé geom.tree d'IfcOpenShell pour le lancer de rayons vers les plafonds, mais c'était trop lent (~25s) pour la maquette plus grosse de l'entretien, je l'ai donc refait avec numpy c'est plus rapide. Avec un visualiseur 3D, j'ai repéré des positions dans les murs et d'autres qui passaient par la trémie de l'escalier jusqu'au plafond de l'étage du dessus, que j'ai corrigées.
+
 21h j'ai telechargé des ifc autre que j'ai trouvé sur internet et j'ai remarqué qu'ils n'avaient pas forcément de plafond et donc le code des voxel ne trouvait pas de position, j'ai donc fait en sorte que si c'est aussi un sol alors on considère que ça soit le sol de l'étage supérieur
 
 ## 13/12/2026 (dimanche)
@@ -33,6 +36,9 @@ globalement ce que j'ai appris pour l'isntant c'est surtout comment "lire" les f
 J'ai bien étendu le socle donné pour qu'il soit aligné avec l'ontologie BOT, SOSA, SSN et SAREF, j'écris la comparaison avec Pang plus tard. 
 J'ai ajouté la detection des annomalies de l'iFC dont deux espaces nommés B202 ou l'escalier rattaché au toit, donc elles sont maintenant placé en anomalie, je réfléchie encore comment faire une détéction de façon modulable de l'anomalie de l'escalier qui s'appelle 'Room', je pense que lorsque j'aurais mis en place les modèles locaux, une comparaison du nom avec l'omnicalasse sera une bonne solution, a faire plus tard mais ça devra rester une avrtissement etant donné que le resultat d'un modele ne peux jamais etre sûr.
 Un autre problème que j'ai est le fait que on n'est pas confirme a F3 et F4 étant donné que les equipements seront ajouté durant le M4.
+
+19h Fin du M3. Encore une fois bien aidé par l'assistant. Je dirais que mon plus gros frein pour l'instant est que ce n'est pas mon domaine d'expertise : on se retrouve plus vers de l'IoT et du networking, qui sont des domaines que je connais mais dont je ne prétends pas avoir l'expertise. Je pense avoir réussi ce module, mais l'aide de l'assistant a été plus que nécessaire.
+J'ai bien placé les différents émetteurs en fonction des emplacements disponibles indiqués par voxels.json. Les matériaux des murs sont classés en fonction des règles génériques IFC. Un problème que j'avais était qu'avec les pertes du tableau en dB/m, un seul émetteur couvrait 100 % du Duplex ; en les passant en dB/cm, je retrouve les mêmes ordres de grandeur que dans l'article. Comme dans l'article, je remarque que le jumeau améliore surtout la couverture avec peu d'appareils et que l'écart disparaît au-delà de 4 appareils (sur un bâtiment de la taille du Duplex, c'est en toute logique proportionnel, et sur un bâtiment plus grand, il faudrait plus d'appareils avant que l'écart disparaisse). J'ai aussi utilisé un visualiseur qui m'a permis de bien vérifier le bon placement des émetteurs et l'évolution des optimisations en fonction du nombre d'émetteurs.
 
 
 ## Déclaration d'usage de l'IA
