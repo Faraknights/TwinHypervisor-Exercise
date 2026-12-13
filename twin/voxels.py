@@ -14,6 +14,7 @@ TAILLE_VOXEL = (0.5, 0.5, 0.25)
 DEPART_RAYON = 0.1
 TOLERANCE_CONTACT = 0.01
 TOLERANCE_EMPRISE = 0.05
+HAUTEUR_MIN_PLAFOND = 1.8   # même seuil que "occupable" dans geometry.py
 
 OBSTACLES = [IFCType.DOOR, IFCType.WALL, IFCType.SLAB, IFCType.COVERING]
 
@@ -143,6 +144,7 @@ def retirer_elements_caches(numero_element, elements):
 def trouver_positions(m, geometry, triangles, grille, origine, dimensions):
     triangles_rayons = preparer_triangles_pour_rayons(triangles)
     ids_plafonds = {p.id() for p in m.by_type(IFCType.COVERING) if p.PredefinedType == "CEILING"}
+    ids_dalles = {d.id() for d in m.by_type(IFCType.SLAB)}
     altitudes = [n["altitude_m"] for n in geometry["niveaux"]]
 
     # Un rayon part du centre de chaque colonne de voxels
@@ -169,13 +171,18 @@ def trouver_positions(m, geometry, triangles, grille, origine, dimensions):
             if impact is None:
                 continue
 
-            # Le premier objet touché doit être un plafond...
+            # Le premier objet touché doit être un plafond, ou une dalle quand la pièce n'a pas
+            # de faux plafond (maquettes ArchiCAD par exemple : aucun IfcCovering CEILING)
             z, objet_id = impact
-            if objet_id not in ids_plafonds:
+            if objet_id not in ids_plafonds and objet_id not in ids_dalles:
                 continue
 
             # ... de cet étage, et pas celui de l'étage du dessus vu à travers une trémie d'escalier
             if z > z_etage_dessus:
+                continue
+
+            # ... et assez haut : sinon on a touché le plancher de la pièce, pas son plafond
+            if z - z_depart < HAUTEUR_MIN_PLAFOND:
                 continue
 
             # Il doit y avoir de l'air dans la grille entre le sol et le plafond, sinon le point est dans un mur
@@ -186,7 +193,14 @@ def trouver_positions(m, geometry, triangles, grille, origine, dimensions):
             if not grille[i, j, k_depart:k_plafond].any():
                 continue
 
-            positions[niveau["nom"]].append([round(float(x), 3), round(float(y), 3), round(float(z), 3)])
+            # Le voxel juste sous l'impact doit être de l'air : pour une dalle, sa sous-face est alors vue
+            # depuis la pièce et joue le rôle de plafond ; dans tous les cas, c'est là qu'on place la position
+            if not grille[i, j, k_plafond - 1]:
+                continue
+
+            # Position = centre du voxel d'air juste sous le plafond (ou la dalle)
+            z_position = origine[2] + (k_plafond - 0.5) * TAILLE_VOXEL[2]
+            positions[niveau["nom"]].append([round(float(x), 3), round(float(y), 3), round(float(z_position), 3)])
 
     return positions
 

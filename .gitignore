@@ -4,6 +4,8 @@
 __pycache__/
 articles/
 doc_utilitaire/
+maquettes_test/
+docs/
 Exercice_enonce.pdf
 Exercice_enonce.docx
 
@@ -11,3 +13,5 @@ Exercice_enonce.docx
 
 visualiser_voxels.py
 output/voxels.html
+visualiser_graphe.py
+output/graphe.html

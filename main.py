@@ -2,7 +2,7 @@ import argparse
 
 import ifcopenshell
 
-from twin import geometry, voxels
+from twin import geometry, graphe, voxels
 
 
 def main():
@@ -24,6 +24,22 @@ def main():
     vox, grille = voxels.run(m, geo, args.sortie)
     nb_positions = sum(len(p) for p in vox["positions_autorisees"].values())
     print(f"{args.sortie}/voxels.json : grille {vox['dimensions']}, {nb_positions} positions autorisées")
+
+    # M2.2 - M2.3
+    kg, bilan = graphe.run(geo, m, args.observations, args.parametres, "kg.ttl")
+    print(f"kg.ttl : {len(kg)} triplets, {bilan['escaliers']} escaliers, "
+          f"{bilan['equipements_ifc']} équipements SSI lus dans l'IFC, {bilan['observations']} observations")
+    if bilan["equipements_non_places"]:
+        print(f"  ! {len(bilan['equipements_non_places'])} équipements IFC hors de tout espace, ignorés : "
+              f"{bilan['equipements_non_places']}")
+    if bilan["espaces_inconnus"]:
+        print(f"  ! observations ignorées : espaces absents de la maquette {bilan['espaces_inconnus']}")
+
+    # M2.4 - validation SHACL des formes publiques
+    conforme, violations = graphe.valider(kg)
+    print(f"SHACL (formes publiques) : {'conforme' if conforme else 'NON conforme'}")
+    for message, nombre in violations.items():
+        print(f"  - {nombre} x {message}")
 
 
 if __name__ == "__main__":

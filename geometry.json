@@ -1305,6 +1305,21 @@
   ],
   "anomalies": [
     {
+      "element_globalId": "0BTBFw6f90Nfh9rP1dl_3A",
+      "description": "Le nom d'espace B202 est porté par 2 espaces (Bedroom 2, Bedroom 1).",
+      "traitement": "Nom conservé tel quel ; les espaces sont identifiés par leur GlobalId dans geometry.json et dans le graphe."
+    },
+    {
+      "element_globalId": "21ldoMpbP4VfsJ0XGY_34d",
+      "description": "L'escalier Stair:Residential - 200mm Max Riser 250mm Tread:198878 est rattaché au niveau Roof (6.00 m) mais sa géométrie commence à 0.00 m.",
+      "traitement": "Niveau déduit de la géométrie : Level 1 (utilisé dans le graphe)."
+    },
+    {
+      "element_globalId": "2OBrcmyk58NupXoVOHUvVV",
+      "description": "La porte M_Single-Flush:0864 x 2032mm:0864 x 2032mm:159834 n'est rattachée à aucun niveau (aucune relation IfcRelContainedInSpatialStructure).",
+      "traitement": "Niveau déduit du mur qu'elle perce : Level 2 ; ses espaces sont donnés par la chaîne mur -> ouverture -> porte."
+    },
+    {
       "element_globalId": "1aj$VJZFn2TxepZUBcKpac",
       "description": "Les limites de la porte M_Single-Flush:0762 x 2032mm:0762 x 2032mm:204034 donnent les espaces ['A204', 'A201', 'A205'], mais la chaîne mur -> ouverture -> porte et la position de la porte donnent ['A204', 'A205'].",
       "traitement": "On garde le résultat de la chaîne mur -> ouverture -> porte."

@@ -1,0 +1,116 @@
+# Extension de l'ontologie socle SSI (M2.1) – à compléter au fil des modules
+@prefix ssi:   <https://ligm.univ-eiffel.fr/twinhypervisor/ssi#> .
+@prefix bot:   <https://w3id.org/bot#> .
+@prefix sosa:  <http://www.w3.org/ns/sosa/> .
+@prefix ssn:   <http://www.w3.org/ns/ssn/> .
+@prefix saref: <https://saref.etsi.org/core/> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ligm.univ-eiffel.fr/twinhypervisor/ssi/extension> a owl:Ontology ;
+    rdfs:label "Extension du socle SSI – TwinHypervisor"@fr ;
+    owl:imports <https://ligm.univ-eiffel.fr/twinhypervisor/ssi> ,
+                <http://www.w3.org/ns/ssn/> ,      # SSN importe lui-même SOSA
+                <https://saref.etsi.org/core/> .
+
+# ---------- Alignements sur BOT, SOSA/SSN et SAREF ----------
+# Principe : on n'aligne que ce qui est évidemment vrai, sans équivalence approximative.
+#
+# Niveau de raisonnement : les sous-classes (rdfs:subClassOf) sont comprises par un raisonnement RDFS,
+# celui de « pyshacl -i rdfs ». Les règles OWL de ce fichier (owl:inverseOf, owl:propertyChainAxiom,
+# owl:hasValue) ne sont appliquées que par un raisonneur OWL (ex. « pyshacl -i owlrl »).
+# graphe.py écrit donc explicitement les triplets dont les formes SHACL ont besoin, pour ne pas
+# dépendre du raisonneur utilisé à la validation.
+
+# Connexion entre espaces : PAS alignée sur bot:adjacentZone.
+# ssi:isConnectedTo = on peut passer d'un espace à l'autre (porte, ouverture, escalier).
+# bot:adjacentZone  = deux espaces se touchent. Deux pièces séparées par un mur sans porte sont
+# adjacentes sans être reliées : ce sont deux notions différentes, on ne les confond pas.
+
+# Localisation d'un équipement : BOT a déjà « un espace contient un élément ».
+# ssi:isLocatedIn est la même relation lue dans l'autre sens (équipement -> espace) ;
+# le socle fait déjà de ssi:SafetyDevice un bot:Element, et nos capteurs IoT aussi (voir plus bas).
+ssi:isLocatedIn owl:inverseOf bot:containsElement .
+
+# Niveau d'un équipement : il se déduit de son espace. BOT dit « un niveau a un espace » (bot:hasSpace)
+# mais n'a pas le sens inverse ; on le nomme pour pouvoir écrire la chaîne
+#   équipement --isLocatedIn--> espace --spaceOnStorey--> niveau   =>   équipement --onStorey--> niveau
+# Avec un raisonneur OWL, ssi:onStorey (utilisé par F6) se déduit. Sans lui (pyshacl -i rdfs), il faut
+# l'écrire : à faire en M4 pour chaque équipement SSI déployé.
+ssi:spaceOnStorey a owl:ObjectProperty ; owl:inverseOf bot:hasSpace ;
+    rdfs:domain bot:Space ; rdfs:range bot:Storey ; rdfs:label "espace situé au niveau"@fr .
+ssi:onStorey owl:propertyChainAxiom ( ssi:isLocatedIn ssi:spaceOnStorey ) .
+
+# ---------- SSN : propriétés des espaces, système SSI et déploiement ----------
+# SOSA décrit les mesures (qui a mesuré quoi, où, quand). SSN, qui l'englobe, décrit en plus les systèmes
+# de capteurs et leur déploiement : c'est l'objet de M4.
+
+# 1. Ce qu'on peut mesurer dans un espace : l'espace (sosa:FeatureOfInterest des observations) « a » la
+#    propriété observée. graphe.py écrit  espace ssn:hasProperty ssi:Temperature  pour chaque grandeur
+#    effectivement observée dans l'espace. Simplification assumée : ssi:Temperature est une propriété
+#    générique partagée par tous les espaces, et non « la température de A101 » propre à chaque espace.
+#    (sosa:ObservableProperty, type des propriétés du socle, est déjà une sous-classe de ssn:Property.)
+
+# 2. Un équipement SSI est un système au sens SSN (comme sosa:Sensor, que SSN range déjà sous ssn:System).
+#    Le déclencheur manuel n'est pas un capteur, mais reste un élément du système SSI.
+ssi:SafetyDevice rdfs:subClassOf ssn:System .
+
+# 3. Le système de sécurité incendie, vu comme un tout : ses équipements en sont les sous-systèmes.
+ssi:FireSafetySystem a owl:Class ; rdfs:subClassOf ssn:System ;
+    rdfs:label "Système de sécurité incendie (ensemble des équipements SSI)"@fr ;
+    rdfs:comment "Relié à ses équipements par ssn:hasSubSystem."@fr .
+
+# 4. Le déploiement : où et dans quel but le système est installé. Une solution de l'optimiseur de M4
+#    (ou un front de Pareto en M3) donne un ssi:DeviceDeployment, déployé sur le bâtiment.
+#    Le bâtiment accueille les équipements : dans le graphe, il est aussi typé sosa:Platform.
+ssi:DeviceDeployment a owl:Class ; rdfs:subClassOf ssn:Deployment ;
+    rdfs:label "Déploiement des équipements SSI sur le bâtiment"@fr ;
+    rdfs:comment "ssn:deployedSystem -> ssi:FireSafetySystem ; ssn:deployedOnPlatform -> le bâtiment."@fr .
+
+# Propriétés observées : ce sont des propriétés au sens de SAREF (ce qu'un appareil mesure).
+# On les déclare saref:Property sans les déclarer équivalentes à saref:Temperature ou saref:Smoke :
+# par exemple saref:Smoke est une présence de fumée, alors que ssi:SmokeObscuration est un obscurcissement en 1/m.
+ssi:Temperature      a saref:Property .
+ssi:COConcentration  a saref:Property .
+ssi:SmokeObscuration a saref:Property .
+ssi:Occupancy        a saref:Property .
+
+# État d'un espace (ssi:Normal / ssi:Dangerous) : PAS aligné sur saref:State, qui décrit l'état d'un
+# appareil (allumé, éteint...). Ici l'état porte sur l'espace, comme dans le socle : c'est l'espace qui
+# devient impraticable, pas le capteur. Pang est ambigu sur ce point : ses figures 2 et 11 mettent hasStatus
+# sur l'espace, mais son § 4.3 dit mettre à jour « l'état des appareils situés dans l'espace ».
+
+# ---------- Capteurs IoT du scénario (observations.csv) ----------
+# Choix : ce sont des capteurs IoT (sosa:Sensor, saref:Device) et NON des ssi:Detector.
+# Un ssi:Detector est un équipement SSI déployé en M4 et contrôlé par les formes F3 (couverture)
+# et F6 (zone de détection) ; les capteurs du scénario n'ont ni zone ni couverture réglementaire.
+ssi:IoTSensor         a owl:Class ; rdfs:subClassOf sosa:Sensor , saref:Device , bot:Element ;
+                      rdfs:label "Capteur IoT du scénario"@fr .
+ssi:SmokeSensor       a owl:Class ; rdfs:subClassOf ssi:IoTSensor ; rdfs:label "Capteur d'obscurcissement (fumée)"@fr .
+ssi:TemperatureSensor a owl:Class ; rdfs:subClassOf ssi:IoTSensor ; rdfs:label "Sonde de température"@fr .
+ssi:COSensor          a owl:Class ; rdfs:subClassOf ssi:IoTSensor ; rdfs:label "Capteur de monoxyde de carbone"@fr .
+ssi:OccupancyCamera   a owl:Class ; rdfs:subClassOf ssi:IoTSensor ; rdfs:label "Caméra de comptage de personnes"@fr .
+
+# Ce que mesure chaque type de capteur, dit à la fois en SOSA (sosa:observes) et en SAREF
+# (saref:measuresProperty) : un outil qui ne connaît que l'un des deux vocabulaires le retrouve.
+# graphe.py écrit aussi ces deux triplets sur chaque capteur, car pyshacl (inférence RDFS) ne lit pas
+# les restrictions OWL.
+ssi:SmokeSensor rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty sosa:observes ;          owl:hasValue ssi:SmokeObscuration ] ,
+    [ a owl:Restriction ; owl:onProperty saref:measuresProperty ; owl:hasValue ssi:SmokeObscuration ] .
+ssi:TemperatureSensor rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty sosa:observes ;          owl:hasValue ssi:Temperature ] ,
+    [ a owl:Restriction ; owl:onProperty saref:measuresProperty ; owl:hasValue ssi:Temperature ] .
+ssi:COSensor rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty sosa:observes ;          owl:hasValue ssi:COConcentration ] ,
+    [ a owl:Restriction ; owl:onProperty saref:measuresProperty ; owl:hasValue ssi:COConcentration ] .
+ssi:OccupancyCamera rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty sosa:observes ;          owl:hasValue ssi:Occupancy ] ,
+    [ a owl:Restriction ; owl:onProperty saref:measuresProperty ; owl:hasValue ssi:Occupancy ] .
+
+# Unité d'une observation : sosa:hasSimpleResult est un nombre seul (ex. 0.0328), sans unité.
+# On garde l'unité du CSV (1/m, degC, ppm...) sur l'observation, pour qu'une requête puisse vérifier
+# qu'elle compare des valeurs comparables (seuils de Pang : 0,0328 /m, 60 °C, 1 000 ppm).
+ssi:unit a owl:DatatypeProperty ; rdfs:domain sosa:Observation ; rdfs:range xsd:string ;
+    rdfs:label "unité du résultat (telle qu'écrite dans observations.csv)"@fr .

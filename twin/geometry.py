@@ -1,7 +1,9 @@
 
 import json
+import uuid
 import ifcopenshell
 import ifcopenshell.util.element
+import ifcopenshell.util.placement
 from enum import StrEnum
 
 import ifcopenshell.geom
@@ -9,6 +11,9 @@ import ifcopenshell.util.shape
 import numpy as np
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
+
+import ifcopenshell.util.unit
+import ifcopenshell.guid
 
 IFC_FILE = "duplex_TwinHypervisor.ifc"
 
@@ -34,6 +39,7 @@ class TypeLiaison(StrEnum):
     ESCALIER = "escalier"
 
 
+TOL_NIVEAU = 0.3
 TOL_CONTACT = 0.05  
 LARGEUR_MIN = 0.5
 DIST_PORTE = 0.3 
@@ -114,6 +120,58 @@ def distance_evacuation(contour, passage):
 
     return round(max(dist[:-1]), 3)
 
+def niveaux_espace(espace):
+    return [r.RelatingObject for r in espace.Decomposes
+            if r.RelatingObject.is_a(IFCType.BUILDING_STOREY)]
+
+
+def niveau_par_altitude(niveaux, z, echelle):
+    # Le niveau le plus haut dont l'altitude est sous le sol de l'espace, sinon le plus bas
+    tries = sorted(niveaux, key=lambda n: (n.Elevation or 0) * echelle)
+    dessous = [n for n in tries if (n.Elevation or 0) * echelle <= z + TOL_NIVEAU]
+    return dessous[-1] if dessous else tries[0]
+
+
+def position_element(element, echelle):
+    """Point (x, y, z_bas) en mètres d'un élément : centre de sa géométrie et de celle de ses parties
+    (un IfcStair n'a souvent pas de géométrie propre, ce sont ses volées qui en ont), sinon son placement."""
+    parties = [element] + list(ifcopenshell.util.element.get_decomposition(element))
+    sommets = []
+    for partie in parties:
+        if not partie.Representation:
+            continue
+        try:
+            forme = ifcopenshell.geom.create_shape(settings, partie)
+        except Exception:
+            continue
+        sommets.extend(ifcopenshell.util.shape.get_vertices(forme.geometry).tolist())
+    if sommets:
+        xs, ys, zs = zip(*sommets)
+        return (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, min(zs)
+    if element.ObjectPlacement:
+        x, y, z = ifcopenshell.util.placement.get_local_placement(element.ObjectPlacement)[:3, 3] * echelle
+        return x, y, z
+    return None
+
+
+def niveau_element(element, niveaux_ifc, echelle):
+    """Niveau d'un élément : celui auquel l'IFC le rattache, sauf si sa géométrie dit autre chose.
+    Retourne (niveau retenu, niveau déclaré dans l'IFC, z_bas) ; les deux niveaux diffèrent en cas d'incohérence."""
+    declare = ifcopenshell.util.element.get_container(element)
+    if declare is not None and not declare.is_a(IFCType.BUILDING_STOREY):
+        declare = None
+    point = position_element(element, echelle)
+    if point is None or not niveaux_ifc:
+        return declare, declare, None
+    attendu = niveau_par_altitude(niveaux_ifc, point[2], echelle)
+    if declare is None:
+        return attendu, None, point[2]
+    # Incohérent si le sol de l'élément n'est pas entre le niveau déclaré et le niveau au-dessus
+    altitude = (declare.Elevation or 0) * echelle
+    if abs(altitude - (attendu.Elevation or 0) * echelle) > TOL_NIVEAU and abs(point[2] - altitude) > TOL_NIVEAU:
+        return attendu, declare, point[2]
+    return declare, declare, point[2]
+
 
 def get_geometry(m):
     geometry = {
@@ -134,11 +192,13 @@ def get_geometry(m):
 
     # Infos pour les liaisons
     contours = {} 
-    a_virtuel = {} 
+    a_virtuel = {}
+    gids = {}   # id de l'entité IFC -> GlobalId retenu (différent de l'original si anomalie F1)
+    echelle = ifcopenshell.util.unit.calculate_unit_scale(m)
+    niveaux_ifc = m.by_type(IFCType.BUILDING_STOREY)
 
     # Espaces
     for espace in m.by_type(IFCType.SPACE):
-        niveau = ifcopenshell.util.element.get_aggregate(espace)
         psets = ifcopenshell.util.element.get_psets(espace)
         categorie = psets.get("PSet_Revit_Identity Data", {}).get("OmniClass Table 13 Category")
 
@@ -152,6 +212,35 @@ def get_geometry(m):
         # Pour récuperer le contour au sol, je regarde d'abord quels triangles sont au niveau le plus bas (z_min)
         # et je les transforme en polygones 2D, ensuite je fais l'union de tous ces polygones pour obtenir le contour de l'espace.
         z_bas = sommets[:, 2].min()
+
+        # F1 : GlobalId unique et bien formé
+        gid = espace.GlobalId
+        if not gid or len(gid) != 22 or gid in contours:
+            # GlobalId déterministe pour que la sortie soit identique d'une exécution à l'autre
+            nouveau = ifcopenshell.guid.compress(uuid.uuid5(uuid.NAMESPACE_OID, f"{gid}-{espace.id()}").hex)
+            geometry["anomalies"].append({
+                "element_globalId": gid or "",
+                "description": f"L'espace {espace.Name} a un GlobalId "
+                               f"{'déjà utilisé par un autre espace' if gid in contours else 'manquant ou mal formé'} ({gid!r}).",
+                "traitement": f"Nouveau GlobalId généré pour cet espace : {nouveau}.",
+            })
+            gid = nouveau
+        gids[espace.id()] = gid
+
+        # F1 : exactement un niveau
+        rattaches = niveaux_espace(espace)
+        if len(rattaches) == 1:
+            niveau = rattaches[0]
+        else:
+            niveau = niveau_par_altitude(rattaches or niveaux_ifc, z_bas, echelle) if (rattaches or niveaux_ifc) else None
+            geometry["anomalies"].append({
+                "element_globalId": gid,
+                "description": f"L'espace {espace.Name} est rattaché à {len(rattaches)} niveau(x) "
+                               f"{[n.Name for n in rattaches]} au lieu d'exactement un.",
+                "traitement": f"Niveau déduit de l'altitude du sol de l'espace ({z_bas:.2f} m) : "
+                              f"{niveau.Name if niveau else 'aucun niveau dans la maquette'}.",
+            })
+
         triangles_sol = []
         for f in faces:
             if np.allclose(sommets[f, 2], z_bas, atol=1e-3):
@@ -171,13 +260,13 @@ def get_geometry(m):
         # si sa hauteur est supérieure à 1.8m et sa surface supérieure à 1m²
         occupable = hauteur >= 1.8 and surface >= 1.0
 
-        contours[espace.GlobalId] = contour
-        a_virtuel[espace.GlobalId] = any(
+        contours[gid] = contour
+        a_virtuel[gid] = any(
             b.PhysicalOrVirtualBoundary == "VIRTUAL" for b in espace.BoundedBy
         )
 
         geometry["espaces"].append({
-            "globalId": espace.GlobalId,
+            "globalId": gid,
             "nom": espace.Name,
             "type": espace.LongName,
             "categorie": categorie,
@@ -187,6 +276,34 @@ def get_geometry(m):
             "hauteur_m": round(hauteur, 3),
             "occupable": occupable,
         })
+
+    # ANOMALIE, deux espaces portent le même nom (le nom sert aux humains et aux réponses de l'agent,
+    # l'identification se fait par GlobalId)
+    par_nom = {}
+    for e in geometry["espaces"]:
+        par_nom.setdefault(e["nom"], []).append(e)
+    for nom, homonymes in par_nom.items():
+        if len(homonymes) > 1:
+            for e in homonymes[1:]:
+                geometry["anomalies"].append({
+                    "element_globalId": e["globalId"],
+                    "description": f"Le nom d'espace {nom} est porté par {len(homonymes)} espaces "
+                                   f"({', '.join(h['type'] or '?' for h in homonymes)}).",
+                    "traitement": "Nom conservé tel quel ; les espaces sont identifiés par leur GlobalId "
+                                  "dans geometry.json et dans le graphe.",
+                })
+
+    # ANOMALIE, escalier rattaché à un niveau incompatible avec sa géométrie
+    for escalier in m.by_type(IFCType.STAIR):
+        retenu, declare, z_bas = niveau_element(escalier, niveaux_ifc, echelle)
+        if declare is not None and retenu is not None and retenu != declare:
+            geometry["anomalies"].append({
+                "element_globalId": escalier.GlobalId,
+                "description": f"L'escalier {escalier.Name} est rattaché au niveau {declare.Name} "
+                               f"({(declare.Elevation or 0) * echelle:.2f} m) mais sa géométrie commence à "
+                               f"{z_bas:.2f} m.",
+                "traitement": f"Niveau déduit de la géométrie : {retenu.Name} (utilisé dans le graphe).",
+            })
 
     # Portes : chaîne de Pang (Fig. 3b) porte -> ouverture -> mur -> espaces bordés par le mur
     noms = {e["globalId"]: e["nom"] for e in geometry["espaces"]}
@@ -199,7 +316,7 @@ def get_geometry(m):
             for percement in ouverture.VoidsElements: 
                 mur = percement.RelatingBuildingElement 
                 for limite in mur.ProvidesBoundaries:
-                    espaces_mur.add(limite.RelatingSpace.GlobalId)
+                    espaces_mur.add(gids[limite.RelatingSpace.id()])
 
         #Un mur peut border une multitude d'espaces: on ne garde que ceux qui sont à côté de la porte
         sommets_porte = ifcopenshell.util.shape.get_vertices(
@@ -208,9 +325,52 @@ def get_geometry(m):
         espaces_porte = sorted(gid for gid in espaces_mur
                                if contours[gid].distance(centre) < DIST_PORTE)
 
+        # ANOMALIE, une porte a deux côtés : plus de deux espaces à proximité (espaces qui se chevauchent,
+        # ou porte au coin de plusieurs pièces). On garde les deux plus proches de son centre (F2).
+        if len(espaces_porte) > 2:
+            proches = sorted(espaces_porte, key=lambda gid: contours[gid].distance(centre))[:2]
+            geometry["anomalies"].append({
+                "element_globalId": porte.GlobalId,
+                "description": f"La porte {porte.Name} touche {len(espaces_porte)} espaces "
+                               f"{[noms[g] for g in espaces_porte]} au lieu de deux au plus.",
+                "traitement": f"On garde les deux espaces les plus proches du centre de la porte : "
+                              f"{[noms[g] for g in proches]}.",
+            })
+            espaces_porte = sorted(proches)
+
         # ANOMALIE, si les espaces trouvé difèrent de ceux trouvés par la chaîne mur -> ouverture -> porte, on garde le résultat de la chaîne
-        espaces_limites = sorted({lim.RelatingSpace.GlobalId for lim in porte.ProvidesBoundaries})
-        if espaces_limites != espaces_porte:
+        espaces_limites = sorted({gids[lim.RelatingSpace.id()] for lim in porte.ProvidesBoundaries})
+
+        # ANOMALIE, porte rattachée à aucun niveau (pas de IfcRelContainedInSpatialStructure)
+        if not porte.ContainedInStructure and not ifcopenshell.util.element.get_aggregate(porte):
+            murs = [p.RelatingBuildingElement for r in porte.FillsVoids for p in r.RelatingOpeningElement.VoidsElements]
+            niveau_mur = next((ifcopenshell.util.element.get_container(mur) for mur in murs
+                               if ifcopenshell.util.element.get_container(mur)), None)
+            geometry["anomalies"].append({
+                "element_globalId": porte.GlobalId,
+                "description": f"La porte {porte.Name} n'est rattachée à aucun niveau "
+                               f"(aucune relation IfcRelContainedInSpatialStructure).",
+                "traitement": f"Niveau déduit du mur qu'elle perce : {niveau_mur.Name if niveau_mur else 'inconnu'} ; "
+                              f"ses espaces sont donnés par la chaîne mur -> ouverture -> porte.",
+            })
+
+        # ANOMALIE, la porte ne touche aucun espace : ni la chaîne ni les limites ne la relient à quoi que ce soit
+        # (sans ce cas, deux listes vides sont "égales" et la porte disparaissait du graphe sans explication)
+        if not espaces_porte:
+            if not porte.FillsVoids:
+                cause = "elle n'est insérée dans aucune ouverture (pas de IfcRelFillsElement)"
+            elif not espaces_mur:
+                cause = "le mur qui la porte ne borde aucun espace"
+            else:
+                cause = f"aucun espace bordé par son mur n'est à moins de {DIST_PORTE} m de la porte"
+            if espaces_limites:
+                cause += f" (ses limites d'espace donnent pourtant {[noms[g] for g in espaces_limites]})"
+            geometry["anomalies"].append({
+                "element_globalId": porte.GlobalId,
+                "description": f"La porte {porte.Name} ne relie aucun espace : {cause}.",
+                "traitement": "Porte conservée dans geometry.json, mais ignorée pour les liaisons et le graphe.",
+            })
+        elif espaces_limites != espaces_porte:
             geometry["anomalies"].append({
                 "element_globalId": porte.GlobalId,
                 "description": f"Les limites de la porte {porte.Name} donnent les espaces "
