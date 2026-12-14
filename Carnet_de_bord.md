@@ -42,6 +42,9 @@ J'ai bien placé les différents émetteurs en fonction des emplacements disponi
 
 ## 14/12/2026 (lundi)
 12h Je commence la journée en me rendant compte que tous les espaces sont occupable, même le toit et les palcard donc j'ai fait une petite modification pour que les salle de moins de 2m² et les espace sans liaisons ne soient plus  occupable
+14h Après avoir mis en place l'algorithme de Dijkstra pour calculer le chemin le plus court vers une sortie, et en regardant les résultats dans un visualiseur de ces trajectoires, j'ai remarqué que, sur la maquette IFC d'un autre bâtiment trouvée en ligne, tout le second étage était sans issue et que donc ma détection des escaliers dans geometry.py était erronée... Elle dépendait d'une catégorie propre à Revit et des limites virtuelles pour esquiver l'anomalie. Je l'ai donc corrigée en utilisant les éléments IfcStair de la maquette, puis j'ai fait une refactorisation du fichier, qui commençait à ne plus être facilement lisible.
+
+Les correction
 
 ## Déclaration d'usage de l'IA
 J'utilise un assistant IA, plus précisement Claude Code afin de mieux comprendre les problématiques, les structures et le fonctionnement de certains concepts que je ne maîtrise pas encore, notamment ceux liés au format IFC que je découvre dans le cadre de cet exercice.

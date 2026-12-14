@@ -11,9 +11,6 @@ Exercice_enonce.docx
 
 .venv/
 
-visualiser_voxels.py
-output/voxels.html
-visualiser_graphe.py
-output/graphe.html
-visualiser_m3.py
-output/m3.html
+# Visualiseurs (outils personnels) et leurs pages
+visualiser_*.py
+output/*.html
