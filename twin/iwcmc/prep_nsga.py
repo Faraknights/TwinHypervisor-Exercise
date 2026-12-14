@@ -3,10 +3,12 @@
 Un individu est un déploiement : un tuple trié de numéros de positions autorisées.
 Objectifs : minimiser F_cost = nombre d'appareils, maximiser F_obj. Contrainte : Gamma >= mu.
 """
+import time
+
 import numpy as np
 
 from twin.iwcmc import connexite, score
-from twin.iwcmc.parametres import GAMMA, N_IT, N_MAX, N_MU, N_POP
+from twin.iwcmc.parametres import GAMMA, N_IT, N_MAX, N_MU, N_POP, TEMPS_MAX_S
 
 
 class PrepNsga:
@@ -37,6 +39,10 @@ class PrepNsga:
         self.scores = {}
         self.valides = {}
 
+        # Limite de temps : fin (horloge) au-delà de laquelle on s'arrête, itérations faites
+        self.fin = None
+        self.iterations_faites = 0
+
     #Coordonnées [x, y, z] des appareils d'un individu
     def coordonnees(self, individu):
         return [self.positions[n] for n in individu]
@@ -53,13 +59,22 @@ class PrepNsga:
             self.valides[individu] = connexite.respecte(self.env, self.coordonnees(individu), self.mu)
         return self.valides[individu]
 
-    #Algorithme 1
-    def lancer(self, n_it=N_IT, n_pop=N_POP, n_mu=N_MU):
+    #Le temps alloué est-il écoulé ?
+    def temps_ecoule(self):
+        return time.perf_counter() > self.fin
+
+    #Algorithme 1, arrêté au bout de temps_max secondes même si les n_it itérations ne sont pas finies
+    def lancer(self, n_it=N_IT, n_pop=N_POP, n_mu=N_MU, temps_max=TEMPS_MAX_S):
+        self.fin = time.perf_counter() + temps_max
+        self.iterations_faites = 0
         population = self.population_initiale(n_pop)
         if not population:
             return []
 
         for _ in range(n_it):
+            if self.temps_ecoule():
+                break
+            self.iterations_faites += 1
             for _ in range(n_mu):
                 parent = population[self.rng.integers(len(population))]
                 enfant = self.muter(parent)
@@ -74,7 +89,7 @@ class PrepNsga:
     def population_initiale(self, n_pop):
         population = []
         for _ in range(100 * n_pop):
-            if len(population) == n_pop:
+            if len(population) == n_pop or self.temps_ecoule():
                 break
             # Avec mu > 0, il faut au moins mu + 1 appareils pour que chacun ait mu voisins
             taille = self.rng.integers(self.mu + 1, N_MAX + 1)

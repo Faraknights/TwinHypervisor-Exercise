@@ -42,9 +42,10 @@ J'ai bien placé les différents émetteurs en fonction des emplacements disponi
 
 ## 14/12/2026 (lundi)
 12h Je commence la journée en me rendant compte que tous les espaces sont occupable, même le toit et les palcard donc j'ai fait une petite modification pour que les salle de moins de 2m² et les espace sans liaisons ne soient plus  occupable
+
 14h Après avoir mis en place l'algorithme de Dijkstra pour calculer le chemin le plus court vers une sortie, et en regardant les résultats dans un visualiseur de ces trajectoires, j'ai remarqué que, sur la maquette IFC d'un autre bâtiment trouvée en ligne, tout le second étage était sans issue et que donc ma détection des escaliers dans geometry.py était erronée... Elle dépendait d'une catégorie propre à Revit et des limites virtuelles pour esquiver l'anomalie. Je l'ai donc corrigée en utilisant les éléments IfcStair de la maquette, puis j'ai fait une refactorisation du fichier, qui commençait à ne plus être facilement lisible.
 
-Les correction
+16h J'ai essayé d'optimiser le M3 qui prenait beaucoup de temps. Déjà, il y avait un calcul sur tous les voxels d'air en dehors des espaces occupables, j'ai rajouté une condition pour qu'il ne se fasse pas. J'ai aussi parallélisé les 4 expériences avec/sans jumeau et mu=0/3, et rajouté une limite de 3 minutes si le bâtiment est vraiment trop gros. J'ai aussi pensé, au lieu de calculer tous les voxels en 3D, à considérer un plan 2D en prenant plutôt la projection sur le sol (car c'est la surface la moins couverte lorsque les émetteurs sont au plafond, ce qui est notre cas), mais ce fonctionnement ne marche que sur les bâtiments à un seul étage. Il y a sûrement un moyen de le calculer tout de même, mais je pense que cela prendrait plus de réflexion et de temps que je n'en ai... sûrement un piste d'amélioration
 
 ## Déclaration d'usage de l'IA
 J'utilise un assistant IA, plus précisement Claude Code afin de mieux comprendre les problématiques, les structures et le fonctionnement de certains concepts que je ne maîtrise pas encore, notamment ceux liés au format IFC que je découvre dans le cadre de cet exercice.

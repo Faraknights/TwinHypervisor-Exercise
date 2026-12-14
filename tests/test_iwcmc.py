@@ -7,7 +7,7 @@ import ifcopenshell
 import networkx as nx
 import numpy as np
 
-from twin import iwcmc
+from twin import iwcmc, voxels
 from twin.iwcmc import connexite, materiaux, score
 from twin.iwcmc.parametres import E_TX, N_MAX, PERTE_MATERIAU, PL0, S_RX
 from twin.iwcmc.prep_nsga import PrepNsga, distance_de_foule, premier_front
@@ -52,6 +52,37 @@ class TestPropagation(unittest.TestCase):
         sans = Environnement(vox, materiaux.carte_pertes(vox, ["mur_beton"], avec_jumeau=False))
         depart = [0.25, 0.25, 0.25]
         self.assertTrue(np.all(sans.perte_trajet(depart) >= avec.perte_trajet(depart)))
+
+
+class TestZoneACouvrir(unittest.TestCase):
+
+    def test_seulement_l_air_des_espaces_occupables(self):
+        # Grille 4 x 2 x 2 de voxels de 1 m ; une pièce occupable sur x de 0 à 2, haute de 1 m,
+        # et un placard non occupable sur x de 2 à 4
+        vox = {"origine_m": [0.0, 0.0, 0.0], "taille_voxel_m": [1.0, 1.0, 1.0], "dimensions": [4, 2, 2]}
+        geo = {
+            "niveaux": [{"globalId": "rdc", "altitude_m": 0.0}],
+            "espaces": [
+                {"occupable": True, "niveau_globalId": "rdc", "hauteur_m": 1.0,
+                 "polygone_xy": [[0, 0], [2, 0], [2, 2], [0, 2]]},
+                {"occupable": False, "niveau_globalId": "rdc", "hauteur_m": 1.0,
+                 "polygone_xy": [[2, 0], [4, 0], [4, 2], [2, 2]]},
+            ],
+        }
+        zone = voxels.voxels_dans_espaces_occupables(vox, geo)
+        # Seulement x = 0 ou 1 (la pièce), et z = 0 (le centre à 0,5 m est sous le plafond à 1 m)
+        self.assertEqual(sorted(map(tuple, np.argwhere(zone))), [(0, 0, 0), (0, 1, 0), (1, 0, 0), (1, 1, 0)])
+
+    def test_environnement_restreint_a_la_zone(self):
+        vox = couloir()
+        pertes = materiaux.carte_pertes(vox, ["mur_beton"], avec_jumeau=True)
+        zone = np.zeros(vox["dimensions"], dtype=bool)
+        zone[:5] = True
+        env = Environnement(vox, pertes, zone)
+        # Seuls les 5 voxels d'air de la zone sont à couvrir ; les ondes traversent toujours le reste
+        self.assertEqual(len(env.centres), 5)
+        tout = Environnement(vox, pertes)
+        self.assertAlmostEqual(env.perte_trajet([9.25, 0.25, 0.25])[0], tout.perte_trajet([9.25, 0.25, 0.25])[0])
 
 
 class TestScore(unittest.TestCase):
@@ -113,6 +144,15 @@ class TestPrepNsga(unittest.TestCase):
         for individu in population:
             self.assertTrue(1 <= len(individu) <= N_MAX)
             self.assertTrue(connexite.respecte(env, algo.coordonnees(individu), 1))
+
+    def test_limite_de_temps(self):
+        vox = couloir()
+        env = Environnement(vox, materiaux.carte_pertes(vox, ["placo"], avec_jumeau=True))
+        algo = PrepNsga(env, vox["positions_autorisees"], mu=0, rng=np.random.default_rng(0))
+        algo.lancer(n_it=50, n_pop=4, n_mu=5, temps_max=0)
+        self.assertEqual(algo.iterations_faites, 0)
+        algo.lancer(n_it=3, n_pop=4, n_mu=5, temps_max=60)
+        self.assertEqual(algo.iterations_faites, 3)
 
 
 #Vérification minimale d'un JSON Schema (type, required, properties, items), jsonschema n'étant pas installé

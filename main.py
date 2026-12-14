@@ -45,12 +45,13 @@ def main():
 
     # M3 - reproduction IWCMC 2024
     if args.iterations > 0:
-        scenarios, repartition = iwcmc.run(m, vox, "pareto.json", args.iterations)
+        scenarios, repartition = iwcmc.run(m, vox, geo, "pareto.json", args.iterations)
         print(f"pareto.json : matériaux des obstacles (part du volume) {repartition}")
         for s in scenarios:
             tailles = [f["n_equipements"] for f in s["front"]]
             plage = f"{min(tailles)} à {max(tailles)} appareils" if tailles else "aucune solution"
-            print(f"  {s['scenario']} : {plage}, {s['temps_cpu_s']} s CPU")
+            limite = "" if s["iterations"] == args.iterations else f" (limite de temps : {s['iterations']} itérations)"
+            print(f"  {s['scenario']} : {plage}, {s['temps_cpu_s']} s CPU{limite}")
 
 
 if __name__ == "__main__":

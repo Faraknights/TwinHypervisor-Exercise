@@ -11,13 +11,16 @@ from twin.iwcmc.parametres import CM_PAR_M, PAS_RAYON, PL0
 class Environnement:
     """Grille de voxels dont les obstacles ont une perte [dB/cm] ; calcule PL vers chaque voxel d'air."""
 
-    def __init__(self, vox, pertes):
+    def __init__(self, vox, pertes, a_couvrir=None):
         self.origine = np.array(vox["origine_m"])
         self.taille = np.array(vox["taille_voxel_m"])
         self.pertes = pertes
 
-        # Les voxels à couvrir : l'air (v = 1 dans l'article), seuls voxels sans perte
-        self.voxels_air = np.argwhere(pertes == 0)
+        # Les voxels à couvrir : l'air (v = 1 dans l'article), seuls voxels sans perte.
+        # a_couvrir (grille de booléens) restreint cette zone, par exemple aux espaces occupables :
+        # les ondes traversent toujours tout l'air, seule la zone où l'on mesure la couverture change.
+        air = pertes == 0
+        self.voxels_air = np.argwhere(air if a_couvrir is None else air & a_couvrir)
         self.centres = self.origine + (self.voxels_air + 0.5) * self.taille
         self.numero_voxel = {tuple(v): n for n, v in enumerate(self.voxels_air)}
 

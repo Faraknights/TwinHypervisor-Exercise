@@ -264,3 +264,24 @@ def ecrire_json(voxels, dossier_sortie):
     os.makedirs(dossier_sortie, exist_ok=True)
     with open(os.path.join(dossier_sortie, "voxels.json"), "w", encoding="utf-8") as f:
         json.dump(voxels, f, ensure_ascii=False, indent=2)
+
+
+#Voxels situés dans un espace occupable (entre le sol de son niveau et son plafond), en grille de booléens.
+#C'est la zone que le réseau radio doit couvrir (M3) : l'air hors des espaces (autour d'un bâtiment
+#qui n'est pas rectangulaire, faux plafonds, combles) laisse passer les ondes mais n'a pas à être couvert.
+def voxels_dans_espaces_occupables(vox, geometry):
+    dimensions = vox["dimensions"]
+    centres = (np.array(vox["origine_m"])
+               + (np.indices(dimensions).reshape(3, -1).T + 0.5) * np.array(vox["taille_voxel_m"]))
+    altitude = {n["globalId"]: n["altitude_m"] for n in geometry["niveaux"]}
+
+    dedans = np.zeros(len(centres), dtype=bool)
+    for espace in geometry["espaces"]:
+        if not espace["occupable"] or espace["niveau_globalId"] not in altitude or len(espace["polygone_xy"]) < 3:
+            continue
+        sol = altitude[espace["niveau_globalId"]]
+        a_la_bonne_hauteur = np.flatnonzero((centres[:, 2] >= sol) & (centres[:, 2] <= sol + espace["hauteur_m"]))
+        contour = Polygon(espace["polygone_xy"]).buffer(0)
+        dans_contour = shapely.contains_xy(contour, centres[a_la_bonne_hauteur, 0], centres[a_la_bonne_hauteur, 1])
+        dedans[a_la_bonne_hauteur[dans_contour]] = True
+    return dedans.reshape(dimensions)

@@ -32,3 +32,4 @@ CM_PAR_M = 100
 N_MAX = 10             # nombre maximal d'appareils (les figures 4 et 5 s'arrêtent à 10)
 PAS_RAYON = 0.1        # pas d'échantillonnage le long d'un rayon [m] (< plus petite arête de voxel)
 GRAINE = 0             # graine aléatoire : les résultats doivent pouvoir être recalculés
+TEMPS_MAX_S = 180      # temps réel maximal d'un scénario de PREP-NSGA [s] (chaîne lancée en direct)
