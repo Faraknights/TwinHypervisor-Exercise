@@ -339,7 +339,7 @@ ex:Espace_0pNy6pOyf7JPmXRLgxs3sW a bot:Space ;
     ssi:area 135.151 ;
     ssi:hasStatus ssi:Normal ;
     ssi:ifcGlobalId "0pNy6pOyf7JPmXRLgxs3sW" ;
-    ssi:occupiable true ;
+    ssi:occupiable false ;
     ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime .
 
 ex:Niveau_1xS3BCk291UvhgP2dvNsgp a bot:Storey ;
@@ -37603,7 +37603,7 @@ ex:Espace_0BTBFw6f90Nfh9rP1dl_3P a bot:Space ;
     ssi:hasStatus ssi:Normal ;
     ssi:ifcGlobalId "2gRXFgjRn2HPE$YoDLX3FC" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dl_3C ;
-    ssi:occupiable true ;
+    ssi:occupiable false ;
     ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CO_B205,
         ex:SD_B205,
@@ -37618,7 +37618,7 @@ ex:Espace_0BTBFw6f90Nfh9rP1dl_3P a bot:Space ;
     ssi:hasStatus ssi:Normal ;
     ssi:ifcGlobalId "2gRXFgjRn2HPE$YoDLX3FV" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dlXre ;
-    ssi:occupiable true ;
+    ssi:occupiable false ;
     ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CO_A205,
         ex:SD_A205,

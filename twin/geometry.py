@@ -257,8 +257,9 @@ def get_geometry(m):
         #Je ne savais pas vraiment comment définir si un espace est occupable ou pas,
         #et comme F3 dans ontologie indique que chaque pièce occupable doit être équipé d'un capteur
         #Je préfère ne pas faire une règle trop stricte et je considère qu'un espace est occupable 
-        # si sa hauteur est supérieure à 1.8m et sa surface supérieure à 1m²
-        occupable = hauteur >= 1.8 and surface >= 1.0
+        # si sa hauteur est supérieure à 1.8m et sa surface supérieure à 2m² (on ne séjourne pas dans
+        # un placard). Il doit aussi être relié au reste du bâtiment : vérifié après les liaisons.
+        occupable = hauteur >= 1.8 and surface >= 2.0
 
         contours[gid] = contour
         a_virtuel[gid] = any(
@@ -449,6 +450,13 @@ def get_geometry(m):
             "distance_de_vers_m": distance_evacuation(contours[de], passages[paire]),
             "distance_vers_de_m": distance_evacuation(contours[vers], passages[paire]),
         })
+
+    # Un espace sans aucune liaison ni sortie n'est pas occupable : on ne peut ni y entrer, ni en évacuer
+    relies = {gid for paire in paires for gid in paire}
+    relies |= {porte["espaces"][0] for porte in geometry["portes"] if porte["sortie"]}
+    for espace in espaces:
+        if espace["globalId"] not in relies:
+            espace["occupable"] = False
 
     return geometry
 

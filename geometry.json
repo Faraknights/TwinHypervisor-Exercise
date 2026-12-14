@@ -836,7 +836,7 @@
       ],
       "surface_m2": 1.419,
       "hauteur_m": 2.587,
-      "occupable": true
+      "occupable": false
     },
     {
       "globalId": "2gRXFgjRn2HPE$YoDLX3FC",
@@ -868,7 +868,7 @@
       ],
       "surface_m2": 1.396,
       "hauteur_m": 2.587,
-      "occupable": true
+      "occupable": false
     },
     {
       "globalId": "10mjSDZJj9gPS2PrQaxa3z",
@@ -964,7 +964,7 @@
       ],
       "surface_m2": 135.151,
       "hauteur_m": 3.0,
-      "occupable": true
+      "occupable": false
     }
   ],
   "portes": [
