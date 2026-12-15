@@ -1,4 +1,11 @@
 
+"""M4.1 - Caméras sur les chemins d'évacuation, avec le modèle de [PIMRC] transposé en 3D.
+
+Ce qu'il faut voir : les voxels des chemins d'évacuation (chemins_evacuation.py), et chacun de face dans
+chacun de ses sens de marche (full-view, lambda = 45°). Caméras possibles : une position par colonne de voxels
+des espaces occupables, à la hauteur de pose, et NB_ORIENTATIONS azimuts par position. Choix des caméras :
+recouvrement glouton (recouvrement.py) jusqu'à couverture_video_min, puis retrait des caméras redondantes.
+"""
 import json
 import time
 from pathlib import Path
@@ -7,49 +14,28 @@ import numpy as np
 from shapely import contains_xy
 from shapely.geometry import Polygon
 
+from .grille import centres_colonnes, grille_obstacles, voxel_de
+from .recouvrement import recouvrement_glouton
+
 LAMBDA_DEG = 45.0       # seuil du full-view de [PIMRC] (tableau II : lambda = pi/4)
 NB_ORIENTATIONS = 8     # azimuts essayés pour chaque position : tous les 45°
 PAS_RAYON = 0.1         # pas d'échantillonnage de la ligne de vue [m]
 MARGE_MUR = 0.2         # distance minimale entre une caméra et un mur, en plan [m]
-TYPE_PORTE = "IfcDoor"
 DESCENTE_MAX = 0.5      # si le plafond est trop bas pour la hauteur de pose, on descend au plus de 0,5 m
 
 
-#Déploie les caméras, écrit devices.json (format de schemas/devices.schema.json) et, dans dossier,
-#cameras.json (couverture obtenue, voxels vus par chaque caméra) pour le visualiseur et le M4.4
-def run(geo, vox, cellules, chemin_parametres, fichier, dossier):
-    resultat = deployer(geo, vox, cellules, lire_parametres(chemin_parametres))
-    devices = {
-        "parametres": Path(chemin_parametres).name,
-        "objectif": {
-            "valeur": len(resultat["cameras"]),
-            "statut_solveur": "glouton + suppression des redondances",
-            "temps_s": resultat["temps_s"],
-            "mode": "3D",
-        },
-        "equipements": [{
-            "id": f"CAM-{n + 1:03d}",
-            "type": "Camera",
-            "espace_globalId": c["espace_globalId"],
-            "x": c["position_m"][0],
-            "y": c["position_m"][1],
-            "z": c["position_m"][2],
-            "orientation_deg": c["orientation_deg"],
-            "inclinaison_deg": c["inclinaison_deg"],
-        } for n, c in enumerate(resultat["cameras"])],
-    }
-    with open(fichier, "w", encoding="utf-8") as f:
-        json.dump(devices, f, indent=2, ensure_ascii=False)
+#Déploie les caméras et écrit, dans dossier, cameras.json (couverture obtenue, voxels vus par chaque caméra)
+#pour le visualiseur et le M4.4. devices.json est écrit par devices.py. parametres : parametres.json lu.
+def run(geo, vox, cellules, parametres, dossier):
+    resultat = deployer(geo, vox, cellules, lire_parametres(parametres))
     Path(dossier).mkdir(parents=True, exist_ok=True)
     with open(Path(dossier) / "cameras.json", "w", encoding="utf-8") as f:
         json.dump(resultat, f, ensure_ascii=False)
     return resultat
 
 
-#Lit les paramètres des caméras dans parametres.json
-def lire_parametres(chemin):
-    with open(chemin, encoding="utf-8") as f:
-        p = json.load(f)
+#Paramètres des caméras, extraits de parametres.json (déjà lu)
+def lire_parametres(p):
     return {
         "champ_h": p["camera_champ_horizontal_deg"],
         "champ_v": p["camera_champ_vertical_deg"],
@@ -127,17 +113,6 @@ def deployer(geo, vox, cellules, param):
     }
 
 
-#Grille de booléens : vrai pour un voxel obstacle. Les portes n'en sont pas : pendant une évacuation, les
-#portes du chemin sont ouvertes, et la personne qui arrive devant une porte est filmée depuis l'autre côté.
-def grille_obstacles(vox, sans_portes=False):
-    portes = {n for n, e in enumerate(vox["elements"]) if e["type"] == TYPE_PORTE}
-    obstacle = np.zeros(vox["dimensions"], dtype=bool)
-    for i, j, k, element in vox["obstacles"]:
-        if not (sans_portes and element in portes):
-            obstacle[i, j, k] = True
-    return obstacle
-
-
 #Positions possibles : centre (en plan) de chaque voxel d'un espace occupable, à MARGE_MUR des murs au moins,
 #à la hauteur de pose au-dessus du sol de l'espace. Si ce voxel touche déjà le plafond (obstacle), la caméra
 #descend dans le premier voxel d'air en dessous, au plus DESCENTE_MAX plus bas.
@@ -145,8 +120,7 @@ def positions_candidates(geo, vox, obstacle, param):
     origine, taille = np.array(vox["origine_m"]), np.array(vox["taille_voxel_m"])
     dimensions = np.array(vox["dimensions"])
     sol = {n["globalId"]: n["altitude_m"] for n in geo["niveaux"]}
-    i, j = np.meshgrid(np.arange(dimensions[0]), np.arange(dimensions[1]), indexing="ij")
-    xs, ys = (origine[0] + (i.ravel() + 0.5) * taille[0]), (origine[1] + (j.ravel() + 0.5) * taille[1])
+    xs, ys = centres_colonnes(vox)
 
     positions, espaces = [], []
     for e in geo["espaces"]:
@@ -200,42 +174,9 @@ def ce_que_voit(position, centres, cellule_du_couple, direction_du_couple, obsta
 def ligne_de_vue_libre(position, cibles, obstacle, vox):
     if len(cibles) == 0:
         return np.zeros(0, dtype=bool)
-    origine, taille = np.array(vox["origine_m"]), np.array(vox["taille_voxel_m"])
     nb_pas = int(np.ceil(np.linalg.norm(cibles - position, axis=1).max() / PAS_RAYON))
     libre = np.ones(len(cibles), dtype=bool)
     for s in range(1, nb_pas):
-        points = position + (s / nb_pas) * (cibles - position)
-        ijk = np.clip(np.floor((points - origine) / taille).astype(int), 0, np.array(obstacle.shape) - 1)
+        ijk = voxel_de(vox, position + (s / nb_pas) * (cibles - position))
         libre &= ~obstacle[ijk[:, 0], ijk[:, 1], ijk[:, 2]]
     return libre
-
-
-#Recouvrement d'ensembles glouton. groupe : la sorte de chaque élément ; objectifs : pour chaque sorte, le
-#nombre d'éléments à couvrir. On prend à chaque fois la caméra qui couvre le plus d'éléments encore non
-#couverts, jusqu'à atteindre les objectifs ; puis on retire les caméras sans lesquelles ils restent atteints.
-def recouvrement_glouton(couverts_par, groupe, objectifs):
-    def atteints(couvert):
-        return all(np.sum(couvert[groupe == g]) >= objectif for g, objectif in enumerate(objectifs))
-
-    couvert = np.zeros(len(groupe), dtype=bool)
-    choisies = []
-    while couverts_par and not atteints(couvert):
-        gains = [int((~couvert[c]).sum()) for c in couverts_par]
-        meilleure = int(np.argmax(gains))
-        if gains[meilleure] == 0:
-            break
-        choisies.append(meilleure)
-        couvert[couverts_par[meilleure]] = True
-
-    # Suppression des redondances (en commençant par les dernières choisies, qui couvrent le moins) :
-    # nombre_de_vues compte, pour chaque élément, les caméras choisies qui le couvrent
-    nombre_de_vues = np.zeros(len(groupe), dtype=int)
-    for k in choisies:
-        nombre_de_vues[couverts_par[k]] += 1
-    for k in reversed(list(choisies)):
-        nombre_de_vues[couverts_par[k]] -= 1
-        if atteints(nombre_de_vues > 0):
-            choisies.remove(k)
-        else:
-            nombre_de_vues[couverts_par[k]] += 1
-    return choisies

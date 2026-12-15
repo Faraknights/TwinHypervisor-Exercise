@@ -1,9 +1,22 @@
+"""Chaîne complète : IFC -> géométrie (M1) -> graphe (M2) -> déploiement SSI (M4) -> M3.
+
+Ordre :
+  1. M1     géométrie, puis M2 : structure du graphe (ne dépend que de la géométrie)
+  2. M1.3   voxels, chemins d'évacuation (Dijkstra) et carte des pertes radio, calculés une fois pour tous
+  3. M4     caméras, détecteurs et déclencheurs, réseau (+ relais), devices.json, ajout au graphe (M4.4)
+  4. M2.4   validation SHACL et écriture de kg.ttl
+  5. M3     reproduction IWCMC : le plus long, utilisé par personne ensuite, sauté avec --iterations 0
+Si le M4 échoue sur une maquette, l'erreur est affichée et le graphe est tout de même validé et écrit.
+"""
 import argparse
 import json
+import traceback
 
 import ifcopenshell
 
-from twin import cameras, chemins_evacuation, geometry, graphe, iwcmc, voxels
+from twin import geometry, graphe, iwcmc, ssi, voxels
+from twin.evacuation import chemins_vers_sortie
+from twin.iwcmc import materiaux
 
 
 def main():
@@ -20,51 +33,83 @@ def main():
     with open(args.parametres, encoding="utf-8") as f:
         parametres = json.load(f)
 
-    # M1.1 - M1.2 - M1.4
+    # 1. M1.1 - M1.2 - M1.4, puis M2.2 - M2.3 : structure du graphe
     geo = geometry.run(m, "geometry.json")
     print(f"geometry.json : {len(geo['espaces'])} espaces, {len(geo['liaisons'])} liaisons, "
           f"{len(geo['anomalies'])} anomalies")
+    kg = construire_graphe(geo, m, args.observations, parametres)
 
-    # M1.3
-    vox, grille = voxels.run(m, geo, args.sortie, parametres["pas_grille_m"])
+    # 2. M1.3, et ce que plusieurs modules partagent
+    vox, _ = voxels.run(m, geo, args.sortie, parametres["pas_grille_m"])
     nb_positions = sum(len(p) for p in vox["positions_autorisees"].values())
     print(f"{args.sortie}/voxels.json : grille {vox['dimensions']}, {nb_positions} positions autorisées")
+    chemins = chemins_vers_sortie(geo)                   # chemins des caméras (M4.1) et du graphe (M4.4)
+    categories = materiaux.categories_elements(m, vox)   # matériaux du jumeau : M4.3 et M3
+    pertes = materiaux.carte_pertes(vox, categories, avec_jumeau=True)
 
-    # M4 (préparation) - voxels des chemins d'évacuation, que les caméras devront voir
-    cellules = chemins_evacuation.run(geo, vox, args.sortie)
-    print(f"{args.sortie}/chemins_evacuation.json : {len(cellules)} voxels de chemin")
+    # 3. M4
+    try:
+        deployer_ssi(geo, vox, chemins, pertes, parametres, args, kg)
+    except Exception:
+        traceback.print_exc()
+        print("  ! M4 interrompu : le graphe est validé et écrit sans le déploiement SSI")
 
-    # M4.1 - caméras sur les chemins d'évacuation
-    deploiement = cameras.run(geo, vox, cellules, args.parametres, "devices.json", args.sortie)
-    print(f"devices.json : {len(deploiement['cameras'])} caméras, voxels de chemin vus "
-          f"{deploiement['couverture']:.1%}, full-view {deploiement['couverture_full_view']:.1%} "
-          f"({len(deploiement['cellules_sans_full_view'])} voxels jamais vus de face), {deploiement['temps_s']} s")
-
-    # M2.2 - M2.3
-    kg, bilan = graphe.run(geo, m, args.observations, args.parametres, "kg.ttl")
-    print(f"kg.ttl : {len(kg)} triplets, {bilan['escaliers']} escaliers, "
-          f"{bilan['equipements_ifc']} équipements SSI lus dans l'IFC, {bilan['observations']} observations")
-    if bilan["equipements_non_places"]:
-        print(f"  ! {len(bilan['equipements_non_places'])} équipements IFC hors de tout espace, ignorés : "
-              f"{bilan['equipements_non_places']}")
-    if bilan["espaces_inconnus"]:
-        print(f"  ! observations ignorées : espaces absents de la maquette {bilan['espaces_inconnus']}")
-
-    # M2.4 - validation SHACL des formes publiques
+    # 4. M2.4 - validation SHACL des formes publiques
     conforme, violations = graphe.valider(kg)
     print(f"SHACL (formes publiques) : {'conforme' if conforme else 'NON conforme'}")
     for message, nombre in violations.items():
         print(f"  - {nombre} x {message}")
+    graphe.ecrire(kg, "kg.ttl")
+    print(f"kg.ttl : {len(kg)} triplets")
 
-    # M3 - reproduction IWCMC 2024
+    # 5. M3 - reproduction IWCMC 2024
     if args.iterations > 0:
-        scenarios, repartition = iwcmc.run(m, vox, geo, "pareto.json", args.iterations)
+        scenarios, repartition = iwcmc.run(m, vox, geo, "pareto.json", args.iterations, categories, pertes)
         print(f"pareto.json : matériaux des obstacles (part du volume) {repartition}")
         for s in scenarios:
             tailles = [f["n_equipements"] for f in s["front"]]
             plage = f"{min(tailles)} à {max(tailles)} appareils" if tailles else "aucune solution"
             limite = "" if s["iterations"] == args.iterations else f" (limite de temps : {s['iterations']} itérations)"
             print(f"  {s['scenario']} : {plage}, {s['temps_cpu_s']} s CPU{limite}")
+
+
+#M2.2 - M2.3 : niveaux, espaces, portes, liaisons, éléments de l'IFC, observations, paramètres
+def construire_graphe(geo, m, chemin_observations, parametres):
+    kg, bilan = graphe.construire_graphe(geo, m, chemin_observations, parametres)
+    print(f"graphe : {len(kg)} triplets, {bilan['escaliers']} escaliers, "
+          f"{bilan['equipements_ifc']} équipements SSI lus dans l'IFC, {bilan['observations']} observations")
+    if bilan["equipements_non_places"]:
+        print(f"  ! {len(bilan['equipements_non_places'])} équipements IFC hors de tout espace, ignorés : "
+              f"{bilan['equipements_non_places']}")
+    if bilan["espaces_inconnus"]:
+        print(f"  ! observations ignorées : espaces absents de la maquette {bilan['espaces_inconnus']}")
+    return kg
+
+
+#M4.1 à M4.4 : écrit devices.json (twin/ssi) et ajoute le déploiement au graphe kg
+def deployer_ssi(geo, vox, chemins, pertes, parametres, args, kg):
+    r = ssi.run(geo, vox, chemins, pertes, parametres, args.parametres, args.sortie, "devices.json")
+    cameras, detection, reseau = r["cameras"], r["detection"], r["reseau"]
+    print(f"{args.sortie}/chemins_evacuation.json : {len(r['cellules'])} voxels de chemin")
+    print(f"caméras : {len(cameras['cameras'])}, voxels de chemin vus "
+          f"{cameras['couverture']:.1%}, full-view {cameras['couverture_full_view']:.1%} "
+          f"({len(cameras['cellules_sans_full_view'])} voxels jamais vus de face), {cameras['temps_s']} s")
+    print(f"détecteurs : {len(detection['detecteurs'])}, déclencheurs manuels : "
+          f"{len(detection['declencheurs'])}, zones de détection : {len(detection['zones'])}, {detection['temps_s']} s")
+    for d in detection["declencheurs_trop_loin"]:
+        print(f"  ! déclencheur à {d['distance_sortie_m']} m de la sortie {d['sortie_globalId']}")
+    sans_plafond = {d["espace_globalId"] for d in detection["detecteurs"] if d["sans_position_autorisee"]}
+    if sans_plafond:
+        print(f"  ! espaces sans position autorisée, détecteur placé au centre : {sorted(sans_plafond)}")
+    print(f"{args.sortie}/reseau_ssi.json : {len(reseau['liens'])} liaisons, Γ = {reseau['gamma_initial']} sans relais, "
+          f"{len(reseau['relais'])} relais ajoutés -> Γ = {reseau['gamma']} (mu = {reseau['mu']} "
+          f"{'respecté' if reseau['respecte'] else 'NON respecté'}), {reseau['temps_s']} s")
+    print(f"devices.json : {r['devices']['objectif']['valeur']} équipements")
+
+    # M4.4 - le déploiement dans le graphe
+    nb_equipements, nb_chemins = graphe.ajouter_deploiement(
+        kg, geo, r["devices"]["equipements"], r["cellules"], cameras["vue_par_camera"], reseau["liens"], chemins)
+    print(f"graphe : {nb_equipements} équipements du M4 et {nb_chemins} chemins d'évacuation ajoutés")
 
 
 if __name__ == "__main__":

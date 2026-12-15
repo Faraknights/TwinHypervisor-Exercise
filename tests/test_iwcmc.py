@@ -154,6 +154,20 @@ class TestPrepNsga(unittest.TestCase):
         algo.lancer(n_it=3, n_pop=4, n_mu=5, temps_max=60)
         self.assertEqual(algo.iterations_faites, 3)
 
+    def test_limite_de_temps_au_milieu_d_une_iteration(self):
+        # Le temps s'écoule après 3 mutations : l'itération en cours s'arrête là, sans attendre ses 1000 mutations
+        vox = couloir()
+        env = Environnement(vox, materiaux.carte_pertes(vox, ["placo"], avec_jumeau=True))
+        algo = PrepNsga(env, vox["positions_autorisees"], mu=0, rng=np.random.default_rng(0))
+        mutations = []
+        muter = algo.muter
+        algo.muter = lambda individu: mutations.append(1) or muter(individu)
+        algo.temps_ecoule = lambda: len(mutations) >= 3
+        population = algo.lancer(n_it=50, n_pop=4, n_mu=1000, temps_max=60)
+        self.assertEqual(len(mutations), 3)
+        self.assertEqual(algo.iterations_faites, 1)
+        self.assertTrue(population)
+
 
 #Vérification minimale d'un JSON Schema (type, required, properties, items), jsonschema n'étant pas installé
 TYPES = {"object": dict, "array": list, "string": str, "number": (int, float), "integer": int}

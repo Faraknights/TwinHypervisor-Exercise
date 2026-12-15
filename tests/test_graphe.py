@@ -3,6 +3,7 @@
 Lancement depuis la racine du dépôt :  python -m unittest discover tests
 """
 import csv
+import json
 import unittest
 from pathlib import Path
 
@@ -16,7 +17,7 @@ from twin.graphe.vocabulaire import BOT, SOSA, SSI, SSN
 RACINE = Path(__file__).resolve().parent.parent
 IFC = RACINE / "duplex_TwinHypervisor.ifc"
 OBSERVATIONS = RACINE / "observations.csv"
-PARAMETRES = RACINE / "parametres.json"
+PARAMETRES = json.loads((RACINE / "parametres.json").read_text(encoding="utf-8"))
 IFC_ELECTRIQUE = RACINE / "maquettes_test" / "duplex_elec" / "Duplex_Electrical_20121207.ifc"
 
 PREFIXES = """PREFIX ssi: <https://ligm.univ-eiffel.fr/twinhypervisor/ssi#>

@@ -18,15 +18,17 @@ import numpy as np
 from shapely.geometry import LineString, Point, Polygon
 
 from twin.evacuation import chemins_vers_sortie
+from .grille import grille_obstacles, indices
 
 HAUTEUR_VISAGE = 1.6   # hauteur des cellules au-dessus du sol [m] : on filme le visage des personnes
 MARGE_MUR = 0.3        # on ne marche pas collé aux murs [m]
 PAS_M = 0.1            # pas d'échantillonnage des tracés [m] (plus petit qu'un voxel)
 
 
-#Écrit output/chemins_evacuation.json et renvoie la liste des cellules
-def run(geo, vox, dossier_sortie="output"):
-    cellules = cellules_de_chemin(geo, vox)
+#Écrit output/chemins_evacuation.json et renvoie la liste des cellules. chemins : résultat de
+#evacuation.chemins_vers_sortie, recalculé s'il n'est pas donné
+def run(geo, vox, dossier_sortie="output", chemins=None):
+    cellules = cellules_de_chemin(geo, vox, chemins)
     with open(os.path.join(dossier_sortie, "chemins_evacuation.json"), "w", encoding="utf-8") as f:
         json.dump({"hauteur_visage_m": HAUTEUR_VISAGE, "cellules": cellules}, f, ensure_ascii=False)
     return cellules
@@ -34,14 +36,12 @@ def run(geo, vox, dossier_sortie="output"):
 
 #Liste des voxels de chemin : {"voxel": [i, j, k], "centre_m": [x, y, z], "directions": [[dx, dy], ...],
 #"espaces": [...], "sortie": vrai pour les voxels de la dernière longueur de voxel avant une porte de sortie}
-def cellules_de_chemin(geo, vox):
-    liste_traces = traces(geo)
+def cellules_de_chemin(geo, vox, chemins=None):
+    liste_traces = traces(geo, chemins)
 
     origine, taille = np.array(vox["origine_m"]), np.array(vox["taille_voxel_m"])
     dimensions = np.array(vox["dimensions"])
-    obstacle = np.zeros(dimensions, dtype=bool)
-    for i, j, k, _ in vox["obstacles"]:
-        obstacle[i, j, k] = True
+    obstacle = grille_obstacles(vox)
 
     cellules = {}
     for espace, points, vers_sortie in liste_traces:
@@ -53,7 +53,7 @@ def cellules_de_chemin(geo, vox):
             direction = [round(float((x1 - x0) / longueur), 3), round(float((y1 - y0) / longueur), 3)]
             for t in np.linspace(0, 1, max(2, int(np.ceil(longueur / PAS_M)) + 1)):
                 point = np.array([x0 + t * (x1 - x0), y0 + t * (y1 - y0), z0 + t * (z1 - z0) + HAUTEUR_VISAGE])
-                voxel = tuple(int(c) for c in np.floor((point - origine) / taille))
+                voxel = tuple(int(c) for c in indices(vox, point))
                 if not all(0 <= c < d for c, d in zip(voxel, dimensions)) or obstacle[voxel]:
                     continue
                 cellule = cellules.setdefault(voxel, {
@@ -75,7 +75,7 @@ def cellules_de_chemin(geo, vox):
 
 #Tracés de marche, espace par espace : liste de (globalId de l'espace, [(x, y, z du sol), ...], vrai si le
 #tracé finit à une porte de sortie du bâtiment)
-def traces(geo):
+def traces(geo, chemins=None):
     espaces = {e["globalId"]: e for e in geo["espaces"]}
     sol = {n["globalId"]: n["altitude_m"] for n in geo["niveaux"]}
     passages = {frozenset((l["de"], l["vers"])): l["point_xy"] for l in geo["liaisons"]}
@@ -88,7 +88,7 @@ def traces(geo):
     sortie_de = {}
     sort_du_batiment = set()   # espaces dont le point de sortie est une porte de sortie du bâtiment
     arrivees = {}   # espace -> points (et altitudes) par lesquels arrivent les espaces précédents
-    for chemin in chemins_vers_sortie(geo).values():
+    for chemin in (chemins or chemins_vers_sortie(geo)).values():
         if chemin is None:
             continue
         suite = chemin["espaces"]

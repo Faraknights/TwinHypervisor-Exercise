@@ -114,3 +114,14 @@ ssi:OccupancyCamera rdfs:subClassOf
 # qu'elle compare des valeurs comparables (seuils de Pang : 0,0328 /m, 60 °C, 1 000 ppm).
 ssi:unit a owl:DatatypeProperty ; rdfs:domain sosa:Observation ; rdfs:range xsd:string ;
     rdfs:label "unité du résultat (telle qu'écrite dans observations.csv)"@fr .
+
+# ---------- Réseau SSI (M4.3) ----------
+# Relais radio ajouté pour que le réseau respecte Gamma >= mu (type IoTNode de devices.json).
+# Il fait partie du système SSI sans être un capteur : comme le déclencheur manuel, un ssi:SafetyDevice.
+ssi:IoTNode a owl:Class ; rdfs:subClassOf ssi:SafetyDevice ;
+    rdfs:label "Relais radio du réseau SSI"@fr .
+
+# Liaison radio : les deux équipements s'entendent (marge positive dans les deux sens, modèle du M3).
+ssi:communicatesWith a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:domain ssi:SafetyDevice ; rdfs:range ssi:SafetyDevice ;
+    rdfs:label "communique par radio avec"@fr .

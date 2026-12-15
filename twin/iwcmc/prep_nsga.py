@@ -63,7 +63,9 @@ class PrepNsga:
     def temps_ecoule(self):
         return time.perf_counter() > self.fin
 
-    #Algorithme 1, arrêté au bout de temps_max secondes même si les n_it itérations ne sont pas finies
+    #Algorithme 1, arrêté au bout de temps_max secondes même si les n_it itérations ne sont pas finies.
+    #Le temps est vérifié avant chaque mutation, pas seulement à chaque itération : sur un grand bâtiment,
+    #avec mu > 0, une seule itération (n_mu vérifications de connexité) peut durer plusieurs minutes.
     def lancer(self, n_it=N_IT, n_pop=N_POP, n_mu=N_MU, temps_max=TEMPS_MAX_S):
         self.fin = time.perf_counter() + temps_max
         self.iterations_faites = 0
@@ -76,10 +78,15 @@ class PrepNsga:
                 break
             self.iterations_faites += 1
             for _ in range(n_mu):
+                if self.temps_ecoule():
+                    break   # dernière itération incomplète : on garde les enfants déjà produits
                 parent = population[self.rng.integers(len(population))]
                 enfant = self.muter(parent)
                 # Les individus qui ne respectent pas la contrainte sont écartés
                 if enfant is not None and enfant not in population and self.est_valide(enfant):
+                    # Score calculé tout de suite, sous le contrôle du temps : sinon garder_les_meilleurs
+                    # calculerait ensuite les scores de tous les enfants d'un coup, sans pouvoir s'arrêter
+                    self.f_obj(enfant)
                     population.append(enfant)
             population = self.garder_les_meilleurs(population, n_pop)
 
@@ -96,6 +103,7 @@ class PrepNsga:
             individu = {self.rng.choice(self.etages[k % len(self.etages)]) for k in range(taille)}
             individu = tuple(sorted(int(n) for n in individu))
             if individu not in population and self.est_valide(individu):
+                self.f_obj(individu)   # même raison que dans lancer : score sous le contrôle du temps
                 population.append(individu)
         return population
 

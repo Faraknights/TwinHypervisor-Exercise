@@ -31,12 +31,17 @@ from twin.iwcmc.propagation import Environnement
 
 
 #Lance les 4 scénarios (avec / sans jumeau, mu = 0 / 3) en parallèle et écrit pareto.json
-def run(m, vox, geo, fichier="pareto.json", n_it=parametres.N_IT):
+#categories, pertes_jumeau : materiaux.categories_elements et la carte des pertes avec jumeau, si elles
+#sont déjà calculées (main.py les partage avec le M4.3) ; sinon calculées ici
+def run(m, vox, geo, fichier="pareto.json", n_it=parametres.N_IT, categories=None, pertes_jumeau=None):
     debut = time.perf_counter()
-    categories = materiaux.categories_elements(m, vox)
+    if categories is None:
+        categories = materiaux.categories_elements(m, vox)
+    if pertes_jumeau is None:
+        pertes_jumeau = materiaux.carte_pertes(vox, categories, avec_jumeau=True)
     a_couvrir = zone_a_couvrir(vox, geo)
     environnements = {
-        "avec jumeau": Environnement(vox, materiaux.carte_pertes(vox, categories, avec_jumeau=True), a_couvrir),
+        "avec jumeau": Environnement(vox, pertes_jumeau, a_couvrir),
         "sans jumeau": Environnement(vox, materiaux.carte_pertes(vox, categories, avec_jumeau=False), a_couvrir),
     }
     reel = environnements["avec jumeau"]

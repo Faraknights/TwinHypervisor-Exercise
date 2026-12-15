@@ -5,7 +5,8 @@ from pathlib import Path
 
 from shapely.geometry import Point, Polygon
 
-from twin import chemins_evacuation, evacuation
+from twin import evacuation
+from twin.ssi import chemins_evacuation
 
 RACINE = Path(__file__).resolve().parents[1]
 

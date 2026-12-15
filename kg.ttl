@@ -7,12 +7,9 @@
 @prefix ssn: <http://www.w3.org/ns/ssn/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-ex:Batiment a sosa:Platform,
-        bot:Building ;
-    bot:hasStorey ex:Niveau_1xS3BCk291UvhgP2dvNMKI,
-        ex:Niveau_1xS3BCk291UvhgP2dvNMQJ,
-        ex:Niveau_1xS3BCk291UvhgP2dvNsgp,
-        ex:Niveau_1xS3BCk291UvhgP2dvNtSE .
+ex:Deploiement a ssi:DeviceDeployment ;
+    ssn:deployedOnPlatform ex:Batiment ;
+    ssn:deployedSystem ex:SystemeSSI .
 
 <https://ligm.univ-eiffel.fr/twinhypervisor/kg#Distance_0BTBFw6f90Nfh9rP1dlXr$_0BTBFw6f90Nfh9rP1dlXr2> a ssi:EvacuationDistance ;
     ssi:connectionType "ouverture" ;
@@ -268,14 +265,6 @@ ex:Parametres a ssi:Parameters ;
         <https://ligm.univ-eiffel.fr/twinhypervisor/kg#Espace_2gRXFgjRn2HPE$YoDLX3FV> ;
     ssi:ifcGlobalId "1aj$VJZFn2TxepZUBcKpac" .
 
-ex:Porte_1hOSvn6df7F8_7GcBWlRGQ a ssi:Exit ;
-    ssi:connects ex:Espace_0BTBFw6f90Nfh9rP1dlXrr ;
-    ssi:ifcGlobalId "1hOSvn6df7F8_7GcBWlRGQ" .
-
-ex:Porte_1hOSvn6df7F8_7GcBWlRH8 a ssi:Exit ;
-    ssi:connects ex:Espace_0BTBFw6f90Nfh9rP1dl_3Q ;
-    ssi:ifcGlobalId "1hOSvn6df7F8_7GcBWlRH8" .
-
 ex:Porte_1hOSvn6df7F8_7GcBWlS8Z a ssi:Door ;
     ssi:connects ex:Espace_0BTBFw6f90Nfh9rP1dlXrr,
         ex:Espace_0BTBFw6f90Nfh9rP1dlXru ;
@@ -296,14 +285,6 @@ ex:Porte_1hOSvn6df7F8_7GcBWlSFK a ssi:Door ;
         ex:Espace_0BTBFw6f90Nfh9rP1dl_3G ;
     ssi:ifcGlobalId "1hOSvn6df7F8_7GcBWlSFK" .
 
-ex:Porte_1s1jVhK8z0pgKYcr9jt781 a ssi:Exit ;
-    ssi:connects ex:Espace_0BTBFw6f90Nfh9rP1dl_CZ ;
-    ssi:ifcGlobalId "1s1jVhK8z0pgKYcr9jt781" .
-
-ex:Porte_1s1jVhK8z0pgKYcr9jt7AB a ssi:Exit ;
-    ssi:connects ex:Espace_0BTBFw6f90Nfh9rP1dlXr2 ;
-    ssi:ifcGlobalId "1s1jVhK8z0pgKYcr9jt7AB" .
-
 ex:Porte_2OBrcmyk58NupXoVOHUuXp a ssi:Door ;
     ssi:connects ex:Espace_0BTBFw6f90Nfh9rP1dl_3A,
         ex:Espace_0BTBFw6f90Nfh9rP1dl_3G ;
@@ -323,6 +304,13 @@ ex:Porte_2OBrcmyk58NupXoVOHUvVV a ssi:Door ;
     ssi:connects ex:Espace_0BTBFw6f90Nfh9rP1dlXrc,
         ex:Espace_0BTBFw6f90Nfh9rP1dlXri ;
     ssi:ifcGlobalId "2OBrcmyk58NupXoVOHUvVV" .
+
+ex:Batiment a sosa:Platform,
+        bot:Building ;
+    bot:hasStorey ex:Niveau_1xS3BCk291UvhgP2dvNMKI,
+        ex:Niveau_1xS3BCk291UvhgP2dvNMQJ,
+        ex:Niveau_1xS3BCk291UvhgP2dvNsgp,
+        ex:Niveau_1xS3BCk291UvhgP2dvNtSE .
 
 ex:Escalier_0wkEuT1wr1kOyafLY4v_O1 a ssi:Stair ;
     rdfs:label "Stair:Residential - 200mm Max Riser 250mm Tread:151086" ;
@@ -33047,6 +33035,707 @@ ex:Obs_TH_B205_90 a sosa:Observation ;
     sosa:resultTime "2026-11-20T10:01:30+00:00"^^xsd:dateTime ;
     ssi:unit "degC" .
 
+ex:SystemeSSI a ssi:FireSafetySystem ;
+    ssn:hasSubSystem ex:Equipement_CAM-001,
+        ex:Equipement_CAM-002,
+        ex:Equipement_CAM-003,
+        ex:Equipement_CAM-004,
+        ex:Equipement_CAM-005,
+        ex:Equipement_CAM-006,
+        ex:Equipement_CAM-007,
+        ex:Equipement_CAM-008,
+        ex:Equipement_CAM-009,
+        ex:Equipement_CAM-010,
+        ex:Equipement_CAM-011,
+        ex:Equipement_CAM-012,
+        ex:Equipement_CAM-013,
+        ex:Equipement_CAM-014,
+        ex:Equipement_CAM-015,
+        ex:Equipement_CAM-016,
+        ex:Equipement_CAM-017,
+        ex:Equipement_CAM-018,
+        ex:Equipement_CAM-019,
+        ex:Equipement_DF-001,
+        ex:Equipement_DF-002,
+        ex:Equipement_DF-003,
+        ex:Equipement_DF-004,
+        ex:Equipement_DF-005,
+        ex:Equipement_DF-006,
+        ex:Equipement_DF-007,
+        ex:Equipement_DF-008,
+        ex:Equipement_DF-009,
+        ex:Equipement_DF-010,
+        ex:Equipement_DF-011,
+        ex:Equipement_DF-012,
+        ex:Equipement_DF-013,
+        ex:Equipement_DF-014,
+        ex:Equipement_DF-015,
+        ex:Equipement_DF-016,
+        ex:Equipement_DF-017,
+        ex:Equipement_DF-018,
+        ex:Equipement_DM-001,
+        ex:Equipement_DM-002,
+        ex:Equipement_DM-003,
+        ex:Equipement_DM-004 .
+
+<https://ligm.univ-eiffel.fr/twinhypervisor/kg#Chemin_0BTBFw6f90Nfh9rP1dlXr$> a ssi:EvacuationPath ;
+    ssi:coverageRatio 1.0 ;
+    ssi:pathFrom <https://ligm.univ-eiffel.fr/twinhypervisor/kg#Espace_0BTBFw6f90Nfh9rP1dlXr$> ;
+    ssi:pathTo ex:Porte_1s1jVhK8z0pgKYcr9jt7AB .
+
+ex:Chemin_0BTBFw6f90Nfh9rP1dlXr2 a ssi:EvacuationPath ;
+    ssi:coverageRatio 1.0 ;
+    ssi:pathFrom ex:Espace_0BTBFw6f90Nfh9rP1dlXr2 ;
+    ssi:pathTo ex:Porte_1s1jVhK8z0pgKYcr9jt7AB .
+
+ex:Chemin_0BTBFw6f90Nfh9rP1dlXrr a ssi:EvacuationPath ;
+    ssi:coverageRatio 1.0 ;
+    ssi:pathFrom ex:Espace_0BTBFw6f90Nfh9rP1dlXrr ;
+    ssi:pathTo ex:Porte_1hOSvn6df7F8_7GcBWlRGQ .
+
+ex:Chemin_0BTBFw6f90Nfh9rP1dlXru a ssi:EvacuationPath ;
+    ssi:coverageRatio 1.0 ;
+    ssi:pathFrom ex:Espace_0BTBFw6f90Nfh9rP1dlXru ;
+    ssi:pathTo ex:Porte_1hOSvn6df7F8_7GcBWlRGQ .
+
+ex:Equipement_CAM-001 a ssi:Camera ;
+    rdfs:label "CAM-001" ;
+    ssi:communicatesWith ex:Equipement_CAM-005,
+        ex:Equipement_CAM-009,
+        ex:Equipement_CAM-011,
+        ex:Equipement_CAM-012,
+        ex:Equipement_CAM-017,
+        ex:Equipement_DF-005,
+        ex:Equipement_DF-006,
+        ex:Equipement_DF-007,
+        ex:Equipement_DF-008,
+        ex:Equipement_DF-017 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dlXri ;
+    ssi:monitors ex:Chemin_0BTBFw6f90Nfh9rP1dlXrb,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dlXrc,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dlXre,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dlXri,
+        ex:Chemin_10mjSDZJj9gPS2PrQaxa3z ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMQJ .
+
+ex:Equipement_CAM-002 a ssi:Camera ;
+    rdfs:label "CAM-002" ;
+    ssi:communicatesWith ex:Equipement_CAM-003,
+        ex:Equipement_CAM-006,
+        ex:Equipement_CAM-007,
+        ex:Equipement_CAM-010,
+        ex:Equipement_CAM-019,
+        ex:Equipement_DF-008,
+        ex:Equipement_DF-012,
+        ex:Equipement_DF-013,
+        ex:Equipement_DF-015,
+        ex:Equipement_DM-002 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dl_39 ;
+    ssi:monitors ex:Chemin_0BTBFw6f90Nfh9rP1dl_39,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3A,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3C,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3G,
+        ex:Chemin_10mjSDZJj9gPS2PrQaxa4o ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMQJ .
+
+ex:Equipement_CAM-004 a ssi:Camera ;
+    rdfs:label "CAM-004" ;
+    ssi:communicatesWith ex:Equipement_CAM-008,
+        ex:Equipement_CAM-011,
+        ex:Equipement_CAM-012,
+        ex:Equipement_CAM-014,
+        ex:Equipement_CAM-015,
+        ex:Equipement_DF-001,
+        ex:Equipement_DF-002,
+        ex:Equipement_DF-004,
+        ex:Equipement_DF-007,
+        ex:Equipement_DM-001,
+        ex:Equipement_DM-004 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dlXrr ;
+    ssi:monitors ex:Chemin_0BTBFw6f90Nfh9rP1dlXrb,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dlXrc,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dlXre,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dlXri,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dlXrr,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dlXru,
+        ex:Chemin_10mjSDZJj9gPS2PrQaxa3z ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMKI .
+
+ex:Equipement_CAM-003 a ssi:Camera ;
+    rdfs:label "CAM-003" ;
+    ssi:communicatesWith ex:Equipement_CAM-007,
+        ex:Equipement_CAM-010,
+        ex:Equipement_CAM-013,
+        ex:Equipement_CAM-015,
+        ex:Equipement_CAM-018,
+        ex:Equipement_DF-009,
+        ex:Equipement_DF-010,
+        ex:Equipement_DF-012,
+        ex:Equipement_DF-015,
+        ex:Equipement_DM-002,
+        ex:Equipement_DM-003 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dl_3Q ;
+    ssi:monitors ex:Chemin_0BTBFw6f90Nfh9rP1dl_39,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3A,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3C,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3G,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3P,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3Q,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3S,
+        ex:Chemin_10mjSDZJj9gPS2PrQaxa4o ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMKI .
+
+ex:Equipement_CAM-005 a ssi:Camera ;
+    rdfs:label "CAM-005" ;
+    ssi:communicatesWith ex:Equipement_CAM-009,
+        ex:Equipement_CAM-012,
+        ex:Equipement_CAM-017,
+        ex:Equipement_DF-003,
+        ex:Equipement_DF-005,
+        ex:Equipement_DF-006,
+        ex:Equipement_DF-007,
+        ex:Equipement_DF-008 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dlXri ;
+    ssi:monitors ex:Chemin_0BTBFw6f90Nfh9rP1dlXrb,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dlXrc,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dlXre,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dlXri,
+        ex:Chemin_10mjSDZJj9gPS2PrQaxa3z ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMQJ .
+
+ex:Equipement_CAM-006 a ssi:Camera ;
+    rdfs:label "CAM-006" ;
+    ssi:communicatesWith ex:Equipement_CAM-007,
+        ex:Equipement_CAM-013,
+        ex:Equipement_CAM-016,
+        ex:Equipement_CAM-019,
+        ex:Equipement_DF-013,
+        ex:Equipement_DF-014,
+        ex:Equipement_DF-015,
+        ex:Equipement_DF-016,
+        ex:Equipement_DF-018 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dl_3G ;
+    ssi:monitors ex:Chemin_0BTBFw6f90Nfh9rP1dl_39,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3A,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3C,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3G ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMQJ .
+
+ex:Equipement_CAM-008 a ssi:Camera ;
+    rdfs:label "CAM-008" ;
+    ssi:communicatesWith ex:Equipement_CAM-011,
+        ex:Equipement_CAM-014,
+        ex:Equipement_DF-001,
+        ex:Equipement_DF-002,
+        ex:Equipement_DF-007,
+        ex:Equipement_DM-001,
+        ex:Equipement_DM-004 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dlXr2 ;
+    ssi:monitors <https://ligm.univ-eiffel.fr/twinhypervisor/kg#Chemin_0BTBFw6f90Nfh9rP1dlXr$>,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dlXr2 ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMKI .
+
+ex:Equipement_CAM-016 a ssi:Camera ;
+    rdfs:label "CAM-016" ;
+    ssi:communicatesWith ex:Equipement_CAM-018,
+        ex:Equipement_CAM-019,
+        ex:Equipement_DF-006,
+        ex:Equipement_DF-011,
+        ex:Equipement_DF-013,
+        ex:Equipement_DF-014,
+        ex:Equipement_DF-016 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dl_3C ;
+    ssi:monitors ex:Chemin_0BTBFw6f90Nfh9rP1dl_3C ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMQJ .
+
+ex:Porte_1s1jVhK8z0pgKYcr9jt781 a ssi:Exit ;
+    ssi:connects ex:Espace_0BTBFw6f90Nfh9rP1dl_CZ ;
+    ssi:ifcGlobalId "1s1jVhK8z0pgKYcr9jt781" .
+
+ex:Porte_1s1jVhK8z0pgKYcr9jt7AB a ssi:Exit ;
+    ssi:connects ex:Espace_0BTBFw6f90Nfh9rP1dlXr2 ;
+    ssi:ifcGlobalId "1s1jVhK8z0pgKYcr9jt7AB" .
+
+ex:Chemin_0BTBFw6f90Nfh9rP1dl_3P a ssi:EvacuationPath ;
+    ssi:coverageRatio 1.0 ;
+    ssi:pathFrom ex:Espace_0BTBFw6f90Nfh9rP1dl_3P ;
+    ssi:pathTo ex:Porte_1hOSvn6df7F8_7GcBWlRH8 .
+
+ex:Chemin_0BTBFw6f90Nfh9rP1dl_3Q a ssi:EvacuationPath ;
+    ssi:coverageRatio 1.0 ;
+    ssi:pathFrom ex:Espace_0BTBFw6f90Nfh9rP1dl_3Q ;
+    ssi:pathTo ex:Porte_1hOSvn6df7F8_7GcBWlRH8 .
+
+ex:Chemin_0BTBFw6f90Nfh9rP1dl_CZ a ssi:EvacuationPath ;
+    ssi:coverageRatio 1.0 ;
+    ssi:pathFrom ex:Espace_0BTBFw6f90Nfh9rP1dl_CZ ;
+    ssi:pathTo ex:Porte_1s1jVhK8z0pgKYcr9jt781 .
+
+ex:Chemin_10mjSDZJj9gPS2PrQaxa3z a ssi:EvacuationPath ;
+    ssi:coverageRatio 1.0 ;
+    ssi:pathFrom ex:Espace_10mjSDZJj9gPS2PrQaxa3z ;
+    ssi:pathTo ex:Porte_1hOSvn6df7F8_7GcBWlRGQ .
+
+ex:Equipement_CAM-009 a ssi:Camera ;
+    rdfs:label "CAM-009" ;
+    ssi:communicatesWith ex:Equipement_CAM-012,
+        ex:Equipement_CAM-017,
+        ex:Equipement_DF-005,
+        ex:Equipement_DF-006,
+        ex:Equipement_DF-007,
+        ex:Equipement_DF-008 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dlXri ;
+    ssi:monitors ex:Chemin_0BTBFw6f90Nfh9rP1dlXrb,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dlXrc,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dlXre,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dlXri ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMQJ .
+
+ex:Equipement_CAM-010 a ssi:Camera ;
+    rdfs:label "CAM-010" ;
+    ssi:communicatesWith ex:Equipement_CAM-015,
+        ex:Equipement_CAM-018,
+        ex:Equipement_DF-003,
+        ex:Equipement_DF-009,
+        ex:Equipement_DF-010,
+        ex:Equipement_DF-011,
+        ex:Equipement_DF-015,
+        ex:Equipement_DM-002,
+        ex:Equipement_DM-003 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dl_CZ ;
+    ssi:monitors ex:Chemin_0BTBFw6f90Nfh9rP1dl_3S,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_CZ ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMKI .
+
+ex:Equipement_CAM-013 a ssi:Camera ;
+    rdfs:label "CAM-013" ;
+    ssi:communicatesWith ex:Equipement_CAM-018,
+        ex:Equipement_CAM-019,
+        ex:Equipement_DF-009,
+        ex:Equipement_DF-010,
+        ex:Equipement_DF-012,
+        ex:Equipement_DF-013,
+        ex:Equipement_DF-018,
+        ex:Equipement_DM-002 ;
+    ssi:isLocatedIn ex:Espace_10mjSDZJj9gPS2PrQaxa4o ;
+    ssi:monitors ex:Chemin_0BTBFw6f90Nfh9rP1dl_39,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3A,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3C,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3G,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3P,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3Q,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3S,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_CZ,
+        ex:Chemin_10mjSDZJj9gPS2PrQaxa4o ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMKI .
+
+ex:Chemin_0BTBFw6f90Nfh9rP1dl_3S a ssi:EvacuationPath ;
+    ssi:coverageRatio 1.0 ;
+    ssi:pathFrom ex:Espace_0BTBFw6f90Nfh9rP1dl_3S ;
+    ssi:pathTo ex:Porte_1s1jVhK8z0pgKYcr9jt781 .
+
+ex:Equipement_CAM-007 a ssi:Camera ;
+    rdfs:label "CAM-007" ;
+    ssi:communicatesWith ex:Equipement_CAM-019,
+        ex:Equipement_DF-008,
+        ex:Equipement_DF-012,
+        ex:Equipement_DF-013,
+        ex:Equipement_DF-015,
+        ex:Equipement_DM-002 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dl_39 ;
+    ssi:monitors ex:Chemin_0BTBFw6f90Nfh9rP1dl_39 ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMQJ .
+
+ex:Equipement_CAM-011 a ssi:Camera ;
+    rdfs:label "CAM-011" ;
+    ssi:communicatesWith ex:Equipement_DF-004,
+        ex:Equipement_DF-006,
+        ex:Equipement_DF-007,
+        ex:Equipement_DF-016,
+        ex:Equipement_DM-001,
+        ex:Equipement_DM-004 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dlXrb ;
+    ssi:monitors ex:Chemin_0BTBFw6f90Nfh9rP1dlXrb ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMQJ .
+
+ex:Equipement_CAM-014 a ssi:Camera ;
+    rdfs:label "CAM-014" ;
+    ssi:communicatesWith ex:Equipement_DF-001,
+        ex:Equipement_DF-002,
+        ex:Equipement_DF-004,
+        ex:Equipement_DF-016,
+        ex:Equipement_DM-001,
+        ex:Equipement_DM-004 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dlXr2 ;
+    ssi:monitors <https://ligm.univ-eiffel.fr/twinhypervisor/kg#Chemin_0BTBFw6f90Nfh9rP1dlXr$>,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dlXr2 ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMKI .
+
+ex:Chemin_0BTBFw6f90Nfh9rP1dlXrc a ssi:EvacuationPath ;
+    ssi:coverageRatio 1.0 ;
+    ssi:pathFrom ex:Espace_0BTBFw6f90Nfh9rP1dlXrc ;
+    ssi:pathTo ex:Porte_1hOSvn6df7F8_7GcBWlRGQ .
+
+ex:Chemin_0BTBFw6f90Nfh9rP1dlXre a ssi:EvacuationPath ;
+    ssi:coverageRatio 1.0 ;
+    ssi:pathFrom ex:Espace_0BTBFw6f90Nfh9rP1dlXre ;
+    ssi:pathTo ex:Porte_1hOSvn6df7F8_7GcBWlRGQ .
+
+ex:Chemin_0BTBFw6f90Nfh9rP1dlXri a ssi:EvacuationPath ;
+    ssi:coverageRatio 1.0 ;
+    ssi:pathFrom ex:Espace_0BTBFw6f90Nfh9rP1dlXri ;
+    ssi:pathTo ex:Porte_1hOSvn6df7F8_7GcBWlRGQ .
+
+ex:Chemin_10mjSDZJj9gPS2PrQaxa4o a ssi:EvacuationPath ;
+    ssi:coverageRatio 1.0 ;
+    ssi:pathFrom ex:Espace_10mjSDZJj9gPS2PrQaxa4o ;
+    ssi:pathTo ex:Porte_1hOSvn6df7F8_7GcBWlRH8 .
+
+ex:Equipement_CAM-012 a ssi:Camera ;
+    rdfs:label "CAM-012" ;
+    ssi:communicatesWith ex:Equipement_CAM-014,
+        ex:Equipement_CAM-015,
+        ex:Equipement_CAM-017,
+        ex:Equipement_DF-001,
+        ex:Equipement_DF-002,
+        ex:Equipement_DF-003,
+        ex:Equipement_DF-004,
+        ex:Equipement_DF-005,
+        ex:Equipement_DF-017,
+        ex:Equipement_DM-001 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dlXrr ;
+    ssi:monitors ex:Chemin_0BTBFw6f90Nfh9rP1dlXrb,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dlXrc,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dlXre,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dlXri,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dlXrr,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dlXru,
+        ex:Chemin_10mjSDZJj9gPS2PrQaxa3z ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMKI .
+
+ex:Equipement_CAM-015 a ssi:Camera ;
+    rdfs:label "CAM-015" ;
+    ssi:communicatesWith ex:Equipement_CAM-018,
+        ex:Equipement_DF-003,
+        ex:Equipement_DF-004,
+        ex:Equipement_DF-008,
+        ex:Equipement_DF-009,
+        ex:Equipement_DF-010,
+        ex:Equipement_DF-011,
+        ex:Equipement_DF-012,
+        ex:Equipement_DM-001,
+        ex:Equipement_DM-002,
+        ex:Equipement_DM-003 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dl_CZ ;
+    ssi:monitors ex:Chemin_0BTBFw6f90Nfh9rP1dl_39,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3A,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3C,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3G,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3P,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3Q,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3S,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_CZ,
+        ex:Chemin_10mjSDZJj9gPS2PrQaxa4o ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMKI .
+
+ex:Equipement_CAM-017 a ssi:Camera ;
+    rdfs:label "CAM-017" ;
+    ssi:communicatesWith ex:Equipement_DF-005,
+        ex:Equipement_DF-006,
+        ex:Equipement_DF-007,
+        ex:Equipement_DF-008,
+        ex:Equipement_DF-017 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dlXri ;
+    ssi:monitors ex:Chemin_0BTBFw6f90Nfh9rP1dlXrb,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dlXrc,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dlXre,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dlXri ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMQJ .
+
+ex:Equipement_DF-001 a ssi:SmokeDetector ;
+    rdfs:label "DF-001" ;
+    ssi:communicatesWith ex:Equipement_DF-002,
+        ex:Equipement_DF-004,
+        ex:Equipement_DF-016,
+        ex:Equipement_DM-001,
+        ex:Equipement_DM-004 ;
+    ssi:coversSpace ex:Espace_0BTBFw6f90Nfh9rP1dlXr2 ;
+    ssi:inDetectionZone ex:ZoneDetection_ZD-1 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dlXr2 ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMKI .
+
+ex:Equipement_DF-003 a ssi:SmokeDetector ;
+    rdfs:label "DF-003" ;
+    ssi:communicatesWith ex:Equipement_DF-006,
+        ex:Equipement_DF-009,
+        ex:Equipement_DF-010,
+        ex:Equipement_DF-011,
+        ex:Equipement_DM-003 ;
+    ssi:coversSpace ex:Espace_0BTBFw6f90Nfh9rP1dlXru ;
+    ssi:inDetectionZone ex:ZoneDetection_ZD-1 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dlXru ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMKI .
+
+ex:Equipement_DF-017 a ssi:SmokeDetector ;
+    rdfs:label "DF-017" ;
+    ssi:coversSpace ex:Espace_10mjSDZJj9gPS2PrQaxa3z ;
+    ssi:inDetectionZone ex:ZoneDetection_ZD-1 ;
+    ssi:isLocatedIn ex:Espace_10mjSDZJj9gPS2PrQaxa3z ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMKI .
+
+ex:Equipement_DF-018 a ssi:SmokeDetector ;
+    rdfs:label "DF-018" ;
+    ssi:coversSpace ex:Espace_10mjSDZJj9gPS2PrQaxa4o ;
+    ssi:inDetectionZone ex:ZoneDetection_ZD-1 ;
+    ssi:isLocatedIn ex:Espace_10mjSDZJj9gPS2PrQaxa4o ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMKI .
+
+ex:Chemin_0BTBFw6f90Nfh9rP1dlXrb a ssi:EvacuationPath ;
+    ssi:coverageRatio 1.0 ;
+    ssi:pathFrom ex:Espace_0BTBFw6f90Nfh9rP1dlXrb ;
+    ssi:pathTo ex:Porte_1hOSvn6df7F8_7GcBWlRGQ .
+
+ex:Chemin_0BTBFw6f90Nfh9rP1dl_3A a ssi:EvacuationPath ;
+    ssi:coverageRatio 1.0 ;
+    ssi:pathFrom ex:Espace_0BTBFw6f90Nfh9rP1dl_3A ;
+    ssi:pathTo ex:Porte_1hOSvn6df7F8_7GcBWlRH8 .
+
+ex:Chemin_0BTBFw6f90Nfh9rP1dl_3G a ssi:EvacuationPath ;
+    ssi:coverageRatio 1.0 ;
+    ssi:pathFrom ex:Espace_0BTBFw6f90Nfh9rP1dl_3G ;
+    ssi:pathTo ex:Porte_1hOSvn6df7F8_7GcBWlRH8 .
+
+ex:Equipement_CAM-018 a ssi:Camera ;
+    rdfs:label "CAM-018" ;
+    ssi:communicatesWith ex:Equipement_DF-009,
+        ex:Equipement_DF-010,
+        ex:Equipement_DF-011,
+        ex:Equipement_DF-012,
+        ex:Equipement_DF-014,
+        ex:Equipement_DF-015,
+        ex:Equipement_DM-002,
+        ex:Equipement_DM-003 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dl_3S ;
+    ssi:monitors ex:Chemin_0BTBFw6f90Nfh9rP1dl_39,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3A,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3C,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3G,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3P,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3Q,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3S,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_CZ,
+        ex:Chemin_10mjSDZJj9gPS2PrQaxa4o ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMKI .
+
+ex:Equipement_CAM-019 a ssi:Camera ;
+    rdfs:label "CAM-019" ;
+    ssi:communicatesWith ex:Equipement_DF-013,
+        ex:Equipement_DF-014,
+        ex:Equipement_DF-015,
+        ex:Equipement_DF-016,
+        ex:Equipement_DF-018 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dl_3G ;
+    ssi:monitors ex:Chemin_0BTBFw6f90Nfh9rP1dl_39,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3A,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3C,
+        ex:Chemin_0BTBFw6f90Nfh9rP1dl_3G,
+        ex:Chemin_10mjSDZJj9gPS2PrQaxa4o ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMQJ .
+
+ex:Equipement_DF-002 a ssi:SmokeDetector ;
+    rdfs:label "DF-002" ;
+    ssi:communicatesWith ex:Equipement_DF-004,
+        ex:Equipement_DF-016,
+        ex:Equipement_DM-001,
+        ex:Equipement_DM-004 ;
+    ssi:coversSpace <https://ligm.univ-eiffel.fr/twinhypervisor/kg#Espace_0BTBFw6f90Nfh9rP1dlXr$> ;
+    ssi:inDetectionZone ex:ZoneDetection_ZD-1 ;
+    ssi:isLocatedIn <https://ligm.univ-eiffel.fr/twinhypervisor/kg#Espace_0BTBFw6f90Nfh9rP1dlXr$> ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMKI .
+
+ex:Equipement_DF-005 a ssi:SmokeDetector ;
+    rdfs:label "DF-005" ;
+    ssi:communicatesWith ex:Equipement_DF-006,
+        ex:Equipement_DF-007,
+        ex:Equipement_DF-008,
+        ex:Equipement_DF-017 ;
+    ssi:coversSpace ex:Espace_0BTBFw6f90Nfh9rP1dlXri ;
+    ssi:inDetectionZone ex:ZoneDetection_ZD-2 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dlXri ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMQJ .
+
+ex:Chemin_0BTBFw6f90Nfh9rP1dl_39 a ssi:EvacuationPath ;
+    ssi:coverageRatio 1.0 ;
+    ssi:pathFrom ex:Espace_0BTBFw6f90Nfh9rP1dl_39 ;
+    ssi:pathTo ex:Porte_1hOSvn6df7F8_7GcBWlRH8 .
+
+ex:Chemin_0BTBFw6f90Nfh9rP1dl_3C a ssi:EvacuationPath ;
+    ssi:coverageRatio 1.0 ;
+    ssi:pathFrom ex:Espace_0BTBFw6f90Nfh9rP1dl_3C ;
+    ssi:pathTo ex:Porte_1hOSvn6df7F8_7GcBWlRH8 .
+
+ex:Equipement_DF-013 a ssi:SmokeDetector ;
+    rdfs:label "DF-013" ;
+    ssi:communicatesWith ex:Equipement_DF-014,
+        ex:Equipement_DF-015,
+        ex:Equipement_DF-018 ;
+    ssi:coversSpace ex:Espace_0BTBFw6f90Nfh9rP1dl_3G ;
+    ssi:inDetectionZone ex:ZoneDetection_ZD-2 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dl_3G ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMQJ .
+
+ex:Porte_1hOSvn6df7F8_7GcBWlRGQ a ssi:Exit ;
+    ssi:connects ex:Espace_0BTBFw6f90Nfh9rP1dlXrr ;
+    ssi:ifcGlobalId "1hOSvn6df7F8_7GcBWlRGQ" .
+
+ex:Porte_1hOSvn6df7F8_7GcBWlRH8 a ssi:Exit ;
+    ssi:connects ex:Espace_0BTBFw6f90Nfh9rP1dl_3Q ;
+    ssi:ifcGlobalId "1hOSvn6df7F8_7GcBWlRH8" .
+
+ex:ZoneDetection_ZD-2 a ssi:DetectionZone ;
+    rdfs:label "ZD-2" .
+
+ex:Equipement_DF-004 a ssi:SmokeDetector ;
+    rdfs:label "DF-004" ;
+    ssi:communicatesWith ex:Equipement_DF-007,
+        ex:Equipement_DF-009,
+        ex:Equipement_DM-001 ;
+    ssi:coversSpace ex:Espace_0BTBFw6f90Nfh9rP1dlXrr ;
+    ssi:inDetectionZone ex:ZoneDetection_ZD-1 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dlXrr ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMKI .
+
+ex:Equipement_DF-011 a ssi:SmokeDetector ;
+    rdfs:label "DF-011" ;
+    ssi:communicatesWith ex:Equipement_DF-014,
+        ex:Equipement_DM-003 ;
+    ssi:coversSpace ex:Espace_0BTBFw6f90Nfh9rP1dl_3P ;
+    ssi:inDetectionZone ex:ZoneDetection_ZD-1 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dl_3P ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMKI .
+
+ex:Equipement_DF-014 a ssi:SmokeDetector ;
+    rdfs:label "DF-014" ;
+    ssi:coversSpace ex:Espace_0BTBFw6f90Nfh9rP1dl_3C ;
+    ssi:inDetectionZone ex:ZoneDetection_ZD-2 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dl_3C ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMQJ .
+
+ex:Equipement_DF-006 a ssi:SmokeDetector ;
+    rdfs:label "DF-006" ;
+    ssi:communicatesWith ex:Equipement_DF-007,
+        ex:Equipement_DF-014 ;
+    ssi:coversSpace ex:Espace_0BTBFw6f90Nfh9rP1dlXre ;
+    ssi:inDetectionZone ex:ZoneDetection_ZD-2 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dlXre ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMQJ .
+
+ex:Equipement_DF-008 a ssi:SmokeDetector ;
+    rdfs:label "DF-008" ;
+    ssi:communicatesWith ex:Equipement_DF-009,
+        ex:Equipement_DF-010,
+        ex:Equipement_DF-015,
+        ex:Equipement_DM-003 ;
+    ssi:coversSpace ex:Espace_0BTBFw6f90Nfh9rP1dlXrc ;
+    ssi:inDetectionZone ex:ZoneDetection_ZD-2 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dlXrc ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMQJ .
+
+ex:Equipement_DF-009 a ssi:SmokeDetector ;
+    rdfs:label "DF-009" ;
+    ssi:communicatesWith ex:Equipement_DF-010,
+        ex:Equipement_DF-011,
+        ex:Equipement_DF-012,
+        ex:Equipement_DM-002,
+        ex:Equipement_DM-003 ;
+    ssi:coversSpace ex:Espace_0BTBFw6f90Nfh9rP1dl_CZ ;
+    ssi:inDetectionZone ex:ZoneDetection_ZD-1 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dl_CZ ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMKI .
+
+ex:Equipement_DF-010 a ssi:SmokeDetector ;
+    rdfs:label "DF-010" ;
+    ssi:communicatesWith ex:Equipement_DF-011,
+        ex:Equipement_DF-012,
+        ex:Equipement_DM-002,
+        ex:Equipement_DM-003 ;
+    ssi:coversSpace ex:Espace_0BTBFw6f90Nfh9rP1dl_3S ;
+    ssi:inDetectionZone ex:ZoneDetection_ZD-1 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dl_3S ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMKI .
+
+ex:Equipement_DF-012 a ssi:SmokeDetector ;
+    rdfs:label "DF-012" ;
+    ssi:communicatesWith ex:Equipement_DF-015,
+        ex:Equipement_DM-002 ;
+    ssi:coversSpace ex:Espace_0BTBFw6f90Nfh9rP1dl_3Q ;
+    ssi:inDetectionZone ex:ZoneDetection_ZD-1 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dl_3Q ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMKI .
+
+ex:Equipement_DF-016 a ssi:SmokeDetector ;
+    rdfs:label "DF-016" ;
+    ssi:coversSpace ex:Espace_0BTBFw6f90Nfh9rP1dl_3A ;
+    ssi:inDetectionZone ex:ZoneDetection_ZD-2 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dl_3A ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMQJ .
+
+ex:Equipement_DM-004 a ssi:ManualCallPoint ;
+    rdfs:label "DM-004" ;
+    ssi:distanceToExit 0.509 ;
+    ssi:inDetectionZone ex:ZoneDetection_ZD-1 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dlXr2 ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMKI ;
+    ssi:servesExit ex:Porte_1s1jVhK8z0pgKYcr9jt7AB .
+
+ex:Equipement_DF-007 a ssi:SmokeDetector ;
+    rdfs:label "DF-007" ;
+    ssi:communicatesWith ex:Equipement_DF-016,
+        ex:Equipement_DM-001,
+        ex:Equipement_DM-004 ;
+    ssi:coversSpace ex:Espace_0BTBFw6f90Nfh9rP1dlXrb ;
+    ssi:inDetectionZone ex:ZoneDetection_ZD-2 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dlXrb ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMQJ .
+
+ex:Equipement_DF-015 a ssi:SmokeDetector ;
+    rdfs:label "DF-015" ;
+    ssi:communicatesWith ex:Equipement_DM-002,
+        ex:Equipement_DM-003 ;
+    ssi:coversSpace ex:Espace_0BTBFw6f90Nfh9rP1dl_39 ;
+    ssi:inDetectionZone ex:ZoneDetection_ZD-2 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dl_39 ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMQJ .
+
+ex:Equipement_DM-001 a ssi:ManualCallPoint ;
+    rdfs:label "DM-001" ;
+    ssi:communicatesWith ex:Equipement_DM-004 ;
+    ssi:distanceToExit 0.508 ;
+    ssi:inDetectionZone ex:ZoneDetection_ZD-1 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dlXrr ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMKI ;
+    ssi:servesExit ex:Porte_1hOSvn6df7F8_7GcBWlRGQ .
+
+ex:Equipement_DM-002 a ssi:ManualCallPoint ;
+    rdfs:label "DM-002" ;
+    ssi:communicatesWith ex:Equipement_DM-003 ;
+    ssi:distanceToExit 0.508 ;
+    ssi:inDetectionZone ex:ZoneDetection_ZD-1 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dl_3Q ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMKI ;
+    ssi:servesExit ex:Porte_1hOSvn6df7F8_7GcBWlRH8 .
+
+ex:Equipement_DM-003 a ssi:ManualCallPoint ;
+    rdfs:label "DM-003" ;
+    ssi:distanceToExit 0.509 ;
+    ssi:inDetectionZone ex:ZoneDetection_ZD-1 ;
+    ssi:isLocatedIn ex:Espace_0BTBFw6f90Nfh9rP1dl_CZ ;
+    ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMKI ;
+    ssi:servesExit ex:Porte_1s1jVhK8z0pgKYcr9jt781 .
+
+ex:ZoneDetection_ZD-1 a ssi:DetectionZone ;
+    rdfs:label "ZD-1" .
+
 ex:Niveau_1xS3BCk291UvhgP2dvNMQJ a bot:Storey ;
     rdfs:label "Level 2" ;
     ssi:ifcGlobalId "1xS3BCk291UvhgP2dvNMQJ" ;
@@ -37564,36 +38253,6 @@ ex:TH_B205 a ssi:TemperatureSensor ;
     ssi:onStorey ex:Niveau_1xS3BCk291UvhgP2dvNMQJ ;
     saref:measuresProperty ssi:Temperature .
 
-ex:Espace_0BTBFw6f90Nfh9rP1dlXru a bot:Space ;
-    rdfs:label "A104 – Bathroom 1" ;
-    ssn:hasProperty ssi:COConcentration,
-        ssi:SmokeObscuration,
-        ssi:Temperature ;
-    ssi:area 3.161 ;
-    ssi:hasStatus ssi:Normal ;
-    ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dlXru" ;
-    ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dlXrr ;
-    ssi:occupiable true ;
-    ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
-    bot:containsElement ex:CO_A104,
-        ex:SD_A104,
-        ex:TH_A104 .
-
-ex:Espace_0BTBFw6f90Nfh9rP1dl_3P a bot:Space ;
-    rdfs:label "B104 – Bathroom 1" ;
-    ssn:hasProperty ssi:COConcentration,
-        ssi:SmokeObscuration,
-        ssi:Temperature ;
-    ssi:area 3.161 ;
-    ssi:hasStatus ssi:Normal ;
-    ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dl_3P" ;
-    ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dl_3Q ;
-    ssi:occupiable true ;
-    ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
-    bot:containsElement ex:CO_B104,
-        ex:SD_B104,
-        ex:TH_B104 .
-
 <https://ligm.univ-eiffel.fr/twinhypervisor/kg#Espace_2gRXFgjRn2HPE$YoDLX3FC> a bot:Space ;
     rdfs:label "B205 – Utility" ;
     ssn:hasProperty ssi:COConcentration,
@@ -37624,6 +38283,38 @@ ex:Espace_0BTBFw6f90Nfh9rP1dl_3P a bot:Space ;
         ex:SD_A205,
         ex:TH_A205 .
 
+ex:Espace_0BTBFw6f90Nfh9rP1dlXru a bot:Space ;
+    rdfs:label "A104 – Bathroom 1" ;
+    ssn:hasProperty ssi:COConcentration,
+        ssi:SmokeObscuration,
+        ssi:Temperature ;
+    ssi:area 3.161 ;
+    ssi:hasStatus ssi:Normal ;
+    ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dlXru" ;
+    ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dlXrr ;
+    ssi:occupiable true ;
+    ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
+    bot:containsElement ex:CO_A104,
+        ex:Equipement_DF-003,
+        ex:SD_A104,
+        ex:TH_A104 .
+
+ex:Espace_0BTBFw6f90Nfh9rP1dl_3P a bot:Space ;
+    rdfs:label "B104 – Bathroom 1" ;
+    ssn:hasProperty ssi:COConcentration,
+        ssi:SmokeObscuration,
+        ssi:Temperature ;
+    ssi:area 3.161 ;
+    ssi:hasStatus ssi:Normal ;
+    ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dl_3P" ;
+    ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dl_3Q ;
+    ssi:occupiable true ;
+    ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
+    bot:containsElement ex:CO_B104,
+        ex:Equipement_DF-011,
+        ex:SD_B104,
+        ex:TH_B104 .
+
 <https://ligm.univ-eiffel.fr/twinhypervisor/kg#Espace_0BTBFw6f90Nfh9rP1dlXr$> a bot:Space ;
     rdfs:label "A103 – Kitchen" ;
     ssn:hasProperty ssi:COConcentration,
@@ -37637,6 +38328,7 @@ ex:Espace_0BTBFw6f90Nfh9rP1dl_3P a bot:Space ;
     ssi:occupiable true ;
     ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CO_A103,
+        ex:Equipement_DF-002,
         ex:SD_A103,
         ex:TH_A103 .
 
@@ -37653,6 +38345,7 @@ ex:Espace_10mjSDZJj9gPS2PrQaxa3z a bot:Space ;
     ssi:occupiable true ;
     ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CO_A105,
+        ex:Equipement_DF-017,
         ex:Escalier_0wkEuT1wr1kOyafLY4v_O1,
         ex:SD_A105,
         ex:TH_A105 .
@@ -37670,6 +38363,8 @@ ex:Espace_10mjSDZJj9gPS2PrQaxa4o a bot:Space ;
     ssi:occupiable true ;
     ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CO_B105,
+        ex:Equipement_CAM-013,
+        ex:Equipement_DF-018,
         ex:Escalier_21ldoMpbP4VfsJ0XGY_34d,
         ex:SD_B105,
         ex:TH_B105 .
@@ -37687,6 +38382,7 @@ ex:Espace_0BTBFw6f90Nfh9rP1dlXre a bot:Space ;
     ssi:occupiable true ;
     ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CO_A204,
+        ex:Equipement_DF-006,
         ex:SD_A204,
         ex:TH_A204 .
 
@@ -37703,26 +38399,10 @@ ex:Espace_0BTBFw6f90Nfh9rP1dl_3C a bot:Space ;
     ssi:occupiable true ;
     ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CO_B204,
+        ex:Equipement_CAM-016,
+        ex:Equipement_DF-014,
         ex:SD_B204,
         ex:TH_B204 .
-
-ex:Espace_0BTBFw6f90Nfh9rP1dlXrr a bot:Space ;
-    rdfs:label "A101 – Foyer" ;
-    ssn:hasProperty ssi:COConcentration,
-        ssi:SmokeObscuration,
-        ssi:Temperature ;
-    ssi:area 15.591 ;
-    ssi:hasStatus ssi:Normal ;
-    ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dlXrr" ;
-    ssi:isConnectedTo <https://ligm.univ-eiffel.fr/twinhypervisor/kg#Espace_0BTBFw6f90Nfh9rP1dlXr$>,
-        ex:Espace_0BTBFw6f90Nfh9rP1dlXr2,
-        ex:Espace_0BTBFw6f90Nfh9rP1dlXru,
-        ex:Espace_10mjSDZJj9gPS2PrQaxa3z ;
-    ssi:occupiable true ;
-    ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
-    bot:containsElement ex:CO_A101,
-        ex:SD_A101,
-        ex:TH_A101 .
 
 ex:Espace_0BTBFw6f90Nfh9rP1dl_3Q a bot:Space ;
     rdfs:label "B101 – Foyer" ;
@@ -37739,26 +38419,33 @@ ex:Espace_0BTBFw6f90Nfh9rP1dl_3Q a bot:Space ;
     ssi:occupiable true ;
     ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CO_B101,
+        ex:Equipement_CAM-003,
+        ex:Equipement_DF-012,
+        ex:Equipement_DM-002,
         ex:SD_B101,
         ex:TH_B101 .
 
-ex:Espace_0BTBFw6f90Nfh9rP1dlXri a bot:Space ;
-    rdfs:label "A201 – Hallway" ;
+ex:Espace_0BTBFw6f90Nfh9rP1dlXrr a bot:Space ;
+    rdfs:label "A101 – Foyer" ;
     ssn:hasProperty ssi:COConcentration,
         ssi:SmokeObscuration,
         ssi:Temperature ;
-    ssi:area 6.889 ;
+    ssi:area 15.591 ;
     ssi:hasStatus ssi:Normal ;
-    ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dlXri" ;
-    ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dlXrb,
-        ex:Espace_0BTBFw6f90Nfh9rP1dlXrc,
-        ex:Espace_0BTBFw6f90Nfh9rP1dlXre,
+    ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dlXrr" ;
+    ssi:isConnectedTo <https://ligm.univ-eiffel.fr/twinhypervisor/kg#Espace_0BTBFw6f90Nfh9rP1dlXr$>,
+        ex:Espace_0BTBFw6f90Nfh9rP1dlXr2,
+        ex:Espace_0BTBFw6f90Nfh9rP1dlXru,
         ex:Espace_10mjSDZJj9gPS2PrQaxa3z ;
     ssi:occupiable true ;
     ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
-    bot:containsElement ex:CO_A201,
-        ex:SD_A201,
-        ex:TH_A201 .
+    bot:containsElement ex:CO_A101,
+        ex:Equipement_CAM-004,
+        ex:Equipement_CAM-012,
+        ex:Equipement_DF-004,
+        ex:Equipement_DM-001,
+        ex:SD_A101,
+        ex:TH_A101 .
 
 ex:Espace_0BTBFw6f90Nfh9rP1dl_3G a bot:Space ;
     rdfs:label "B201 – Hallway" ;
@@ -37775,26 +38462,34 @@ ex:Espace_0BTBFw6f90Nfh9rP1dl_3G a bot:Space ;
     ssi:occupiable true ;
     ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CO_B201,
+        ex:Equipement_CAM-006,
+        ex:Equipement_CAM-019,
+        ex:Equipement_DF-013,
         ex:SD_B201,
         ex:TH_B201 .
 
-ex:Espace_0BTBFw6f90Nfh9rP1dlXrb a bot:Space ;
-    rdfs:label "A203 – Bedroom 2" ;
+ex:Espace_0BTBFw6f90Nfh9rP1dlXri a bot:Space ;
+    rdfs:label "A201 – Hallway" ;
     ssn:hasProperty ssi:COConcentration,
-        ssi:Occupancy,
         ssi:SmokeObscuration,
         ssi:Temperature ;
-    ssi:area 22.043 ;
+    ssi:area 6.889 ;
     ssi:hasStatus ssi:Normal ;
-    ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dlXrb" ;
-    ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dlXri ;
+    ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dlXri" ;
+    ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dlXrb,
+        ex:Espace_0BTBFw6f90Nfh9rP1dlXrc,
+        ex:Espace_0BTBFw6f90Nfh9rP1dlXre,
+        ex:Espace_10mjSDZJj9gPS2PrQaxa3z ;
     ssi:occupiable true ;
-    ssi:peopleCount 1 ;
     ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
-    bot:containsElement ex:CAM_A203,
-        ex:CO_A203,
-        ex:SD_A203,
-        ex:TH_A203 .
+    bot:containsElement ex:CO_A201,
+        ex:Equipement_CAM-001,
+        ex:Equipement_CAM-005,
+        ex:Equipement_CAM-009,
+        ex:Equipement_CAM-017,
+        ex:Equipement_DF-005,
+        ex:SD_A201,
+        ex:TH_A201 .
 
 ex:Espace_0BTBFw6f90Nfh9rP1dlXrc a bot:Space ;
     rdfs:label "A202 – Bedroom 1" ;
@@ -37811,26 +38506,9 @@ ex:Espace_0BTBFw6f90Nfh9rP1dlXrc a bot:Space ;
     ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CAM_A202,
         ex:CO_A202,
+        ex:Equipement_DF-008,
         ex:SD_A202,
         ex:TH_A202 .
-
-ex:Espace_0BTBFw6f90Nfh9rP1dl_39 a bot:Space ;
-    rdfs:label "B202 – Bedroom 2" ;
-    ssn:hasProperty ssi:COConcentration,
-        ssi:Occupancy,
-        ssi:SmokeObscuration,
-        ssi:Temperature ;
-    ssi:area 22.043 ;
-    ssi:hasStatus ssi:Normal ;
-    ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dl_39" ;
-    ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dl_3G ;
-    ssi:occupiable true ;
-    ssi:peopleCount 2 ;
-    ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
-    bot:containsElement ex:CAM_B203,
-        ex:CO_B203,
-        ex:SD_B203,
-        ex:TH_B203 .
 
 ex:Espace_0BTBFw6f90Nfh9rP1dl_3A a bot:Space ;
     rdfs:label "B202 – Bedroom 1" ;
@@ -37847,8 +38525,50 @@ ex:Espace_0BTBFw6f90Nfh9rP1dl_3A a bot:Space ;
     ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CAM_B202,
         ex:CO_B202,
+        ex:Equipement_DF-016,
         ex:SD_B202,
         ex:TH_B202 .
+
+ex:Espace_0BTBFw6f90Nfh9rP1dlXrb a bot:Space ;
+    rdfs:label "A203 – Bedroom 2" ;
+    ssn:hasProperty ssi:COConcentration,
+        ssi:Occupancy,
+        ssi:SmokeObscuration,
+        ssi:Temperature ;
+    ssi:area 22.043 ;
+    ssi:hasStatus ssi:Normal ;
+    ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dlXrb" ;
+    ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dlXri ;
+    ssi:occupiable true ;
+    ssi:peopleCount 1 ;
+    ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
+    bot:containsElement ex:CAM_A203,
+        ex:CO_A203,
+        ex:Equipement_CAM-011,
+        ex:Equipement_DF-007,
+        ex:SD_A203,
+        ex:TH_A203 .
+
+ex:Espace_0BTBFw6f90Nfh9rP1dl_39 a bot:Space ;
+    rdfs:label "B202 – Bedroom 2" ;
+    ssn:hasProperty ssi:COConcentration,
+        ssi:Occupancy,
+        ssi:SmokeObscuration,
+        ssi:Temperature ;
+    ssi:area 22.043 ;
+    ssi:hasStatus ssi:Normal ;
+    ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dl_39" ;
+    ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dl_3G ;
+    ssi:occupiable true ;
+    ssi:peopleCount 2 ;
+    ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
+    bot:containsElement ex:CAM_B203,
+        ex:CO_B203,
+        ex:Equipement_CAM-002,
+        ex:Equipement_CAM-007,
+        ex:Equipement_DF-015,
+        ex:SD_B203,
+        ex:TH_B203 .
 
 ex:Espace_0BTBFw6f90Nfh9rP1dl_3S a bot:Space ;
     rdfs:label "B103 – Kitchen" ;
@@ -37866,6 +38586,8 @@ ex:Espace_0BTBFw6f90Nfh9rP1dl_3S a bot:Space ;
     ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CAM_B103,
         ex:CO_B103,
+        ex:Equipement_CAM-018,
+        ex:Equipement_DF-010,
         ex:SD_B103,
         ex:TH_B103 .
 
@@ -37885,6 +38607,10 @@ ex:Espace_0BTBFw6f90Nfh9rP1dlXr2 a bot:Space ;
     ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CAM_A102,
         ex:CO_A102,
+        ex:Equipement_CAM-008,
+        ex:Equipement_CAM-014,
+        ex:Equipement_DF-001,
+        ex:Equipement_DM-004,
         ex:SD_A102,
         ex:TH_A102 .
 
@@ -37904,6 +38630,10 @@ ex:Espace_0BTBFw6f90Nfh9rP1dl_CZ a bot:Space ;
     ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CAM_B102,
         ex:CO_B102,
+        ex:Equipement_CAM-010,
+        ex:Equipement_CAM-015,
+        ex:Equipement_DF-009,
+        ex:Equipement_DM-003,
         ex:SD_B102,
         ex:TH_B102 .
 

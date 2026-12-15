@@ -47,6 +47,13 @@ J'ai bien placé les différents émetteurs en fonction des emplacements disponi
 
 16h J'ai essayé d'optimiser le M3 qui prenait beaucoup de temps. Déjà, il y avait un calcul sur tous les voxels d'air en dehors des espaces occupables, j'ai rajouté une condition pour qu'il ne se fasse pas. J'ai aussi parallélisé les 4 expériences avec/sans jumeau et mu=0/3, et rajouté une limite de 3 minutes si le bâtiment est vraiment trop gros. J'ai aussi pensé, au lieu de calculer tous les voxels en 3D, à considérer un plan 2D en prenant plutôt la projection sur le sol (car c'est la surface la moins couverte lorsque les émetteurs sont au plafond, ce qui est notre cas), mais ce fonctionnement ne marche que sur les bâtiments à un seul étage. Il y a sûrement un moyen de le calculer tout de même, mais je pense que cela prendrait plus de réflexion et de temps que je n'en ai... sûrement un piste d'amélioration
 
+## 15/12/2026 (mardi)
+11h Encore une partie de code où j'ai bien été assisté par Claude Code pour la partie codage de vision, pour le placement des voxels utilisés pour détecter les chemins d'échappatoire sur le plan 2D, puis j'ai réutilisé ces placements de voxels pour faire un algorithme glouton pour le placement des caméras avec 8 azimuts possible pour chaque position
+
+13h M4.2 mise en place des détecteurs et des déclencheurs manuels. Pour les détecteurs j'avais fait un glouton classique, mais je me suis rendu compte qu'ils n'étaient souvent pas posés de façon optimale et pouvaient rater des coins, et comme chaque pièce occupable doit de toute façon avoir un détecteur, donc j'ai modifié pour d'abord tester l'emplacement le plus central possible et s'il ne couvre pas toute la pièce alors je fais un glouton.
+
+16h30 connectivité du réseau SSI avec le modèle du M3 et mu=3. Un problème me reste en tête c'est que le PREP-NSGA, l'algorithme du papier IWCMC2024, a une complexité qui augmente rapidement avec la taille du bâtiment, donc si celui de vendredi est trop gros, le M3 risque de prendre tout le temps et d'empêcher la suite. Je l'ai donc programmé pour être la dernière tâche, et pour le 4.3 je pars des appareils déjà placés, en ajoutant des relais par glouton si le réseau ne respecte pas mu. Avec le M4.4, le graphe devrait maintenant être complet et respecter les formes F3 à F6.
+
 ## Déclaration d'usage de l'IA
 J'utilise un assistant IA, plus précisement Claude Code afin de mieux comprendre les problématiques, les structures et le fonctionnement de certains concepts que je ne maîtrise pas encore, notamment ceux liés au format IFC que je découvre dans le cadre de cet exercice.
 

@@ -1,9 +1,9 @@
 {
   "parametres": "parametres.json",
   "objectif": {
-    "valeur": 19,
+    "valeur": 41,
     "statut_solveur": "glouton + suppression des redondances",
-    "temps_s": 1.59,
+    "temps_s": 1.18,
     "mode": "3D"
   },
   "equipements": [
@@ -196,6 +196,208 @@
       "z": 5.375,
       "orientation_deg": 45.0,
       "inclinaison_deg": 30.0
+    },
+    {
+      "id": "DF-001",
+      "type": "SmokeDetector",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dlXr2",
+      "x": 3.225,
+      "y": -15.075,
+      "z": 2.375,
+      "zone_detection": "ZD-1"
+    },
+    {
+      "id": "DF-002",
+      "type": "SmokeDetector",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dlXr$",
+      "x": 3.225,
+      "y": -11.575,
+      "z": 2.375,
+      "zone_detection": "ZD-1"
+    },
+    {
+      "id": "DF-003",
+      "type": "SmokeDetector",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dlXru",
+      "x": 5.725,
+      "y": -9.075,
+      "z": 2.375,
+      "zone_detection": "ZD-1"
+    },
+    {
+      "id": "DF-004",
+      "type": "SmokeDetector",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dlXrr",
+      "x": 7.225,
+      "y": -12.575,
+      "z": 2.375,
+      "zone_detection": "ZD-1"
+    },
+    {
+      "id": "DF-005",
+      "type": "SmokeDetector",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dlXri",
+      "x": 6.725,
+      "y": -8.575,
+      "z": 5.375,
+      "zone_detection": "ZD-2"
+    },
+    {
+      "id": "DF-006",
+      "type": "SmokeDetector",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dlXre",
+      "x": 5.725,
+      "y": -9.575,
+      "z": 5.375,
+      "zone_detection": "ZD-2"
+    },
+    {
+      "id": "DF-007",
+      "type": "SmokeDetector",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dlXrb",
+      "x": 6.225,
+      "y": -14.575,
+      "z": 5.375,
+      "zone_detection": "ZD-2"
+    },
+    {
+      "id": "DF-008",
+      "type": "SmokeDetector",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dlXrc",
+      "x": 6.725,
+      "y": -3.575,
+      "z": 5.375,
+      "zone_detection": "ZD-2"
+    },
+    {
+      "id": "DF-009",
+      "type": "SmokeDetector",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dl_CZ",
+      "x": 5.725,
+      "y": -2.575,
+      "z": 2.375,
+      "zone_detection": "ZD-1"
+    },
+    {
+      "id": "DF-010",
+      "type": "SmokeDetector",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dl_3S",
+      "x": 5.725,
+      "y": -6.075,
+      "z": 2.375,
+      "zone_detection": "ZD-1"
+    },
+    {
+      "id": "DF-011",
+      "type": "SmokeDetector",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dl_3P",
+      "x": 3.225,
+      "y": -8.575,
+      "z": 2.375,
+      "zone_detection": "ZD-1"
+    },
+    {
+      "id": "DF-012",
+      "type": "SmokeDetector",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dl_3Q",
+      "x": 1.225,
+      "y": -5.075,
+      "z": 2.375,
+      "zone_detection": "ZD-1"
+    },
+    {
+      "id": "DF-013",
+      "type": "SmokeDetector",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dl_3G",
+      "x": 1.725,
+      "y": -9.075,
+      "z": 5.375,
+      "zone_detection": "ZD-2"
+    },
+    {
+      "id": "DF-014",
+      "type": "SmokeDetector",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dl_3C",
+      "x": 3.225,
+      "y": -8.575,
+      "z": 5.375,
+      "zone_detection": "ZD-2"
+    },
+    {
+      "id": "DF-015",
+      "type": "SmokeDetector",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dl_39",
+      "x": 2.225,
+      "y": -3.575,
+      "z": 5.375,
+      "zone_detection": "ZD-2"
+    },
+    {
+      "id": "DF-016",
+      "type": "SmokeDetector",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dl_3A",
+      "x": 2.725,
+      "y": -14.575,
+      "z": 5.375,
+      "zone_detection": "ZD-2"
+    },
+    {
+      "id": "DF-017",
+      "type": "SmokeDetector",
+      "espace_globalId": "10mjSDZJj9gPS2PrQaxa3z",
+      "x": 7.876,
+      "y": -9.95,
+      "z": 5.681,
+      "zone_detection": "ZD-1"
+    },
+    {
+      "id": "DF-018",
+      "type": "SmokeDetector",
+      "espace_globalId": "10mjSDZJj9gPS2PrQaxa4o",
+      "x": 0.924,
+      "y": -7.85,
+      "z": 5.681,
+      "zone_detection": "ZD-1"
+    },
+    {
+      "id": "DM-001",
+      "type": "ManualCallPoint",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dlXrr",
+      "x": 8.083,
+      "y": -16.178,
+      "z": 1.4,
+      "zone_detection": "ZD-1",
+      "sortie_servie_globalId": "1hOSvn6df7F8_7GcBWlRGQ"
+    },
+    {
+      "id": "DM-002",
+      "type": "ManualCallPoint",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dl_3Q",
+      "x": 0.717,
+      "y": -1.622,
+      "z": 1.4,
+      "zone_detection": "ZD-1",
+      "sortie_servie_globalId": "1hOSvn6df7F8_7GcBWlRH8"
+    },
+    {
+      "id": "DM-003",
+      "type": "ManualCallPoint",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dl_CZ",
+      "x": 3.041,
+      "y": -0.717,
+      "z": 1.4,
+      "zone_detection": "ZD-1",
+      "sortie_servie_globalId": "1s1jVhK8z0pgKYcr9jt781"
+    },
+    {
+      "id": "DM-004",
+      "type": "ManualCallPoint",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dlXr2",
+      "x": 5.758,
+      "y": -17.083,
+      "z": 1.4,
+      "zone_detection": "ZD-1",
+      "sortie_servie_globalId": "1s1jVhK8z0pgKYcr9jt7AB"
     }
   ]
 }

@@ -5,10 +5,9 @@ Le graphe est construit en plusieurs étapes, chacune dans son module :
   2. éléments relus dans l'IFC (elements_ifc.py)              : escaliers, équipements SSI
   3. observations du scénario (observations.py)               : capteurs IoT, observations SOSA, état initial
   4. paramètres personnels (ce fichier)                       : nœud ssi:Parameters (F4, F5)
-Le déploiement des équipements SSI (F3 à F6) est fait en M4.
+Le déploiement SSI du M4 (F3 à F6) est ajouté ensuite au même graphe, par deploiement.py (M4.4).
 La validation SHACL (M2.4) est dans validation.py ; le point d'entrée est __init__.py.
 """
-import json
 
 from rdflib import RDF, RDFS, Literal
 
@@ -71,9 +70,7 @@ def ajouter_liaisons(g, geo):
 
 # ---------- 5. Paramètres (exactement un nœud ssi:Parameters, utilisé par F4 et F5) ----------
 
-def ajouter_parametres(g, chemin_parametres):
-    with open(chemin_parametres, encoding="utf-8") as f:
-        parametres = json.load(f)
+def ajouter_parametres(g, parametres):
     g.add((EX.Parametres, RDF.type, SSI.Parameters))
     g.add((EX.Parametres, SSI.maxCallPointDistance, decimal(parametres["declencheur_distance_max_m"])))
     g.add((EX.Parametres, SSI.minCameraCoverage, decimal(parametres["couverture_video_min"])))
@@ -81,8 +78,9 @@ def ajouter_parametres(g, chemin_parametres):
 
 # ---------- Assemblage ----------
 
-def construire_graphe(geo, m, chemin_observations, chemin_parametres):
-    """geo : résultat de geometry.py ; m : la maquette IFC. Retourne le graphe et un bilan chiffré."""
+def construire_graphe(geo, m, chemin_observations, parametres):
+    """geo : résultat de geometry.py ; m : la maquette IFC ; parametres : parametres.json lu.
+    Retourne le graphe et un bilan chiffré."""
     g = nouveau_graphe()
     bilan = {}
 
@@ -98,11 +96,9 @@ def construire_graphe(geo, m, chemin_observations, chemin_parametres):
     bilan["observations"], bilan["espaces_inconnus"] = observations.ajouter_observations(g, geo, lignes)
     observations.ajouter_etat_initial(g, geo, lignes)
 
-    ajouter_parametres(g, chemin_parametres)
+    ajouter_parametres(g, parametres)
     return g, bilan
 
 
-def run(geo, m, chemin_observations, chemin_parametres, chemin_sortie="kg.ttl"):
-    g, bilan = construire_graphe(geo, m, chemin_observations, chemin_parametres)
+def ecrire(g, chemin_sortie="kg.ttl"):
     g.serialize(chemin_sortie, format="turtle", encoding="utf-8")
-    return g, bilan
