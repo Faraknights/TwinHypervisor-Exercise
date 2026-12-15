@@ -1,4 +1,4 @@
-"""Chemins d'évacuation : de chaque espace occupable vers la sortie la plus proche (Dijkstra).
+"""Graphe de circulation et chemin de chaque espace occupable vers la sortie la plus proche (Dijkstra).
 
 Le graphe de circulation est construit à partir de geometry.json (M1.2) :
 - un nœud par espace, plus un nœud EXTERIEUR ;

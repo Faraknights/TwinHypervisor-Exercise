@@ -3,7 +3,7 @@
   "objectif": {
     "valeur": 41,
     "statut_solveur": "glouton + suppression des redondances",
-    "temps_s": 1.18,
+    "temps_s": 3.46,
     "mode": "3D"
   },
   "equipements": [

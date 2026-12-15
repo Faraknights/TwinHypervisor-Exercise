@@ -1,11 +1,15 @@
-"""Chaîne complète : IFC -> géométrie (M1) -> graphe (M2) -> déploiement SSI (M4) -> M3.
+"""Chaîne complète : IFC -> géométrie (M1) -> graphe (M2) -> déploiement SSI (M4) -> évacuation (M5) -> M3.
 
 Ordre :
   1. M1     géométrie, puis M2 : structure du graphe (ne dépend que de la géométrie)
   2. M1.3   voxels, chemins d'évacuation (Dijkstra) et carte des pertes radio, calculés une fois pour tous
   3. M4     caméras, détecteurs et déclencheurs, réseau (+ relais), devices.json, ajout au graphe (M4.4)
-  4. M2.4   validation SHACL et écriture de kg.ttl
-  5. M3     reproduction IWCMC : le plus long, utilisé par personne ensuite, sauté avec --iterations 0
+  4. M5.1   rejeu des observations : alarme et espaces Dangerous dans le graphe (algorithme 1 de Pang)
+     M5.2   à chaque pas, stratégie 1 (sortie la plus proche) et stratégie 2 (Dijkstra sur le graphe dynamique)
+     M5.3   pénalité de 1 000 m de Pang contre contrainte dure (F8) ; routes du dernier instant dans le graphe
+     M5.4   routes des deux stratégies, pas par pas, dans evacuation_dynamique.jsonl
+  5. M2.4   validation SHACL et écriture de kg.ttl
+  6. M3     reproduction IWCMC : le plus long, utilisé par personne ensuite, sauté avec --iterations 0
 Si le M4 échoue sur une maquette, l'erreur est affichée et le graphe est tout de même validé et écrit.
 """
 import argparse
@@ -14,8 +18,8 @@ import traceback
 
 import ifcopenshell
 
-from twin import geometry, graphe, iwcmc, ssi, voxels
-from twin.evacuation import chemins_vers_sortie
+from twin import evacuation, geometry, graphe, iwcmc, ssi, voxels
+from twin.graphe.vocabulaire import EX
 from twin.iwcmc import materiaux
 
 
@@ -43,7 +47,7 @@ def main():
     vox, _ = voxels.run(m, geo, args.sortie, parametres["pas_grille_m"])
     nb_positions = sum(len(p) for p in vox["positions_autorisees"].values())
     print(f"{args.sortie}/voxels.json : grille {vox['dimensions']}, {nb_positions} positions autorisées")
-    chemins = chemins_vers_sortie(geo)                   # chemins des caméras (M4.1) et du graphe (M4.4)
+    chemins = evacuation.chemins_vers_sortie(geo)        # chemins des caméras (M4.1) et du graphe (M4.4)
     categories = materiaux.categories_elements(m, vox)   # matériaux du jumeau : M4.3 et M3
     pertes = materiaux.carte_pertes(vox, categories, avec_jumeau=True)
 
@@ -54,7 +58,15 @@ def main():
         traceback.print_exc()
         print("  ! M4 interrompu : le graphe est validé et écrit sans le déploiement SSI")
 
-    # 4. M2.4 - validation SHACL des formes publiques
+    # 4. M5.1 à M5.4
+    etats = rejouer_scenario(kg, geo)
+    lignes = comparer_strategies(geo, etats)
+    comparer_penalite(geo, etats)
+    ajouter_routes_actuelles(kg, etats, lignes)
+    evacuation.ecrire(lignes, "evacuation_dynamique.jsonl")
+    print(f"evacuation_dynamique.jsonl : {len(lignes)} lignes")
+
+    # 5. M2.4 - validation SHACL des formes publiques
     conforme, violations = graphe.valider(kg)
     print(f"SHACL (formes publiques) : {'conforme' if conforme else 'NON conforme'}")
     for message, nombre in violations.items():
@@ -62,7 +74,7 @@ def main():
     graphe.ecrire(kg, "kg.ttl")
     print(f"kg.ttl : {len(kg)} triplets")
 
-    # 5. M3 - reproduction IWCMC 2024
+    # 6. M3 - reproduction IWCMC 2024
     if args.iterations > 0:
         scenarios, repartition = iwcmc.run(m, vox, geo, "pareto.json", args.iterations, categories, pertes)
         print(f"pareto.json : matériaux des obstacles (part du volume) {repartition}")
@@ -110,6 +122,71 @@ def deployer_ssi(geo, vox, chemins, pertes, parametres, args, kg):
     nb_equipements, nb_chemins = graphe.ajouter_deploiement(
         kg, geo, r["devices"]["equipements"], r["cellules"], cameras["vue_par_camera"], reseau["liens"], chemins)
     print(f"graphe : {nb_equipements} équipements du M4 et {nb_chemins} chemins d'évacuation ajoutés")
+
+
+#M5.1 : rejoue les observations dans le graphe kg et affiche quand chaque espace passe en alarme ou en danger
+def rejouer_scenario(kg, geo):
+    etats = graphe.rejouer(kg)
+    if not etats:
+        print("M5.1 : aucune observation à rejouer")
+        return etats
+    noms = {e["globalId"]: e["nom"] for e in geo["espaces"]}
+    debut_alarme, debut_danger = {}, {}
+    for etat in etats:
+        for gid in etat["alarme"]:
+            debut_alarme.setdefault(gid, etat["t_s"])
+        for gid in etat["dangereux"]:
+            debut_danger.setdefault(gid, etat["t_s"])
+    print(f"M5.1 : {len(etats)} pas rejoués, de {etats[0]['t_s']} à {etats[-1]['t_s']} s")
+    print("  alarme    : " + (", ".join(f"{noms[g]} {t} s" for g, t in debut_alarme.items()) or "aucune"))
+    print("  Dangerous : " + (", ".join(f"{noms[g]} {t} s" for g, t in debut_danger.items()) or "aucun"))
+    return etats
+
+
+#M5.2 : les deux stratégies à chaque pas, et ce qui les distingue
+def comparer_strategies(geo, etats):
+    lignes = evacuation.comparer(geo, etats)
+    b = evacuation.bilan(lignes)
+    noms = {e["globalId"]: e["nom"] for e in geo["espaces"]}
+    print(f"M5.2 : {len(lignes) // 2} couples (pas, espace occupé) évalués avec les deux stratégies")
+    for cle, texte in [("dans_le_feu", "stratégie 1 à travers un espace Dangerous"),
+                       ("sans_route_sure", "stratégie 2 sans route sûre"),
+                       ("detours", "stratégie 2 en détour")]:
+        cas = b[cle]
+        if not cas:
+            print(f"  {texte} : jamais")
+            continue
+        espaces = sorted({noms[c["espace_globalId"]] for c in cas})
+        print(f"  {texte} : dès {cas[0]['t_s']} s, {len(cas)} pas x espace, espaces {', '.join(espaces)}")
+    return lignes
+
+
+#M5.3 : ce que change la contrainte dure (F8) par rapport à la pénalité de 1 000 m de Pang
+def comparer_penalite(geo, etats):
+    b = evacuation.bilan_penalite(evacuation.comparer_penalite(geo, etats))
+    print(f"M5.3 : pénalité de Pang ({evacuation.contrainte.PENALITE_M} m) contre contrainte dure (F8), "
+          f"{b['cas']} cas (pas x espace occupé)")
+    print(f"  même route : {b['identiques']} cas")
+    print(f"  route de Pang refusée par F8 (traverse un espace Dangerous) : {b['pang_dans_le_feu']} cas, "
+          f"dont {b['avec_route_sure']} alors qu'une route sûre existait")
+    distances = b["distances_pang_sans_route_sure"]
+    if b["sans_route_sure"]:
+        plage = f"Pang annonce {min(distances)} à {max(distances)} m" if distances else "Pang non plus"
+        print(f"  aucune route sûre : {b['sans_route_sure']} cas -> confinement et secours ({plage})")
+    print(f"  routes de la contrainte dure refusées par F8 : {b['contrainte_refusee']}")
+    return b
+
+
+#M5.3 : le graphe garde l'état du dernier instant ; on y écrit les routes sûres recommandées à cet instant
+def ajouter_routes_actuelles(kg, etats, lignes):
+    if not etats:
+        return
+    dernier = etats[-1]
+    routes = [l for l in lignes if l["t_s"] == dernier["t_s"] and l["strategie"] == 2 and l["route"]]
+    for l in routes:
+        graphe.ajouter_route(kg, EX[f"Route_{l['espace_globalId']}"], l["route"], l["sortie_globalId"],
+                             dernier["horodatage"])
+    print(f"graphe : {len(routes)} routes d'évacuation valides à {dernier['t_s']} s ajoutées")
 
 
 if __name__ == "__main__":

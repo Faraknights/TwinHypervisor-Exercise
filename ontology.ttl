@@ -81,6 +81,11 @@ ssi:Occupancy        a saref:Property .
 # devient impraticable, pas le capteur. Pang est ambigu sur ce point : ses figures 2 et 11 mettent hasStatus
 # sur l'espace, mais son § 4.3 dit mettre à jour « l'état des appareils situés dans l'espace ».
 
+# Alarme (M5.1) : le socle n'a pas de terme pour l'alarme de Pang (§ 4.2.2 : le capteur de fumée déclenche
+# l'alarme au-delà de 0,0328 /m). On date le déclenchement sur l'espace, comme ssi:statusTime date son état.
+ssi:alarmTime a owl:DatatypeProperty ; rdfs:domain bot:Space ; rdfs:range xsd:dateTime ;
+    rdfs:label "instant où l'alarme fumée s'est déclenchée dans l'espace"@fr .
+
 # ---------- Capteurs IoT du scénario (observations.csv) ----------
 # Choix : ce sont des capteurs IoT (sosa:Sensor, saref:Device) et NON des ssi:Detector.
 # Un ssi:Detector est un équipement SSI déployé en M4 et contrôlé par les formes F3 (couverture)

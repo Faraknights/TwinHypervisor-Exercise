@@ -5,7 +5,8 @@ Le graphe est construit en plusieurs étapes, chacune dans son module :
   2. éléments relus dans l'IFC (elements_ifc.py)              : escaliers, équipements SSI
   3. observations du scénario (observations.py)               : capteurs IoT, observations SOSA, état initial
   4. paramètres personnels (ce fichier)                       : nœud ssi:Parameters (F4, F5)
-Le déploiement SSI du M4 (F3 à F6) est ajouté ensuite au même graphe, par deploiement.py (M4.4).
+Le déploiement SSI du M4 (F3 à F6) est ajouté ensuite au même graphe, par deploiement.py (M4.4),
+puis dynamique.py rejoue les observations et met à jour l'état des espaces (M5.1).
 La validation SHACL (M2.4) est dans validation.py ; le point d'entrée est __init__.py.
 """
 

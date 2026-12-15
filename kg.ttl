@@ -38273,6 +38273,7 @@ ex:TH_B205 a ssi:TemperatureSensor ;
     ssn:hasProperty ssi:COConcentration,
         ssi:SmokeObscuration,
         ssi:Temperature ;
+    ssi:alarmTime "2026-11-20T10:07:50+00:00"^^xsd:dateTime ;
     ssi:area 1.419 ;
     ssi:hasStatus ssi:Normal ;
     ssi:ifcGlobalId "2gRXFgjRn2HPE$YoDLX3FV" ;
@@ -38288,12 +38289,13 @@ ex:Espace_0BTBFw6f90Nfh9rP1dlXru a bot:Space ;
     ssn:hasProperty ssi:COConcentration,
         ssi:SmokeObscuration,
         ssi:Temperature ;
+    ssi:alarmTime "2026-11-20T10:03:50+00:00"^^xsd:dateTime ;
     ssi:area 3.161 ;
-    ssi:hasStatus ssi:Normal ;
+    ssi:hasStatus ssi:Dangerous ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dlXru" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dlXrr ;
     ssi:occupiable true ;
-    ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
+    ssi:statusTime "2026-11-20T10:05:30+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CO_A104,
         ex:Equipement_DF-003,
         ex:SD_A104,
@@ -38320,13 +38322,14 @@ ex:Espace_0BTBFw6f90Nfh9rP1dl_3P a bot:Space ;
     ssn:hasProperty ssi:COConcentration,
         ssi:SmokeObscuration,
         ssi:Temperature ;
+    ssi:alarmTime "2026-11-20T10:01:10+00:00"^^xsd:dateTime ;
     ssi:area 12.954 ;
-    ssi:hasStatus ssi:Normal ;
+    ssi:hasStatus ssi:Dangerous ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dlXr$" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dlXr2,
         ex:Espace_0BTBFw6f90Nfh9rP1dlXrr ;
     ssi:occupiable true ;
-    ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
+    ssi:statusTime "2026-11-20T10:02:00+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CO_A103,
         ex:Equipement_DF-002,
         ex:SD_A103,
@@ -38337,13 +38340,14 @@ ex:Espace_10mjSDZJj9gPS2PrQaxa3z a bot:Space ;
     ssn:hasProperty ssi:COConcentration,
         ssi:SmokeObscuration,
         ssi:Temperature ;
+    ssi:alarmTime "2026-11-20T10:02:50+00:00"^^xsd:dateTime ;
     ssi:area 3.804 ;
-    ssi:hasStatus ssi:Normal ;
+    ssi:hasStatus ssi:Dangerous ;
     ssi:ifcGlobalId "10mjSDZJj9gPS2PrQaxa3z" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dlXri,
         ex:Espace_0BTBFw6f90Nfh9rP1dlXrr ;
     ssi:occupiable true ;
-    ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
+    ssi:statusTime "2026-11-20T10:04:10+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CO_A105,
         ex:Equipement_DF-017,
         ex:Escalier_0wkEuT1wr1kOyafLY4v_O1,
@@ -38374,13 +38378,14 @@ ex:Espace_0BTBFw6f90Nfh9rP1dlXre a bot:Space ;
     ssn:hasProperty ssi:COConcentration,
         ssi:SmokeObscuration,
         ssi:Temperature ;
+    ssi:alarmTime "2026-11-20T10:05:30+00:00"^^xsd:dateTime ;
     ssi:area 4.731 ;
-    ssi:hasStatus ssi:Normal ;
+    ssi:hasStatus ssi:Dangerous ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dlXre" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dlXri,
         <https://ligm.univ-eiffel.fr/twinhypervisor/kg#Espace_2gRXFgjRn2HPE$YoDLX3FV> ;
     ssi:occupiable true ;
-    ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
+    ssi:statusTime "2026-11-20T10:07:40+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CO_A204,
         ex:Equipement_DF-006,
         ex:SD_A204,
@@ -38430,15 +38435,16 @@ ex:Espace_0BTBFw6f90Nfh9rP1dlXrr a bot:Space ;
     ssn:hasProperty ssi:COConcentration,
         ssi:SmokeObscuration,
         ssi:Temperature ;
+    ssi:alarmTime "2026-11-20T10:02:00+00:00"^^xsd:dateTime ;
     ssi:area 15.591 ;
-    ssi:hasStatus ssi:Normal ;
+    ssi:hasStatus ssi:Dangerous ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dlXrr" ;
     ssi:isConnectedTo <https://ligm.univ-eiffel.fr/twinhypervisor/kg#Espace_0BTBFw6f90Nfh9rP1dlXr$>,
         ex:Espace_0BTBFw6f90Nfh9rP1dlXr2,
         ex:Espace_0BTBFw6f90Nfh9rP1dlXru,
         ex:Espace_10mjSDZJj9gPS2PrQaxa3z ;
     ssi:occupiable true ;
-    ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
+    ssi:statusTime "2026-11-20T10:03:00+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CO_A101,
         ex:Equipement_CAM-004,
         ex:Equipement_CAM-012,
@@ -38473,15 +38479,16 @@ ex:Espace_0BTBFw6f90Nfh9rP1dlXri a bot:Space ;
     ssn:hasProperty ssi:COConcentration,
         ssi:SmokeObscuration,
         ssi:Temperature ;
+    ssi:alarmTime "2026-11-20T10:03:20+00:00"^^xsd:dateTime ;
     ssi:area 6.889 ;
-    ssi:hasStatus ssi:Normal ;
+    ssi:hasStatus ssi:Dangerous ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dlXri" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dlXrb,
         ex:Espace_0BTBFw6f90Nfh9rP1dlXrc,
         ex:Espace_0BTBFw6f90Nfh9rP1dlXre,
         ex:Espace_10mjSDZJj9gPS2PrQaxa3z ;
     ssi:occupiable true ;
-    ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
+    ssi:statusTime "2026-11-20T10:04:50+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CO_A201,
         ex:Equipement_CAM-001,
         ex:Equipement_CAM-005,
@@ -38497,13 +38504,14 @@ ex:Espace_0BTBFw6f90Nfh9rP1dlXrc a bot:Space ;
         ssi:Occupancy,
         ssi:SmokeObscuration,
         ssi:Temperature ;
+    ssi:alarmTime "2026-11-20T10:05:30+00:00"^^xsd:dateTime ;
     ssi:area 22.043 ;
-    ssi:hasStatus ssi:Normal ;
+    ssi:hasStatus ssi:Dangerous ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dlXrc" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dlXri ;
     ssi:occupiable true ;
     ssi:peopleCount 2 ;
-    ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
+    ssi:statusTime "2026-11-20T10:07:40+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CAM_A202,
         ex:CO_A202,
         ex:Equipement_DF-008,
@@ -38521,7 +38529,7 @@ ex:Espace_0BTBFw6f90Nfh9rP1dl_3A a bot:Space ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dl_3A" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dl_3G ;
     ssi:occupiable true ;
-    ssi:peopleCount 2 ;
+    ssi:peopleCount 0 ;
     ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CAM_B202,
         ex:CO_B202,
@@ -38535,13 +38543,14 @@ ex:Espace_0BTBFw6f90Nfh9rP1dlXrb a bot:Space ;
         ssi:Occupancy,
         ssi:SmokeObscuration,
         ssi:Temperature ;
+    ssi:alarmTime "2026-11-20T10:05:30+00:00"^^xsd:dateTime ;
     ssi:area 22.043 ;
-    ssi:hasStatus ssi:Normal ;
+    ssi:hasStatus ssi:Dangerous ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dlXrb" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dlXri ;
     ssi:occupiable true ;
     ssi:peopleCount 1 ;
-    ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
+    ssi:statusTime "2026-11-20T10:07:40+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CAM_A203,
         ex:CO_A203,
         ex:Equipement_CAM-011,
@@ -38560,7 +38569,7 @@ ex:Espace_0BTBFw6f90Nfh9rP1dl_39 a bot:Space ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dl_39" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dl_3G ;
     ssi:occupiable true ;
-    ssi:peopleCount 2 ;
+    ssi:peopleCount 0 ;
     ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CAM_B203,
         ex:CO_B203,
@@ -38582,7 +38591,7 @@ ex:Espace_0BTBFw6f90Nfh9rP1dl_3S a bot:Space ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dl_3Q,
         ex:Espace_0BTBFw6f90Nfh9rP1dl_CZ ;
     ssi:occupiable true ;
-    ssi:peopleCount 1 ;
+    ssi:peopleCount 0 ;
     ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CAM_B103,
         ex:CO_B103,
@@ -38597,14 +38606,15 @@ ex:Espace_0BTBFw6f90Nfh9rP1dlXr2 a bot:Space ;
         ssi:Occupancy,
         ssi:SmokeObscuration,
         ssi:Temperature ;
+    ssi:alarmTime "2026-11-20T10:02:00+00:00"^^xsd:dateTime ;
     ssi:area 27.66 ;
-    ssi:hasStatus ssi:Normal ;
+    ssi:hasStatus ssi:Dangerous ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dlXr2" ;
     ssi:isConnectedTo <https://ligm.univ-eiffel.fr/twinhypervisor/kg#Espace_0BTBFw6f90Nfh9rP1dlXr$>,
         ex:Espace_0BTBFw6f90Nfh9rP1dlXrr ;
     ssi:occupiable true ;
-    ssi:peopleCount 2 ;
-    ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
+    ssi:peopleCount 0 ;
+    ssi:statusTime "2026-11-20T10:03:00+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CAM_A102,
         ex:CO_A102,
         ex:Equipement_CAM-008,
@@ -38626,7 +38636,7 @@ ex:Espace_0BTBFw6f90Nfh9rP1dl_CZ a bot:Space ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dl_3Q,
         ex:Espace_0BTBFw6f90Nfh9rP1dl_3S ;
     ssi:occupiable true ;
-    ssi:peopleCount 1 ;
+    ssi:peopleCount 0 ;
     ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
     bot:containsElement ex:CAM_B102,
         ex:CO_B102,
