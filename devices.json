@@ -1,0 +1,201 @@
+{
+  "parametres": "parametres.json",
+  "objectif": {
+    "valeur": 19,
+    "statut_solveur": "glouton + suppression des redondances",
+    "temps_s": 1.59,
+    "mode": "3D"
+  },
+  "equipements": [
+    {
+      "id": "CAM-001",
+      "type": "Camera",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dlXri",
+      "x": 6.725,
+      "y": -11.075,
+      "z": 5.375,
+      "orientation_deg": 45.0,
+      "inclinaison_deg": 30.0
+    },
+    {
+      "id": "CAM-002",
+      "type": "Camera",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dl_39",
+      "x": 1.725,
+      "y": -4.575,
+      "z": 5.375,
+      "orientation_deg": 270.0,
+      "inclinaison_deg": 30.0
+    },
+    {
+      "id": "CAM-003",
+      "type": "Camera",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dl_3Q",
+      "x": 0.725,
+      "y": -1.575,
+      "z": 2.375,
+      "orientation_deg": 270.0,
+      "inclinaison_deg": 30.0
+    },
+    {
+      "id": "CAM-004",
+      "type": "Camera",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dlXrr",
+      "x": 7.225,
+      "y": -16.075,
+      "z": 2.375,
+      "orientation_deg": 90.0,
+      "inclinaison_deg": 30.0
+    },
+    {
+      "id": "CAM-005",
+      "type": "Camera",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dlXri",
+      "x": 7.725,
+      "y": -7.575,
+      "z": 5.375,
+      "orientation_deg": 225.0,
+      "inclinaison_deg": 30.0
+    },
+    {
+      "id": "CAM-006",
+      "type": "Camera",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dl_3G",
+      "x": 0.725,
+      "y": -10.075,
+      "z": 5.375,
+      "orientation_deg": 270.0,
+      "inclinaison_deg": 30.0
+    },
+    {
+      "id": "CAM-007",
+      "type": "Camera",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dl_39",
+      "x": 1.225,
+      "y": -5.575,
+      "z": 5.375,
+      "orientation_deg": 45.0,
+      "inclinaison_deg": 30.0
+    },
+    {
+      "id": "CAM-008",
+      "type": "Camera",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dlXr2",
+      "x": 5.725,
+      "y": -17.075,
+      "z": 2.375,
+      "orientation_deg": 135.0,
+      "inclinaison_deg": 30.0
+    },
+    {
+      "id": "CAM-009",
+      "type": "Camera",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dlXri",
+      "x": 7.225,
+      "y": -7.575,
+      "z": 5.375,
+      "orientation_deg": 90.0,
+      "inclinaison_deg": 30.0
+    },
+    {
+      "id": "CAM-010",
+      "type": "Camera",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dl_CZ",
+      "x": 3.225,
+      "y": -1.075,
+      "z": 2.375,
+      "orientation_deg": 315.0,
+      "inclinaison_deg": 30.0
+    },
+    {
+      "id": "CAM-011",
+      "type": "Camera",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dlXrb",
+      "x": 5.225,
+      "y": -14.075,
+      "z": 5.375,
+      "orientation_deg": 270.0,
+      "inclinaison_deg": 30.0
+    },
+    {
+      "id": "CAM-012",
+      "type": "Camera",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dlXrr",
+      "x": 6.725,
+      "y": -10.575,
+      "z": 2.375,
+      "orientation_deg": 90.0,
+      "inclinaison_deg": 30.0
+    },
+    {
+      "id": "CAM-013",
+      "type": "Camera",
+      "espace_globalId": "10mjSDZJj9gPS2PrQaxa4o",
+      "x": 1.225,
+      "y": -7.075,
+      "z": 2.375,
+      "orientation_deg": 0.0,
+      "inclinaison_deg": 30.0
+    },
+    {
+      "id": "CAM-014",
+      "type": "Camera",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dlXr2",
+      "x": 0.725,
+      "y": -17.075,
+      "z": 2.375,
+      "orientation_deg": 45.0,
+      "inclinaison_deg": 30.0
+    },
+    {
+      "id": "CAM-015",
+      "type": "Camera",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dl_CZ",
+      "x": 6.725,
+      "y": -4.575,
+      "z": 2.375,
+      "orientation_deg": 180.0,
+      "inclinaison_deg": 30.0
+    },
+    {
+      "id": "CAM-016",
+      "type": "Camera",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dl_3C",
+      "x": 3.225,
+      "y": -9.575,
+      "z": 5.375,
+      "orientation_deg": 45.0,
+      "inclinaison_deg": 30.0
+    },
+    {
+      "id": "CAM-017",
+      "type": "Camera",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dlXri",
+      "x": 6.725,
+      "y": -8.075,
+      "z": 5.375,
+      "orientation_deg": 225.0,
+      "inclinaison_deg": 30.0
+    },
+    {
+      "id": "CAM-018",
+      "type": "Camera",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dl_3S",
+      "x": 3.225,
+      "y": -6.575,
+      "z": 2.375,
+      "orientation_deg": 90.0,
+      "inclinaison_deg": 30.0
+    },
+    {
+      "id": "CAM-019",
+      "type": "Camera",
+      "espace_globalId": "0BTBFw6f90Nfh9rP1dl_3G",
+      "x": 0.725,
+      "y": -10.075,
+      "z": 5.375,
+      "orientation_deg": 45.0,
+      "inclinaison_deg": 30.0
+    }
+  ]
+}

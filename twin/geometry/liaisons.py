@@ -37,6 +37,7 @@ def trouver_liaisons(m, espaces, formes, portes, centres, niveaux_ifc, echelle):
             "de": de,
             "vers": vers,
             "type": type_liaison,
+            "point_xy": [round(point.x, 3), round(point.y, 3)],   # point de passage (centre de porte, ouverture, escalier)
             "distance_de_vers_m": distance_evacuation(formes[de]["contour"], point),
             "distance_vers_de_m": distance_evacuation(formes[vers]["contour"], point),
         })

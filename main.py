@@ -1,8 +1,9 @@
 import argparse
+import json
 
 import ifcopenshell
 
-from twin import geometry, graphe, iwcmc, voxels
+from twin import cameras, chemins_evacuation, geometry, graphe, iwcmc, voxels
 
 
 def main():
@@ -16,6 +17,8 @@ def main():
     args = parser.parse_args()
 
     m = ifcopenshell.open(args.ifc)
+    with open(args.parametres, encoding="utf-8") as f:
+        parametres = json.load(f)
 
     # M1.1 - M1.2 - M1.4
     geo = geometry.run(m, "geometry.json")
@@ -23,9 +26,19 @@ def main():
           f"{len(geo['anomalies'])} anomalies")
 
     # M1.3
-    vox, grille = voxels.run(m, geo, args.sortie)
+    vox, grille = voxels.run(m, geo, args.sortie, parametres["pas_grille_m"])
     nb_positions = sum(len(p) for p in vox["positions_autorisees"].values())
     print(f"{args.sortie}/voxels.json : grille {vox['dimensions']}, {nb_positions} positions autorisées")
+
+    # M4 (préparation) - voxels des chemins d'évacuation, que les caméras devront voir
+    cellules = chemins_evacuation.run(geo, vox, args.sortie)
+    print(f"{args.sortie}/chemins_evacuation.json : {len(cellules)} voxels de chemin")
+
+    # M4.1 - caméras sur les chemins d'évacuation
+    deploiement = cameras.run(geo, vox, cellules, args.parametres, "devices.json", args.sortie)
+    print(f"devices.json : {len(deploiement['cameras'])} caméras, voxels de chemin vus "
+          f"{deploiement['couverture']:.1%}, full-view {deploiement['couverture_full_view']:.1%} "
+          f"({len(deploiement['cellules_sans_full_view'])} voxels jamais vus de face), {deploiement['temps_s']} s")
 
     # M2.2 - M2.3
     kg, bilan = graphe.run(geo, m, args.observations, args.parametres, "kg.ttl")

@@ -10,7 +10,7 @@ from shapely.ops import unary_union
 
 from twin.geometry import IFCType, settings
 
-TAILLE_VOXEL = (0.5, 0.5, 0.25)
+PAS_GRILLE = 0.5            # pas de la grille en plan [m], par défaut (pas_grille_m de parametres.json)
 DEPART_RAYON = 0.1
 TOLERANCE_CONTACT = 0.01
 TOLERANCE_EMPRISE = 0.05
@@ -18,16 +18,23 @@ HAUTEUR_MIN_PLAFOND = 1.8   # même seuil que "occupable" dans geometry.py
 
 OBSTACLES = [IFCType.DOOR, IFCType.WALL, IFCType.SLAB, IFCType.COVERING]
 
-def run(m, geometry, dossier_sortie="output"):
+def run(m, geometry, dossier_sortie="output", pas_grille=PAS_GRILLE):
+    taille = taille_voxel(pas_grille)
     triangles = lire_triangles(m)
-    origine, dimensions = calculer_emprise(triangles, geometry)
-    numero_element, elements = remplir_voxels(m, triangles, origine, dimensions)
+    origine, dimensions = calculer_emprise(triangles, geometry, taille)
+    numero_element, elements = remplir_voxels(m, triangles, origine, dimensions, taille)
     grille = (numero_element == -1).astype(np.uint8)  # 1 = air, 0 = obstacle
-    positions = trouver_positions(m, geometry, triangles, grille, origine, dimensions)
+    positions = trouver_positions(m, geometry, triangles, grille, origine, dimensions, taille)
 
-    voxels = construire_resultat(origine, dimensions, grille, numero_element, elements, positions)
+    voxels = construire_resultat(origine, dimensions, grille, numero_element, elements, positions, taille)
     ecrire_json(voxels, dossier_sortie)
     return voxels, grille
+
+
+#Taille d'un voxel (x, y, z) : pas_grille en plan, la moitié en hauteur (0,5 x 0,5 x 0,25 m par défaut),
+#pour mieux suivre les hauteurs de plafond et de pose
+def taille_voxel(pas_grille):
+    return np.array([pas_grille, pas_grille, pas_grille / 2])
 
 
 #Lire les triangles des obstacles
@@ -52,7 +59,7 @@ def lire_triangles(m):
 
 
 #Choisir l'emprise de la grille
-def calculer_emprise(triangles, geometry):
+def calculer_emprise(triangles, geometry, taille):
     # Sol de la grille : le plus bas niveau qui contient des espaces
     niveaux_avec_espaces = {espace["niveau_globalId"] for espace in geometry["espaces"]}
     z_sol = min(n["altitude_m"] for n in geometry["niveaux"] if n["globalId"] in niveaux_avec_espaces)
@@ -74,7 +81,7 @@ def calculer_emprise(triangles, geometry):
 
     bas[2] = z_sol
 
-    dimensions = np.ceil((haut - bas) / np.array(TAILLE_VOXEL)).astype(int)
+    dimensions = np.ceil((haut - bas) / taille).astype(int)
     return bas, dimensions
 
 #est-ce que deux objets se touchent dans le plan XY et au-dessus du sol
@@ -88,8 +95,7 @@ def touche_la_zone(p_min, p_max, zone_min, zone_max, z_sol):
 
 
 #Remplir la grille : chaque obstacle écrit son numéro dans les voxels de sa boîte englobante
-def remplir_voxels(m, triangles, origine, dimensions):
-    taille = np.array(TAILLE_VOXEL)
+def remplir_voxels(m, triangles, origine, dimensions, taille):
     numero_element = np.full(dimensions, -1, dtype=int)
     elements = []
 
@@ -141,15 +147,15 @@ def retirer_elements_caches(numero_element, elements):
 
 
 #Positions autorisées : rayons verticaux depuis le sol de chaque pièce vers le plafond (IWCMC, Fig. 1)
-def trouver_positions(m, geometry, triangles, grille, origine, dimensions):
+def trouver_positions(m, geometry, triangles, grille, origine, dimensions, taille):
     triangles_rayons = preparer_triangles_pour_rayons(triangles)
     ids_plafonds = {p.id() for p in m.by_type(IFCType.COVERING) if p.PredefinedType == "CEILING"}
     ids_dalles = {d.id() for d in m.by_type(IFCType.SLAB)}
     altitudes = [n["altitude_m"] for n in geometry["niveaux"]]
 
     # Un rayon part du centre de chaque colonne de voxels
-    centres_x = origine[0] + (np.arange(dimensions[0]) + 0.5) * TAILLE_VOXEL[0]
-    centres_y = origine[1] + (np.arange(dimensions[1]) + 0.5) * TAILLE_VOXEL[1]
+    centres_x = origine[0] + (np.arange(dimensions[0]) + 0.5) * taille[0]
+    centres_y = origine[1] + (np.arange(dimensions[1]) + 0.5) * taille[1]
     X, Y = np.meshgrid(centres_x, centres_y)
 
     positions = {}
@@ -186,10 +192,10 @@ def trouver_positions(m, geometry, triangles, grille, origine, dimensions):
                 continue
 
             # Il doit y avoir de l'air dans la grille entre le sol et le plafond, sinon le point est dans un mur
-            i = int((x - origine[0]) // TAILLE_VOXEL[0])
-            j = int((y - origine[1]) // TAILLE_VOXEL[1])
-            k_depart = int((z_depart - origine[2]) // TAILLE_VOXEL[2])
-            k_plafond = int((z - origine[2]) // TAILLE_VOXEL[2])
+            i = int((x - origine[0]) // taille[0])
+            j = int((y - origine[1]) // taille[1])
+            k_depart = int((z_depart - origine[2]) // taille[2])
+            k_plafond = int((z - origine[2]) // taille[2])
             if not grille[i, j, k_depart:k_plafond].any():
                 continue
 
@@ -199,7 +205,7 @@ def trouver_positions(m, geometry, triangles, grille, origine, dimensions):
                 continue
 
             # Position = centre du voxel d'air juste sous le plafond (ou la dalle)
-            z_position = origine[2] + (k_plafond - 0.5) * TAILLE_VOXEL[2]
+            z_position = origine[2] + (k_plafond - 0.5) * taille[2]
             positions[niveau["nom"]].append([round(float(x), 3), round(float(y), 3), round(float(z_position), 3)])
 
     return positions
@@ -243,17 +249,17 @@ def lancer_rayon(triangles_rayons, x, y, z_depart):
 
 
 #Rassembler tout ce qu'on écrit dans voxels.json
-def construire_resultat(origine, dimensions, grille, numero_element, elements, positions):
+def construire_resultat(origine, dimensions, grille, numero_element, elements, positions, taille):
     # Voxels obstacles : [i, j, k, numéro dans elements] (les voxels absents sont de l'air)
     obstacles = [[int(i), int(j), int(k), int(numero_element[i, j, k])]
                  for i, j, k in np.argwhere(grille == 0)]
 
     return {
         "origine_m": [round(float(c), 3) for c in origine],
-        "taille_voxel_m": list(TAILLE_VOXEL),
+        "taille_voxel_m": [float(t) for t in taille],
         "dimensions": dimensions.tolist(),
         "nb_voxels_libres": int(grille.sum()),
-        "pas_positions_m": TAILLE_VOXEL[0],
+        "pas_positions_m": float(taille[0]),
         "positions_autorisees": positions,
         "elements": elements,
         "obstacles": obstacles,

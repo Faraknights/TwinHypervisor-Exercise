@@ -22,16 +22,16 @@
     "N_mu": 160,
     "gamma_m": 2.0,
     "N_max": 10,
-    "temps_max_s_par_scenario": 120,
+    "temps_max_s_par_scenario": 180,
     "X_sigma": "omis (perte moyenne)",
     "graine": 0
   },
-  "temps_cpu_s": 112.3,
+  "temps_cpu_s": 73.6,
   "temps_cpu_s_par_scenario": {
-    "avec jumeau, mu=0": 24.0,
-    "sans jumeau, mu=0": 24.8,
-    "avec jumeau, mu=3": 32.1,
-    "sans jumeau, mu=3": 31.4
+    "avec jumeau, mu=0": 15.0,
+    "sans jumeau, mu=0": 15.5,
+    "avec jumeau, mu=3": 21.9,
+    "sans jumeau, mu=3": 21.2
   },
   "iterations_par_scenario": {
     "avec jumeau, mu=0": 300,
@@ -1421,5 +1421,5 @@
       ]
     }
   ],
-  "temps_reel_s": 34.1
+  "temps_reel_s": 23.0
 }
