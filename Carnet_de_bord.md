@@ -19,6 +19,24 @@ Pour l'instant la libraire IfcOpenShell 0.9.0
 
 En LLM local je j'utilise Ollama avec le modèle Qwen3:4b
 
+## Temps de calcul sur l'ordinateur portable
+Run complet du 16/12/2026 sur l'ordinateur portable qui servira pour la présentation, avec `python main.py duplex_TwinHypervisor.ifc`, Python 3.13.14, Ollama 0.33.3.
+
+ M1 (géométrie) - 0,8 s 
+ M2 (graphe) - 1,0 s 
+ M1.3 (voxels) - 0,3 s 
+ M4 (chemins, caméras, détecteurs, réseau) - 1,4 s 
+ M5 (rejeu et stratégies) - 2,2 s 
+ M2.4 (SHACL et kg.ttl) - 3,8 s 
+ M3 (IWCMC, 4 scénarios en parallèle) - 19,1 s réels, 62,1 s CPU 
+ M6 questions (20 questions, 40 appels au modèle) - 150,3 s 
+ M6 demandes (4 demandes, 4 appels au modèle) - 75,2 s 
+ environ 4min 16s
+
+Tests unitaires : 149 tests réussis en 1 min 59 s.
+
+Reproduction : pareto.json identique à celui du dépôt (mêmes 34 solutions du front), ainsi que geometry.json, kg.ttl, evacuation_dynamique.jsonl, devices.json (à un temps de calcul près) et les décisions D1 à D4 de audit_log.jsonl. Seul answers.jsonl change un peu (Q02 devient juste, Q06 devient fausse) car le modèle ne répond pas exactement pareil d'une machine à l'autre, même à température 0...
+
 ## 11/12/2026 (vendredi)
 11h-11h30 entretien
 16h reception des fichiers et premier aperçu des fichiers

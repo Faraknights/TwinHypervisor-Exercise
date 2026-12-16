@@ -17,6 +17,7 @@ output/*.html
 
 # Outils de développement personnels : notation des runs, copies des runs, traces par question
 outils_dev/
+run_portable/
 
 # Fichiers d'éditeur et de système
 .vscode/
