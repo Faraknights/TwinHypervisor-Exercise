@@ -16,7 +16,7 @@ import ifcopenshell.util.unit
 
 from twin.geometry import anomalies
 from twin.geometry.espaces import lire_espaces, marquer_non_occupables
-from twin.geometry.ifc import IFCType, niveau_element, position_element, settings   # utilisés par voxels et graphe
+from twin.geometry.ifc import IFCType, altitude, niveau_element, position_element, settings   # utilisés par voxels et graphe
 from twin.geometry.liaisons import TypeLiaison, trouver_liaisons
 from twin.geometry.portes import lire_portes
 
@@ -32,7 +32,7 @@ def get_geometry(m):
     marquer_non_occupables(espaces, liaisons, portes)
 
     return {
-        "niveaux": [{"globalId": n.GlobalId, "nom": n.Name, "altitude_m": round(n.Elevation, 3)}
+        "niveaux": [{"globalId": n.GlobalId, "nom": n.Name, "altitude_m": round(altitude(n, echelle), 3)}
                     for n in niveaux_ifc],
         "espaces": espaces,
         "portes": portes,

@@ -81,7 +81,7 @@ class TestCheminsEvacuation(unittest.TestCase):
         self.assertTrue(any(y <= 1 for _, y in ligne))
 
     def test_duplex_toutes_les_salles_occupables(self):
-        geo = json.loads((RACINE / "geometry.json").read_text(encoding="utf-8"))
+        geo = json.loads((RACINE / "livrables" / "geometry.json").read_text(encoding="utf-8"))
         chemin_vox = RACINE / "output" / "voxels.json"
         if "point_xy" not in geo["liaisons"][0] or not chemin_vox.exists():
             self.skipTest("geometry.json / voxels.json à régénérer (lancer main.py)")

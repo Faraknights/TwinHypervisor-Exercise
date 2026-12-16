@@ -14,3 +14,13 @@ Exercice_enonce.docx
 # Visualiseurs (outils personnels) et leurs pages
 visualiser_*.py
 output/*.html
+
+# Outils de développement personnels : notation des runs, copies des runs, traces par question
+outils_dev/
+
+# Fichiers d'éditeur et de système
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+*.log

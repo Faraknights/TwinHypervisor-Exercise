@@ -86,6 +86,20 @@ ssi:Occupancy        a saref:Property .
 ssi:alarmTime a owl:DatatypeProperty ; rdfs:domain bot:Space ; rdfs:range xsd:dateTime ;
     rdfs:label "instant où l'alarme fumée s'est déclenchée dans l'espace"@fr .
 
+# Noms IFC d'un espace (M2.2). rdfs:label les réunit pour l'affichage (« A101 – Foyer ») ; séparés, ils se
+# filtrent sans découper de texte : Name identifie l'espace, LongName décrit le type de pièce, partagé par plusieurs.
+ssi:ifcName a owl:DatatypeProperty ; rdfs:domain bot:Space ; rdfs:range xsd:string ;
+    rdfs:label "nom IFC de l'espace (attribut Name, « A101 »)"@fr .
+ssi:ifcLongName a owl:DatatypeProperty ; rdfs:domain bot:Space ; rdfs:range xsd:string ;
+    rdfs:label "nom long IFC de l'espace (attribut LongName, « Foyer »)"@fr .
+
+# Dimensions déclarées dans l'IFC (M2.2), converties en unités SI. ssi:area reste la surface calculée
+# sur le contour au sol (M1.1) ; ssi:gsaBimArea est celle que la maquette déclare (guide BIM de la GSA).
+ssi:width a owl:DatatypeProperty ; rdfs:domain ssi:Door ; rdfs:range xsd:decimal ;
+    rdfs:label "largeur de passage de la porte (m), attribut IFC OverallWidth"@fr .
+ssi:gsaBimArea a owl:DatatypeProperty ; rdfs:domain bot:Space ; rdfs:range xsd:decimal ;
+    rdfs:label "surface déclarée dans l'IFC (m²), propriété « GSA BIM Area »"@fr .
+
 # ---------- Capteurs IoT du scénario (observations.csv) ----------
 # Choix : ce sont des capteurs IoT (sosa:Sensor, saref:Device) et NON des ssi:Detector.
 # Un ssi:Detector est un équipement SSI déployé en M4 et contrôlé par les formes F3 (couverture)

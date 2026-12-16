@@ -258,52 +258,62 @@ ex:Parametres a ssi:Parameters ;
 <https://ligm.univ-eiffel.fr/twinhypervisor/kg#Porte_1aj$VJZFn2TxepZUBcKp$i> a ssi:Door ;
     ssi:connects ex:Espace_0BTBFw6f90Nfh9rP1dl_3C,
         <https://ligm.univ-eiffel.fr/twinhypervisor/kg#Espace_2gRXFgjRn2HPE$YoDLX3FC> ;
-    ssi:ifcGlobalId "1aj$VJZFn2TxepZUBcKp$i" .
+    ssi:ifcGlobalId "1aj$VJZFn2TxepZUBcKp$i" ;
+    ssi:width 0.762 .
 
 <https://ligm.univ-eiffel.fr/twinhypervisor/kg#Porte_1aj$VJZFn2TxepZUBcKpac> a ssi:Door ;
     ssi:connects ex:Espace_0BTBFw6f90Nfh9rP1dlXre,
         <https://ligm.univ-eiffel.fr/twinhypervisor/kg#Espace_2gRXFgjRn2HPE$YoDLX3FV> ;
-    ssi:ifcGlobalId "1aj$VJZFn2TxepZUBcKpac" .
+    ssi:ifcGlobalId "1aj$VJZFn2TxepZUBcKpac" ;
+    ssi:width 0.762 .
 
 ex:Porte_1hOSvn6df7F8_7GcBWlS8Z a ssi:Door ;
     ssi:connects ex:Espace_0BTBFw6f90Nfh9rP1dlXrr,
         ex:Espace_0BTBFw6f90Nfh9rP1dlXru ;
-    ssi:ifcGlobalId "1hOSvn6df7F8_7GcBWlS8Z" .
+    ssi:ifcGlobalId "1hOSvn6df7F8_7GcBWlS8Z" ;
+    ssi:width 0.762 .
 
 ex:Porte_1hOSvn6df7F8_7GcBWlS9F a ssi:Door ;
     ssi:connects ex:Espace_0BTBFw6f90Nfh9rP1dl_3P,
         ex:Espace_0BTBFw6f90Nfh9rP1dl_3Q ;
-    ssi:ifcGlobalId "1hOSvn6df7F8_7GcBWlS9F" .
+    ssi:ifcGlobalId "1hOSvn6df7F8_7GcBWlS9F" ;
+    ssi:width 0.762 .
 
 ex:Porte_1hOSvn6df7F8_7GcBWlSDm a ssi:Door ;
     ssi:connects ex:Espace_0BTBFw6f90Nfh9rP1dlXrb,
         ex:Espace_0BTBFw6f90Nfh9rP1dlXri ;
-    ssi:ifcGlobalId "1hOSvn6df7F8_7GcBWlSDm" .
+    ssi:ifcGlobalId "1hOSvn6df7F8_7GcBWlSDm" ;
+    ssi:width 0.864 .
 
 ex:Porte_1hOSvn6df7F8_7GcBWlSFK a ssi:Door ;
     ssi:connects ex:Espace_0BTBFw6f90Nfh9rP1dl_39,
         ex:Espace_0BTBFw6f90Nfh9rP1dl_3G ;
-    ssi:ifcGlobalId "1hOSvn6df7F8_7GcBWlSFK" .
+    ssi:ifcGlobalId "1hOSvn6df7F8_7GcBWlSFK" ;
+    ssi:width 0.864 .
 
 ex:Porte_2OBrcmyk58NupXoVOHUuXp a ssi:Door ;
     ssi:connects ex:Espace_0BTBFw6f90Nfh9rP1dl_3A,
         ex:Espace_0BTBFw6f90Nfh9rP1dl_3G ;
-    ssi:ifcGlobalId "2OBrcmyk58NupXoVOHUuXp" .
+    ssi:ifcGlobalId "2OBrcmyk58NupXoVOHUuXp" ;
+    ssi:width 0.864 .
 
 ex:Porte_2OBrcmyk58NupXoVOHUvPL a ssi:Door ;
     ssi:connects ex:Espace_0BTBFw6f90Nfh9rP1dlXre,
         ex:Espace_0BTBFw6f90Nfh9rP1dlXri ;
-    ssi:ifcGlobalId "2OBrcmyk58NupXoVOHUvPL" .
+    ssi:ifcGlobalId "2OBrcmyk58NupXoVOHUvPL" ;
+    ssi:width 0.864 .
 
 ex:Porte_2OBrcmyk58NupXoVOHUvR4 a ssi:Door ;
     ssi:connects ex:Espace_0BTBFw6f90Nfh9rP1dl_3C,
         ex:Espace_0BTBFw6f90Nfh9rP1dl_3G ;
-    ssi:ifcGlobalId "2OBrcmyk58NupXoVOHUvR4" .
+    ssi:ifcGlobalId "2OBrcmyk58NupXoVOHUvR4" ;
+    ssi:width 0.864 .
 
 ex:Porte_2OBrcmyk58NupXoVOHUvVV a ssi:Door ;
     ssi:connects ex:Espace_0BTBFw6f90Nfh9rP1dlXrc,
         ex:Espace_0BTBFw6f90Nfh9rP1dlXri ;
-    ssi:ifcGlobalId "2OBrcmyk58NupXoVOHUvVV" .
+    ssi:ifcGlobalId "2OBrcmyk58NupXoVOHUvVV" ;
+    ssi:width 0.864 .
 
 ex:Batiment a sosa:Platform,
         bot:Building ;
@@ -325,8 +335,11 @@ ex:Escalier_21ldoMpbP4VfsJ0XGY_34d a ssi:Stair ;
 ex:Espace_0pNy6pOyf7JPmXRLgxs3sW a bot:Space ;
     rdfs:label "R301 – Roof" ;
     ssi:area 135.151 ;
+    ssi:gsaBimArea 145.722 ;
     ssi:hasStatus ssi:Normal ;
     ssi:ifcGlobalId "0pNy6pOyf7JPmXRLgxs3sW" ;
+    ssi:ifcLongName "Roof" ;
+    ssi:ifcName "R301" ;
     ssi:occupiable false ;
     ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime .
 
@@ -33250,11 +33263,13 @@ ex:Equipement_CAM-016 a ssi:Camera ;
 
 ex:Porte_1s1jVhK8z0pgKYcr9jt781 a ssi:Exit ;
     ssi:connects ex:Espace_0BTBFw6f90Nfh9rP1dl_CZ ;
-    ssi:ifcGlobalId "1s1jVhK8z0pgKYcr9jt781" .
+    ssi:ifcGlobalId "1s1jVhK8z0pgKYcr9jt781" ;
+    ssi:width 0.813 .
 
 ex:Porte_1s1jVhK8z0pgKYcr9jt7AB a ssi:Exit ;
     ssi:connects ex:Espace_0BTBFw6f90Nfh9rP1dlXr2 ;
-    ssi:ifcGlobalId "1s1jVhK8z0pgKYcr9jt7AB" .
+    ssi:ifcGlobalId "1s1jVhK8z0pgKYcr9jt7AB" ;
+    ssi:width 0.813 .
 
 ex:Chemin_0BTBFw6f90Nfh9rP1dl_3P a ssi:EvacuationPath ;
     ssi:coverageRatio 1.0 ;
@@ -33586,11 +33601,13 @@ ex:Equipement_DF-013 a ssi:SmokeDetector ;
 
 ex:Porte_1hOSvn6df7F8_7GcBWlRGQ a ssi:Exit ;
     ssi:connects ex:Espace_0BTBFw6f90Nfh9rP1dlXrr ;
-    ssi:ifcGlobalId "1hOSvn6df7F8_7GcBWlRGQ" .
+    ssi:ifcGlobalId "1hOSvn6df7F8_7GcBWlRGQ" ;
+    ssi:width 1.25 .
 
 ex:Porte_1hOSvn6df7F8_7GcBWlRH8 a ssi:Exit ;
     ssi:connects ex:Espace_0BTBFw6f90Nfh9rP1dl_3Q ;
-    ssi:ifcGlobalId "1hOSvn6df7F8_7GcBWlRH8" .
+    ssi:ifcGlobalId "1hOSvn6df7F8_7GcBWlRH8" ;
+    ssi:width 1.25 .
 
 ex:ZoneDetection_ZD-2 a ssi:DetectionZone ;
     rdfs:label "ZD-2" .
@@ -38259,8 +38276,11 @@ ex:TH_B205 a ssi:TemperatureSensor ;
         ssi:SmokeObscuration,
         ssi:Temperature ;
     ssi:area 1.396 ;
+    ssi:gsaBimArea 1.728 ;
     ssi:hasStatus ssi:Normal ;
     ssi:ifcGlobalId "2gRXFgjRn2HPE$YoDLX3FC" ;
+    ssi:ifcLongName "Utility" ;
+    ssi:ifcName "B205" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dl_3C ;
     ssi:occupiable false ;
     ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
@@ -38275,8 +38295,11 @@ ex:TH_B205 a ssi:TemperatureSensor ;
         ssi:Temperature ;
     ssi:alarmTime "2026-11-20T10:07:50+00:00"^^xsd:dateTime ;
     ssi:area 1.419 ;
+    ssi:gsaBimArea 1.754 ;
     ssi:hasStatus ssi:Normal ;
     ssi:ifcGlobalId "2gRXFgjRn2HPE$YoDLX3FV" ;
+    ssi:ifcLongName "Utility" ;
+    ssi:ifcName "A205" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dlXre ;
     ssi:occupiable false ;
     ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
@@ -38291,8 +38314,11 @@ ex:Espace_0BTBFw6f90Nfh9rP1dlXru a bot:Space ;
         ssi:Temperature ;
     ssi:alarmTime "2026-11-20T10:03:50+00:00"^^xsd:dateTime ;
     ssi:area 3.161 ;
+    ssi:gsaBimArea 3.998 ;
     ssi:hasStatus ssi:Dangerous ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dlXru" ;
+    ssi:ifcLongName "Bathroom 1" ;
+    ssi:ifcName "A104" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dlXrr ;
     ssi:occupiable true ;
     ssi:statusTime "2026-11-20T10:05:30+00:00"^^xsd:dateTime ;
@@ -38307,8 +38333,11 @@ ex:Espace_0BTBFw6f90Nfh9rP1dl_3P a bot:Space ;
         ssi:SmokeObscuration,
         ssi:Temperature ;
     ssi:area 3.161 ;
+    ssi:gsaBimArea 3.998 ;
     ssi:hasStatus ssi:Normal ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dl_3P" ;
+    ssi:ifcLongName "Bathroom 1" ;
+    ssi:ifcName "B104" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dl_3Q ;
     ssi:occupiable true ;
     ssi:statusTime "2026-11-20T10:00:00+00:00"^^xsd:dateTime ;
@@ -38324,8 +38353,11 @@ ex:Espace_0BTBFw6f90Nfh9rP1dl_3P a bot:Space ;
         ssi:Temperature ;
     ssi:alarmTime "2026-11-20T10:01:10+00:00"^^xsd:dateTime ;
     ssi:area 12.954 ;
+    ssi:gsaBimArea 13.898 ;
     ssi:hasStatus ssi:Dangerous ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dlXr$" ;
+    ssi:ifcLongName "Kitchen" ;
+    ssi:ifcName "A103" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dlXr2,
         ex:Espace_0BTBFw6f90Nfh9rP1dlXrr ;
     ssi:occupiable true ;
@@ -38342,8 +38374,11 @@ ex:Espace_10mjSDZJj9gPS2PrQaxa3z a bot:Space ;
         ssi:Temperature ;
     ssi:alarmTime "2026-11-20T10:02:50+00:00"^^xsd:dateTime ;
     ssi:area 3.804 ;
+    ssi:gsaBimArea 4.922 ;
     ssi:hasStatus ssi:Dangerous ;
     ssi:ifcGlobalId "10mjSDZJj9gPS2PrQaxa3z" ;
+    ssi:ifcLongName "Stair" ;
+    ssi:ifcName "A105" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dlXri,
         ex:Espace_0BTBFw6f90Nfh9rP1dlXrr ;
     ssi:occupiable true ;
@@ -38360,8 +38395,11 @@ ex:Espace_10mjSDZJj9gPS2PrQaxa4o a bot:Space ;
         ssi:SmokeObscuration,
         ssi:Temperature ;
     ssi:area 3.804 ;
+    ssi:gsaBimArea 4.922 ;
     ssi:hasStatus ssi:Normal ;
     ssi:ifcGlobalId "10mjSDZJj9gPS2PrQaxa4o" ;
+    ssi:ifcLongName "Room" ;
+    ssi:ifcName "B105" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dl_3G,
         ex:Espace_0BTBFw6f90Nfh9rP1dl_3Q ;
     ssi:occupiable true ;
@@ -38380,8 +38418,11 @@ ex:Espace_0BTBFw6f90Nfh9rP1dlXre a bot:Space ;
         ssi:Temperature ;
     ssi:alarmTime "2026-11-20T10:05:30+00:00"^^xsd:dateTime ;
     ssi:area 4.731 ;
+    ssi:gsaBimArea 5.416 ;
     ssi:hasStatus ssi:Dangerous ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dlXre" ;
+    ssi:ifcLongName "Bathroom 2" ;
+    ssi:ifcName "A204" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dlXri,
         <https://ligm.univ-eiffel.fr/twinhypervisor/kg#Espace_2gRXFgjRn2HPE$YoDLX3FV> ;
     ssi:occupiable true ;
@@ -38397,8 +38438,11 @@ ex:Espace_0BTBFw6f90Nfh9rP1dl_3C a bot:Space ;
         ssi:SmokeObscuration,
         ssi:Temperature ;
     ssi:area 4.755 ;
+    ssi:gsaBimArea 5.441 ;
     ssi:hasStatus ssi:Normal ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dl_3C" ;
+    ssi:ifcLongName "Bathroom 2" ;
+    ssi:ifcName "B204" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dl_3G,
         <https://ligm.univ-eiffel.fr/twinhypervisor/kg#Espace_2gRXFgjRn2HPE$YoDLX3FC> ;
     ssi:occupiable true ;
@@ -38415,8 +38459,11 @@ ex:Espace_0BTBFw6f90Nfh9rP1dl_3Q a bot:Space ;
         ssi:SmokeObscuration,
         ssi:Temperature ;
     ssi:area 15.591 ;
+    ssi:gsaBimArea 17.936 ;
     ssi:hasStatus ssi:Normal ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dl_3Q" ;
+    ssi:ifcLongName "Foyer" ;
+    ssi:ifcName "B101" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dl_3P,
         ex:Espace_0BTBFw6f90Nfh9rP1dl_3S,
         ex:Espace_0BTBFw6f90Nfh9rP1dl_CZ,
@@ -38437,8 +38484,11 @@ ex:Espace_0BTBFw6f90Nfh9rP1dlXrr a bot:Space ;
         ssi:Temperature ;
     ssi:alarmTime "2026-11-20T10:02:00+00:00"^^xsd:dateTime ;
     ssi:area 15.591 ;
+    ssi:gsaBimArea 17.936 ;
     ssi:hasStatus ssi:Dangerous ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dlXrr" ;
+    ssi:ifcLongName "Foyer" ;
+    ssi:ifcName "A101" ;
     ssi:isConnectedTo <https://ligm.univ-eiffel.fr/twinhypervisor/kg#Espace_0BTBFw6f90Nfh9rP1dlXr$>,
         ex:Espace_0BTBFw6f90Nfh9rP1dlXr2,
         ex:Espace_0BTBFw6f90Nfh9rP1dlXru,
@@ -38459,8 +38509,11 @@ ex:Espace_0BTBFw6f90Nfh9rP1dl_3G a bot:Space ;
         ssi:SmokeObscuration,
         ssi:Temperature ;
     ssi:area 6.889 ;
+    ssi:gsaBimArea 7.8 ;
     ssi:hasStatus ssi:Normal ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dl_3G" ;
+    ssi:ifcLongName "Hallway" ;
+    ssi:ifcName "B201" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dl_39,
         ex:Espace_0BTBFw6f90Nfh9rP1dl_3A,
         ex:Espace_0BTBFw6f90Nfh9rP1dl_3C,
@@ -38481,8 +38534,11 @@ ex:Espace_0BTBFw6f90Nfh9rP1dlXri a bot:Space ;
         ssi:Temperature ;
     ssi:alarmTime "2026-11-20T10:03:20+00:00"^^xsd:dateTime ;
     ssi:area 6.889 ;
+    ssi:gsaBimArea 7.8 ;
     ssi:hasStatus ssi:Dangerous ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dlXri" ;
+    ssi:ifcLongName "Hallway" ;
+    ssi:ifcName "A201" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dlXrb,
         ex:Espace_0BTBFw6f90Nfh9rP1dlXrc,
         ex:Espace_0BTBFw6f90Nfh9rP1dlXre,
@@ -38506,8 +38562,11 @@ ex:Espace_0BTBFw6f90Nfh9rP1dlXrc a bot:Space ;
         ssi:Temperature ;
     ssi:alarmTime "2026-11-20T10:05:30+00:00"^^xsd:dateTime ;
     ssi:area 22.043 ;
+    ssi:gsaBimArea 26.119 ;
     ssi:hasStatus ssi:Dangerous ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dlXrc" ;
+    ssi:ifcLongName "Bedroom 1" ;
+    ssi:ifcName "A202" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dlXri ;
     ssi:occupiable true ;
     ssi:peopleCount 2 ;
@@ -38525,8 +38584,11 @@ ex:Espace_0BTBFw6f90Nfh9rP1dl_3A a bot:Space ;
         ssi:SmokeObscuration,
         ssi:Temperature ;
     ssi:area 22.043 ;
+    ssi:gsaBimArea 26.119 ;
     ssi:hasStatus ssi:Normal ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dl_3A" ;
+    ssi:ifcLongName "Bedroom 1" ;
+    ssi:ifcName "B202" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dl_3G ;
     ssi:occupiable true ;
     ssi:peopleCount 0 ;
@@ -38545,8 +38607,11 @@ ex:Espace_0BTBFw6f90Nfh9rP1dlXrb a bot:Space ;
         ssi:Temperature ;
     ssi:alarmTime "2026-11-20T10:05:30+00:00"^^xsd:dateTime ;
     ssi:area 22.043 ;
+    ssi:gsaBimArea 26.178 ;
     ssi:hasStatus ssi:Dangerous ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dlXrb" ;
+    ssi:ifcLongName "Bedroom 2" ;
+    ssi:ifcName "A203" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dlXri ;
     ssi:occupiable true ;
     ssi:peopleCount 1 ;
@@ -38565,8 +38630,11 @@ ex:Espace_0BTBFw6f90Nfh9rP1dl_39 a bot:Space ;
         ssi:SmokeObscuration,
         ssi:Temperature ;
     ssi:area 22.043 ;
+    ssi:gsaBimArea 26.178 ;
     ssi:hasStatus ssi:Normal ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dl_39" ;
+    ssi:ifcLongName "Bedroom 2" ;
+    ssi:ifcName "B202" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dl_3G ;
     ssi:occupiable true ;
     ssi:peopleCount 0 ;
@@ -38586,8 +38654,11 @@ ex:Espace_0BTBFw6f90Nfh9rP1dl_3S a bot:Space ;
         ssi:SmokeObscuration,
         ssi:Temperature ;
     ssi:area 12.954 ;
+    ssi:gsaBimArea 13.898 ;
     ssi:hasStatus ssi:Normal ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dl_3S" ;
+    ssi:ifcLongName "Kitchen" ;
+    ssi:ifcName "B103" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dl_3Q,
         ex:Espace_0BTBFw6f90Nfh9rP1dl_CZ ;
     ssi:occupiable true ;
@@ -38608,8 +38679,11 @@ ex:Espace_0BTBFw6f90Nfh9rP1dlXr2 a bot:Space ;
         ssi:Temperature ;
     ssi:alarmTime "2026-11-20T10:02:00+00:00"^^xsd:dateTime ;
     ssi:area 27.66 ;
+    ssi:gsaBimArea 30.142 ;
     ssi:hasStatus ssi:Dangerous ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dlXr2" ;
+    ssi:ifcLongName "Living Room" ;
+    ssi:ifcName "A102" ;
     ssi:isConnectedTo <https://ligm.univ-eiffel.fr/twinhypervisor/kg#Espace_0BTBFw6f90Nfh9rP1dlXr$>,
         ex:Espace_0BTBFw6f90Nfh9rP1dlXrr ;
     ssi:occupiable true ;
@@ -38631,8 +38705,11 @@ ex:Espace_0BTBFw6f90Nfh9rP1dl_CZ a bot:Space ;
         ssi:SmokeObscuration,
         ssi:Temperature ;
     ssi:area 27.66 ;
+    ssi:gsaBimArea 30.142 ;
     ssi:hasStatus ssi:Normal ;
     ssi:ifcGlobalId "0BTBFw6f90Nfh9rP1dl_CZ" ;
+    ssi:ifcLongName "Living Room" ;
+    ssi:ifcName "B102" ;
     ssi:isConnectedTo ex:Espace_0BTBFw6f90Nfh9rP1dl_3Q,
         ex:Espace_0BTBFw6f90Nfh9rP1dl_3S ;
     ssi:occupiable true ;

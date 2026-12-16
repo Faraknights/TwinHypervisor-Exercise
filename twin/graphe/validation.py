@@ -13,7 +13,7 @@ FORMES = RACINE / "ontologie" / "formes_publiques.ttl"
 @lru_cache(maxsize=None)
 def charger(formes):
     ontologie = Graph().parse(str(RACINE / "ontologie" / "ssi_socle.ttl"))
-    ontologie.parse(str(RACINE / "ontology.ttl"))
+    ontologie.parse(str(RACINE / "livrables" / "ontology.ttl"))
     return ontologie, Graph().parse(str(formes))
 
 

@@ -169,13 +169,20 @@ class TestPrepNsga(unittest.TestCase):
         self.assertTrue(population)
 
 
-#Vérification minimale d'un JSON Schema (type, required, properties, items), jsonschema n'étant pas installé
-TYPES = {"object": dict, "array": list, "string": str, "number": (int, float), "integer": int}
+#Vérification minimale d'un JSON Schema (type, enum, oneOf, required, properties, items), jsonschema n'étant pas installé
+TYPES = {"object": dict, "array": list, "string": str, "number": (int, float), "integer": int, "boolean": bool,
+         "null": type(None)}
 
 def erreurs_schema(valeur, schema, chemin="$"):
     erreurs = []
-    if "type" in schema and not isinstance(valeur, TYPES[schema["type"]]):
-        return [f"{chemin} : {schema['type']} attendu"]
+    types = schema.get("type", [])
+    types = [types] if isinstance(types, str) else types
+    if types and not any(isinstance(valeur, TYPES[t]) for t in types):
+        return [f"{chemin} : {'/'.join(types)} attendu"]
+    if "enum" in schema and valeur not in schema["enum"]:
+        return [f"{chemin} : {valeur!r} hors de {schema['enum']}"]
+    if "oneOf" in schema and sum(not erreurs_schema(valeur, s, chemin) for s in schema["oneOf"]) != 1:
+        return [f"{chemin} : ne correspond pas à exactement un des cas oneOf"]
     for cle in schema.get("required", []):
         if cle not in valeur:
             erreurs.append(f"{chemin} : clé {cle} manquante")
@@ -206,7 +213,7 @@ class TestParetoSchema(unittest.TestCase):
                                        self.schema))
 
     def test_pareto_json_du_depot(self):
-        fichier = RACINE / "pareto.json"
+        fichier = RACINE / "livrables" / "pareto.json"
         if not fichier.exists():
             self.skipTest("pareto.json pas encore produit (lancer main.py)")
         with open(fichier, encoding="utf-8") as f:

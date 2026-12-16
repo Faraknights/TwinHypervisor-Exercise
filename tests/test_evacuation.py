@@ -57,7 +57,7 @@ class TestEvacuation(unittest.TestCase):
         self.assertEqual(evacuation.chemins_vers_sortie(geo)["chambre"]["sortie"], "sortie_proche")
 
     def test_duplex(self):
-        geo = json.loads((RACINE / "geometry.json").read_text(encoding="utf-8"))
+        geo = json.loads((RACINE / "livrables" / "geometry.json").read_text(encoding="utf-8"))
         chemins = evacuation.chemins_vers_sortie(geo)
         niveau = {e["globalId"]: e["niveau_globalId"] for e in geo["espaces"]}
         sorties = {p["globalId"] for p in geo["portes"] if p["sortie"]}

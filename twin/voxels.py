@@ -213,6 +213,9 @@ def trouver_positions(m, geometry, triangles, grille, origine, dimensions, taill
 #Mettre tous les triangles dans des tableaux uniques et retirer les triangles verticaux
 def preparer_triangles_pour_rayons(triangles):
     ids = list(triangles)
+    if not ids:   # maquette sans élément lu : aucun rayon ne touche rien
+        vide = np.empty((0, 3))
+        return vide, vide, vide, np.empty(0), np.empty(0, dtype=int)
     tous = np.concatenate([triangles[i] for i in ids])
     objet_du_triangle = np.concatenate([np.full(len(triangles[i]), i) for i in ids])
 

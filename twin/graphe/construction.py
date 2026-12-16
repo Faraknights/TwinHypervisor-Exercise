@@ -2,7 +2,8 @@
 
 Le graphe est construit en plusieurs étapes, chacune dans son module :
   1. structure du bâtiment, depuis geometry.json (ce fichier) : niveaux, espaces, portes, liaisons, distances
-  2. éléments relus dans l'IFC (elements_ifc.py)              : escaliers, équipements SSI
+  2. éléments relus dans l'IFC (elements_ifc.py)              : escaliers, équipements SSI, largeur des
+                                                                portes, surface GSA des espaces
   3. observations du scénario (observations.py)               : capteurs IoT, observations SOSA, état initial
   4. paramètres personnels (ce fichier)                       : nœud ssi:Parameters (F4, F5)
 Le déploiement SSI du M4 (F3 à F6) est ajouté ensuite au même graphe, par deploiement.py (M4.4),
@@ -36,6 +37,11 @@ def ajouter_espaces(g, geo):
         g.add((e, RDF.type, BOT.Space))
         g.add((e, SSI.ifcGlobalId, Literal(espace["globalId"])))
         g.add((e, RDFS.label, Literal(f"{espace['nom']} – {espace.get('type') or ''}".strip(" –"))))
+        # Les deux attributs IFC aussi séparément : Name identifie l'espace, LongName décrit le type de pièce
+        if espace["nom"]:
+            g.add((e, SSI.ifcName, Literal(espace["nom"])))
+        if espace.get("type"):
+            g.add((e, SSI.ifcLongName, Literal(espace["type"])))
         g.add((e, SSI.area, decimal(espace["surface_m2"])))
         g.add((e, SSI.occupiable, Literal(espace["occupable"])))
         if espace["niveau_globalId"]:   # F1 : exactement un niveau
@@ -92,6 +98,7 @@ def construire_graphe(geo, m, chemin_observations, parametres):
 
     bilan["escaliers"] = elements_ifc.ajouter_escaliers(g, m, geo)
     bilan["equipements_ifc"], bilan["equipements_non_places"] = elements_ifc.ajouter_equipements_ifc(g, m, geo)
+    bilan["portes_avec_largeur"], bilan["espaces_avec_surface_gsa"] = elements_ifc.ajouter_dimensions(g, m, geo)
 
     lignes = observations.lire(chemin_observations)
     bilan["observations"], bilan["espaces_inconnus"] = observations.ajouter_observations(g, geo, lignes)

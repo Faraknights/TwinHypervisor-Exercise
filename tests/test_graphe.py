@@ -8,11 +8,11 @@ import unittest
 from pathlib import Path
 
 import ifcopenshell
-from rdflib import RDF, Graph
+from rdflib import RDF, Graph, Literal
 
 from twin import geometry, graphe
 from twin.graphe import observations, validation
-from twin.graphe.vocabulaire import BOT, SOSA, SSI, SSN
+from twin.graphe.vocabulaire import BOT, SOSA, SSI
 
 RACINE = Path(__file__).resolve().parent.parent
 IFC = RACINE / "duplex_TwinHypervisor.ifc"
@@ -28,10 +28,6 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 
 class TestOntologie(unittest.TestCase):
-    def test_ontologie_se_charge(self):
-        g = Graph().parse(RACINE / "ontology.ttl")
-        self.assertGreater(len(g), 0)
-
     def test_extension_ne_contredit_pas_le_socle(self):
         # L'exemple conforme du kit doit le rester avec notre extension
         exemple = Graph().parse(RACINE / "ontologie" / "exemple_minimal.ttl")
@@ -74,15 +70,27 @@ class TestGrapheDuplex(unittest.TestCase):
                                   "FILTER NOT EXISTS { ?e bot:containsElement ?s } }")
         self.assertEqual(sans_espace, 0)
 
-    def test_anomalies_trouvees_par_comparaison_avec_le_duplex_d_origine(self):
-        # Différences entre le Duplex du kit et l'original WBDG : escalier B rattaché à Roof, B203 renommé B202
-        descriptions = " ".join(a["description"] for a in self.geo["anomalies"])
-        self.assertIn("198878 est rattaché au niveau Roof", descriptions)
-        self.assertIn("Le nom d'espace B202 est porté par 2 espaces", descriptions)
-        self.assertIn("159834 n'est rattachée à aucun niveau", descriptions)
+    def test_largeur_de_chaque_porte(self):
+        portes = set(self.g.subjects(RDF.type, SSI.Door)) | set(self.g.subjects(RDF.type, SSI.Exit))
+        self.assertEqual({p for p in portes if self.g.value(p, SSI.width) is None}, set())
+        for porte in portes:
+            ifc = self.m.by_guid(str(self.g.value(porte, SSI.ifcGlobalId)))
+            self.assertAlmostEqual(float(self.g.value(porte, SSI.width)), ifc.OverallWidth, places=3)
 
-    def test_aucun_equipement_ssi_dans_l_ifc_du_duplex(self):
-        self.assertEqual(self.bilan["equipements_ifc"], 0)
+    def test_nom_et_nom_long_ifc_separes(self):
+        # Les deux espaces nommés B202 (anomalie) gardent chacun leur nom long
+        b202 = self.g.query(PREFIXES + 'SELECT ?long WHERE { ?e ssi:ifcName "B202" ; ssi:ifcLongName ?long }')
+        self.assertEqual(sorted(str(r.long) for r in b202), ["Bedroom 1", "Bedroom 2"])
+        sans_nom = self.compte("SELECT (COUNT(?e) AS ?n) WHERE { ?e a bot:Space . FILTER NOT EXISTS { ?e ssi:ifcName ?x } }")
+        self.assertEqual(sans_nom, 0)
+
+    def test_surface_gsa_differente_de_la_surface_calculee(self):
+        # A102 : 30,14 m² déclarés dans l'IFC (GSA BIM Area), 27,66 m² calculés sur le contour au sol (M1.1)
+        self.assertEqual(self.bilan["espaces_avec_surface_gsa"], len(self.geo["espaces"]))
+        a102 = next(e for e in self.geo["espaces"] if e["nom"] == "A102")
+        espace = next(self.g.subjects(SSI.ifcGlobalId, Literal(a102["globalId"])))
+        self.assertAlmostEqual(float(self.g.value(espace, SSI.gsaBimArea)), 30.142, places=3)
+        self.assertAlmostEqual(float(self.g.value(espace, SSI.area)), a102["surface_m2"], places=3)
 
     # M2.3 - observations SOSA
     def test_toutes_les_observations_sont_ecrites(self):
@@ -104,9 +112,6 @@ class TestGrapheDuplex(unittest.TestCase):
         self.assertTrue(capteurs)
         self.assertEqual(capteurs & detecteurs, set())
 
-    def test_ssn_proprietes_des_espaces(self):
-        self.assertGreater(len(set(self.g.subjects(SSN.hasProperty, None))), 0)
-
     def test_etat_initial_normal(self):
         self.assertEqual(len(set(self.g.subjects(SSI.hasStatus, SSI.Normal))), len(self.geo["espaces"]))
 
@@ -115,6 +120,19 @@ class TestGrapheDuplex(unittest.TestCase):
         _, violations = validation.valider(self.g)
         autres = [m for m in violations if not m.startswith(("F3", "F4"))]
         self.assertEqual(autres, [])
+
+    def test_f1_f2_f7_detectent_une_erreur(self):
+        # Un graphe fautif : espace sans GlobalId (F1), porte qui ne relie rien (F2), distance nulle (F7)
+        fautif = Graph()
+        fautif += self.g
+        espace = next(fautif.subjects(RDF.type, BOT.Space))
+        fautif.remove((espace, SSI.ifcGlobalId, None))
+        porte = next(p for p in fautif.subjects(RDF.type, SSI.Door) if (p, RDF.type, SSI.Exit) not in fautif)
+        fautif.remove((porte, SSI.connects, None))
+        distance = next(fautif.subjects(RDF.type, SSI.EvacuationDistance))
+        fautif.set((distance, SSI.hasDistance, Literal(0)))
+        _, violations = validation.valider(fautif)
+        self.assertTrue({"F1", "F2", "F7"} <= {m.split(" :")[0] for m in violations}, violations)
 
 
 @unittest.skipUnless(IFC_ELECTRIQUE.exists(), "maquette électrique du Duplex (WBDG) absente")

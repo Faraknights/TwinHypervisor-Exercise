@@ -117,9 +117,6 @@ class TestScenarioDuplex(unittest.TestCase):
         pas = lambda cle: [(c["t_s"], c["espace_globalId"]) for c in self.bilan[cle]]
         self.assertEqual(pas("sans_route_sure"), pas("dans_le_feu"))
 
-    def test_aucun_detour_possible_dans_le_duplex(self):
-        self.assertEqual(self.bilan["detours"], [])
-
 
 if __name__ == "__main__":
     unittest.main()

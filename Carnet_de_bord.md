@@ -7,10 +7,17 @@ Ordinateur fixe :
 - OS : Windows 11
 - GPU : RTX5080 (même si celui-ci devrait ne pas être utilisé durant ce projet)
 
+Ordinateur portable :
+- Processeur : i7 240H
+- Ram : 32Go DDR5
+- OS : Windows 11
+- GPU : RTX5060 (Le GPU sera totalement désactivé  durant la présentation.)
+
+
 Python 3.13.5, venv
 Pour l'instant la libraire IfcOpenShell 0.9.0
 
-En LLM local je pense que j'utiliserai Ollama, avec sûrement qwen3:8b
+En LLM local je j'utilise Ollama avec le modèle Qwen3:4b
 
 ## 11/12/2026 (vendredi)
 11h-11h30 entretien
@@ -38,7 +45,7 @@ J'ai ajouté la detection des annomalies de l'iFC dont deux espaces nommés B202
 Un autre problème que j'ai est le fait que on n'est pas confirme a F3 et F4 étant donné que les equipements seront ajouté durant le M4.
 
 19h Fin du M3. Encore une fois bien aidé par l'assistant. Je dirais que mon plus gros frein pour l'instant est que ce n'est pas mon domaine d'expertise : on se retrouve plus vers de l'IoT et du networking, qui sont des domaines que je connais mais dont je ne prétends pas avoir l'expertise. Je pense avoir réussi ce module, mais l'aide de l'assistant a été plus que nécessaire.
-J'ai bien placé les différents émetteurs en fonction des emplacements disponibles indiqués par voxels.json. Les matériaux des murs sont classés en fonction des règles génériques IFC. Un problème que j'avais était qu'avec les pertes du tableau en dB/m, un seul émetteur couvrait 100 % du Duplex ; en les passant en dB/cm, je retrouve les mêmes ordres de grandeur que dans l'article. Comme dans l'article, je remarque que le jumeau améliore surtout la couverture avec peu d'appareils et que l'écart disparaît au-delà de 4 appareils (sur un bâtiment de la taille du Duplex, c'est en toute logique proportionnel, et sur un bâtiment plus grand, il faudrait plus d'appareils avant que l'écart disparaisse). J'ai aussi utilisé un visualiseur qui m'a permis de bien vérifier le bon placement des émetteurs et l'évolution des optimisations en fonction du nombre d'émetteurs.
+J'ai bien placé les différents émetteurs en fonction des emplacements disponibles indiqués par voxels.json. Les matériaux des murs sont classés en fonction des règles génériques IFC. Un problème que j'avais était qu'avec les pertes du tableau en dB/m, un seul émetteur couvrait 100 % du Duplex. en les passant en dB/cm, je retrouve les mêmes ordres de grandeur que dans l'article. Comme dans l'article, je remarque que le jumeau améliore surtout la couverture avec peu d'appareils et que l'écart disparaît au-delà de 4 appareils (sur un bâtiment de la taille du Duplex, c'est en toute logique proportionnel, et sur un bâtiment plus grand, il faudrait plus d'appareils avant que l'écart disparaisse). J'ai aussi utilisé un visualiseur qui m'a permis de bien vérifier le bon placement des émetteurs et l'évolution des optimisations en fonction du nombre d'émetteurs.
 
 ## 14/12/2026 (lundi)
 12h Je commence la journée en me rendant compte que tous les espaces sont occupable, même le toit et les palcard donc j'ai fait une petite modification pour que les salle de moins de 2m² et les espace sans liaisons ne soient plus  occupable
@@ -55,6 +62,16 @@ J'ai bien placé les différents émetteurs en fonction des emplacements disponi
 16h30 connectivité du réseau SSI avec le modèle du M3 et mu=3. Un problème me reste en tête c'est que le PREP-NSGA, l'algorithme du papier IWCMC2024, a une complexité qui augmente rapidement avec la taille du bâtiment, donc si celui de vendredi est trop gros, le M3 risque de prendre tout le temps et d'empêcher la suite. Je l'ai donc programmé pour être la dernière tâche, et pour le 4.3 je pars des appareils déjà placés, en ajoutant des relais par glouton si le réseau ne respecte pas mu. Avec le M4.4, le graphe devrait maintenant être complet et respecter les formes F3 à F6.
 
 19h30 La simulation du scénario d'incendie devrait être terminé. L'algorithme de Dijkstra pour l'évacuation était déjà développé pour les chemins du M4.1, il a donc seulement fallu le réadapter pour qu'il ignore les espaces dangereux. Ce que je trouve étonnant dans les résultats, c'est que sur ce jeu de données l'incendie bloque très vite les deux sorties du logement A (à 180 s), et comme il n'y a aucun passage vers le logement B, l'évacuation n'est plus possible pour les personnes de l'étage : il n'y a donc aucun exemple de rerouting vers une autre sortie. Les autres occupants ont pu évacuer rapidement, mais 3 personnes restent bloquées à l'étage jusqu'à la fin du scénario. Si je compare avec la pénalité de 1000 m de Pang, dans notre cas, elle aurait forcé à traverser le feu, alors que ce que je viens de coder indique seulement qu'il n'y a pas de chemin d'évacuation (et donne la consigne de rester confiné et de signaler les personnes aux secours). Une piste d'amélioration serait, quand il n'y a plus de sortie, de diriger les personnes vers la fenêtre la plus proche ou dans l'espace sûr avec une fenetre le plus éloigné de l'espace dangereux le plus proche, pour que les pompiers puissent les récupérer, plutôt que de simplement indiquer le manque d'option, ça peut être une piste d'amélioration possible. 
+
+## 16/12/2026 (mercredi)
+
+16h Pour le M6 j'ai fait le choix de plutôt me tourner vers qwen3:4b, plutôt que le 8b que je pensais utiliser initialement, parce que ça doit pouvoir tourner sur le CPU d'un ordinateur portable et chaque question fait 2 requêtes au modèle (le routeur puis l'outil, 3 si on veut une réponse rédigée), avec les 20 questions et les 4 demandes on est à 44 requêtes pour le M6, soit à peu près 2 min 20 de calcul sur CPU sur mon pc fixe, sachant que la présentation totale dure 10 minutes.
+J'ai développé 5 outils : SPARQL, qui va transformer la question en langage naturel en requête SPARQL et l'exécuter sur le graphe, scénario, qui donne l'état du bâtiment à un instant t de l'incendie, évacuation, qui reprend le Dijkstra du M5 pour donner le chemin vers une sortie en évitant les espaces dangereux, Pareto, qui lit le front du M3, et SHACL, qui vérifie si le graphe respecte les formes F1 à F8 et donne les éléments en défaut. Le modèle ne fait que choisir l'outil et traduire la question en json, c'est toujours l'outil qui calcule le résultat, jamais le modèle...
+Pour les 4 demandes de modification, le modèle traduit la demande, puis le code l'applique sur une copie du graphe et relance la validation SHACL. D1 est acceptée, D2 est refusée parce que A201 ne serait plus couvert, D3 est acceptée en transformant les détecteurs en détecteurs de chaleur au lieu de les retirer, et D4 est refusée car la route habituelle passe par A101 qui est en feu, donc c'est toujours le symbolique qui a le dernier mot et pas le modèle.
+Au final sur les 20 questions j'ai régulièrement entre 16 et 17 bonnes réponses, ce qui est je pense attendu d'un modèle de 4 milliards de paramètres, développé en si peu de temps, avec ma limite arbitraire de ne faire au maximum que 2 appels au modèle par question, ce qui limite chaque question à un seul outil. Je sais que j'ai encore une journée de développement mais je préfère me garder la journée de jeudi libre pour pouvoir me préparer pour l'entretien, sachant que je devrai aussi faire le déplacement pour l'entretien.
+
+18h J'ai fait un dernier nettoyage et tri de tous les fichiers et livrables, puis le dernier commit avant de passer au rapport, que je compte finir ce soir.
+
 
 ## Déclaration d'usage de l'IA
 J'utilise un assistant IA, plus précisement Claude Code afin de mieux comprendre les problématiques, les structures et le fonctionnement de certains concepts que je ne maîtrise pas encore, notamment ceux liés au format IFC que je découvre dans le cadre de cet exercice.

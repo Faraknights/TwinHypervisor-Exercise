@@ -1,4 +1,5 @@
-"""M2.2 – Éléments que geometry.json ne transporte pas, relus dans l'IFC : escaliers et équipements SSI.
+"""M2.2 – Éléments que geometry.json ne transporte pas, relus dans l'IFC : escaliers, équipements SSI,
+largeur des portes et surface GSA des espaces.
 
 Chaque élément est placé dans un espace de geometry.json à partir de sa position, et à un niveau
 (celui de l'IFC, corrigé par la géométrie s'ils se contredisent, cf. escalier B du Duplex).
@@ -11,7 +12,7 @@ from rdflib import RDF, RDFS, Literal
 from shapely.geometry import Point, Polygon
 
 from twin.geometry import niveau_element, position_element
-from .vocabulaire import BOT, SSI, iri
+from .vocabulaire import BOT, SSI, decimal, iri
 
 TOL_ESPACE = 0.05   # m : un point posé sur un mur compte encore pour l'espace voisin
 
@@ -127,3 +128,40 @@ def ajouter_equipements_ifc(g, m, geo):
         g.add((d, SSI.ifcGlobalId, Literal(element.GlobalId)))
         ecrits += 1
     return ecrits, non_places
+
+
+# ---------- Dimensions déclarées dans l'IFC ----------
+
+# Surface du guide BIM de la GSA. Elle diffère de ssi:area, la surface que le M1 calcule sur le contour.
+PSET_GSA, SURFACE_GSA = "GSA Space Areas", "GSA BIM Area"
+
+
+def entite(m, gid):
+    """Entité IFC d'un GlobalId, ou None (GlobalId régénéré au M1 après une anomalie F1)."""
+    try:
+        return m.by_guid(gid)
+    except RuntimeError:
+        return None
+
+
+def ajouter_dimensions(g, m, geo):
+    """Largeur des portes (attribut IFC OverallWidth) et surface GSA des espaces, quand la maquette les
+    donne, convertis en m et m². Retourne le nombre de portes et d'espaces renseignés."""
+    echelle_longueur = ifcopenshell.util.unit.calculate_unit_scale(m)
+    echelle_surface = ifcopenshell.util.unit.calculate_unit_scale(m, "AREAUNIT")
+
+    portes = 0
+    for porte in geo["portes"]:
+        largeur = getattr(entite(m, porte["globalId"]), "OverallWidth", None)
+        if porte["espaces"] and largeur:   # mêmes portes que dans le graphe (construction.ajouter_portes)
+            g.add((iri("Porte", porte["globalId"]), SSI.width, decimal(round(largeur * echelle_longueur, 3))))
+            portes += 1
+
+    espaces = 0
+    for espace in geo["espaces"]:
+        element = entite(m, espace["globalId"])
+        surface = ifcopenshell.util.element.get_pset(element, PSET_GSA, SURFACE_GSA) if element else None
+        if surface:
+            g.add((iri("Espace", espace["globalId"]), SSI.gsaBimArea, decimal(round(surface * echelle_surface, 3))))
+            espaces += 1
+    return portes, espaces
