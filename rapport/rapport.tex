@@ -1,0 +1,245 @@
+% Rapport – Exercice TwinHypervisor
+% Compilation: pdflatex rapport.tex (deux fois pour les références)
+\documentclass[conference,a4paper]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\frenchsetup{AutoSpacePunctuation=false}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\qwen}{\texttt{qwen3\string:4b}}
+
+\begin{document}
+
+\title{Du BIM au SSI neuro-symbolique:\\ une chaîne reproductible de l'IFC à l'agent sous contrôle symbolique}
+
+\author{\IEEEauthorblockN{Bastien Navarri}
+\IEEEauthorblockA{Exercice scientifique – Thèse CIFRE TwinHypervisor\\
+uGetWin / LIGM (UMR 8049), Université Gustave Eiffel}}
+
+\maketitle
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Introduction}
+
+Ce rapport détaille la chaîne de traitement qui permet de créer le jumeau géométrique d'un bâtiment à partir de sa maquette IFC. Grâce à ce jumeau, on peut ensuite placer les équipements du système de sécurité incendie (SSI), comme les caméras ou les détecteurs de fumée, et guider une évacuation dynamique pendant l'incendie. Le développement a été réparti en six modules:
+\begin{itemize}
+\item M1: jumeau géométrique
+\item M2: graphe de connaissances
+\item M3: reproduction de l'article IWCMC
+\item M4: placement des équipements SSI
+\item M5: évacuation dynamique pendant l'incendie
+\item M6: agent LLM
+\end{itemize}
+Il s'appuie sur les trois articles fournis, [IWCMC]~\cite{iwcmc}, [PIMRC]~\cite{pimrc} et [Pang]~\cite{pang}, qui m'ont servi tout au long du travail.
+
+Ce développement a dû respecter deux contraintes principales. La première est que le bâtiment IFC utilisé pendant la présentation n'est pas connu à l'avance et sera plus grand que celui de l'exercice. La chaîne doit donc fonctionner sur n'importe quelle maquette, et son temps d'exécution ne doit pas dépasser 10 minutes. La seconde est que les résultats des modules M1 à M5 doivent être reproductibles. Le module M6 reposant sur un modèle de langage, on ne peut jamais garantir une reproductibilité à 100~\%, même avec une température et une graine fixées. Toute la chaîne se lance avec une seule commande:
+
+\begin{center}
+\footnotesize\verb|python main.py batiment.ifc|\\ \verb|  --parametres p.json --observations o.csv|
+\end{center}
+
+% ---------------------------------------------------------------------------------------------------------
+\section{M1 – Jumeau géométrique}
+
+Le point de départ de la chaîne est la maquette IFC du bâtiment, qui contient tous ses éléments avec leur géométrie et leurs propriétés. Pour ce projet, c'est le Duplex, au format IFC2x3. Avant d'écrire la moindre ligne de code, je l'ai ouvert dans IFC Viewer, une extension de VS Code, pour voir concrètement avec quoi j'allais travailler (Fig.~\ref{fig:ifc_viewer}). Dans la chaîne, la maquette est lue avec IfcOpenShell.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{images/m1_ifc_viewer.png}
+\caption{Le Duplex ouvert dans l'extension IFC Viewer de VS Code}
+\label{fig:ifc_viewer}
+\end{figure}
+
+\textbf{Espaces, portes et escaliers.} Le M1 récupère les niveaux, les espaces, les portes et les escaliers, et pose les définitions qui servent dans toute la suite, sans jamais se fier à un nom. Une sortie est une porte qui ne donne que sur un seul espace, et une cage d'escalier est un espace qui contient la géométrie d'un \code{IfcStair}. Ma première version des escaliers dépendait d'une catégorie propre à Revit, et c'est sur une autre maquette trouvée en ligne que je me suis rendu compte que tout le second étage était sans issue.
+
+\textbf{Liaisons et distances.} Pour les portes, je suis la chaîne mur $\rightarrow$ ouverture $\rightarrow$ porte comme [Pang]. Pour les ouvertures libres, Pang utilise les \code{IfcVirtualElement}, mais le Duplex en IFC2x3 n'en a pas, je me suis donc servi des limites d'espaces. Chaque liaison a une distance d'évacuation dans chaque sens, depuis le point le plus défavorable de l'espace en contournant les murs. Je me suis aussi rendu compte que même le toit et les placards recevaient un détecteur, un espace n'est donc occupable que s'il fait au moins 2~m² et a au moins une liaison. Au final, le Duplex donne 21 espaces dont 18 occupables, 14 portes dont 4 sorties et 20 liaisons.
+
+\textbf{Voxels.} Pour le M3 et le M4, le bâtiment est découpé en voxels de 0,5~m et, comme dans [IWCMC], les positions des appareils sont trouvées par lancer de rayons vers les plafonds, soit 724 positions (Fig.~\ref{fig:voxels}). L'arbre géométrique d'IfcOpenShell étant trop lent ($\approx$ 25~s), je l'ai refait avec NumPy, et le visualiseur 3D m'a permis de corriger des positions placées dans les murs ou qui passaient par la trémie de l'escalier.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{images/m1_voxels_positions.png}
+\caption{Grille de voxels du Duplex et positions autorisées au plafond}
+\label{fig:voxels}
+\end{figure}
+
+\textbf{Incohérences de la maquette.} J'ai repéré 5 incohérences dans la maquette. Les 4 premières sont détectées automatiquement et documentées dans \code{geometry.json} (Tableau~\ref{tab:anomalies}). La cinquième ne l'est pas: en affichant les noms des espaces, je ne trouvais qu'un seul escalier alors que le visionneur en montrait deux, et je me suis rendu compte que l'espace nommé ``Room'' avait en fait la catégorie OmniClass \emph{13-85 21 11 Stairway}. Ce n'est pas une erreur de géométrie ou de modélisation: le \code{LongName} est un champ de texte libre, saisi à la main, et la chaîne n'est d'ailleurs pas gênée puisque la cage d'escalier est trouvée par la géométrie. Je ne vois donc pas de règle générique pour détecter ce genre d'anomalie. Une piste d'amélioration serait d'utiliser un petit modèle de langage pour comparer le \code{LongName} d'un espace à sa catégorie OmniClass, mais seulement comme avertissement, car le résultat d'un modèle n'est jamais sûr et de ne rien modifier.
+
+\begin{table}[H]
+\centering
+\caption{Incohérences détectées automatiquement dans la maquette du Duplex}
+\label{tab:anomalies}
+\small
+\begin{tabular}{p{3.6cm}p{4.0cm}}
+\toprule
+Incohérence & Traitement \\
+\midrule
+Nom B202 porté par 2 espaces & Identification par GlobalId \\
+Escalier rattaché au niveau \emph{Roof} (6~m) mais qui commence à 0~m & Niveau déduit de la géométrie (Level~1) \\
+Porte rattachée à aucun niveau & Niveau du mur qu'elle perce \\
+Limites d'une porte donnant 3 espaces au lieu de 2 & Résultat de la chaîne mur $\rightarrow$ ouverture $\rightarrow$ porte \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------------------------------------------
+\section{M2 – Graphe de connaissances}
+
+Le M2 transforme le jumeau géométrique en graphe de connaissances RDF, généré automatiquement depuis l'IFC. Comme demandé, j'ai étendu le socle fourni pour l'aligner sur des ontologies existantes plutôt que d'inventer mes propres termes: BOT~\cite{bot} pour la topologie (bâtiment, niveaux, espaces), SOSA/SSN~\cite{sosa} pour les capteurs et les observations, et SAREF~\cite{saref} pour les appareils et les grandeurs mesurées. Je n'ai ajouté un terme \code{ssi:} que quand rien d'existant ne convenait, par exemple pour les équipements de sécurité (détecteurs, caméras, déclencheurs manuels), que j'ai séparés des capteurs IoT du scénario.
+
+\textbf{Des alignements prudents.} Je n'ai aligné que les notions qui ont vraiment le même sens. Par exemple, \code{ssi:isConnectedTo} n'est pas aligné sur \code{bot:adjacentZone}: deux pièces séparées par un mur plein sont adjacentes, mais on ne peut pas passer de l'une à l'autre, et c'est bien le passage qui compte pour une évacuation. De la même façon, l'état \emph{Dangerous} d'un espace n'est pas un \code{saref:State}, qui décrit l'état d'un appareil.
+
+\textbf{Comparaison avec [Pang].} Pang reproduit la structure de BOT et de SOSA dans son propre espace de noms, son graphe n'est donc lisible que par ses propres requêtes. Il identifie aussi les éléments par leur numéro STEP, qui change à chaque export, alors que j'utilise le GlobalId IFC, qui est stable. Il n'a pas de classe porte ni sortie (ses sorties sont choisies à la main), alors que chez moi ce sont des données du graphe, ce qui permet de vérifier qu'il y a un déclencheur près de chaque sortie. Enfin, il rend un espace dangereux impraticable en remplaçant sa distance par 1\,000~m, alors que je garde la vraie distance et que le danger est un état daté de l'espace (Section~\ref{sec:m5}). En revanche, Pang a quatre niveaux de danger, que le socle réduit à deux états.
+
+\textbf{Observations et validation.} Les 4\,087 observations du scénario sont des \code{sosa:Observation} rattachées à leur capteur, à leur espace, à leur heure et à leur unité. Le graphe final compte 34\,417 triplets et respecte les 8 formes SHACL publiques (pySHACL). Au début, je me suis rendu compte que F3 et F4 ne pouvaient pas être respectées, puisque les détecteurs et les déclencheurs ne sont placés qu'au M4. La validation SHACL est donc faite à la fin de la chaîne, une fois le déploiement écrit dans le graphe.
+
+% ---------------------------------------------------------------------------------------------------------
+\section{M3 – Reproduction de l'article IWCMC 2024}
+
+Le M3 reproduit [IWCMC]~\cite{iwcmc}: placer des appareils WiFi au plafond pour couvrir le bâtiment, avec jumeau (les vrais matériaux des murs, classés par des règles IFC génériques) et sans jumeau (du placo partout). C'est le module le plus éloigné de mon domaine, et celui pour lequel l'assistant m'a le plus aidé. Comme il devient vite coûteux sur un grand bâtiment, il est lancé en dernier dans la chaîne, avec une limite de 3 minutes par scénario.
+
+\textbf{Formulation.} Le signal d'un appareil perd de la puissance avec la distance et à chaque mur traversé, selon le matériau et l'épaisseur. Un voxel est couvert si le signal reçu dépasse la sensibilité du récepteur, et il rapporte un point plus un bonus selon la qualité du signal. On cherche à maximiser ce score en minimisant le nombre d'appareils, d'où un front de Pareto. La contrainte $\mu$ impose qu'il faille couper au moins $\mu$ liaisons radio pour séparer le réseau. PREP-NSGA tourne avec les paramètres de l'article et une graine fixe.
+
+\textbf{Résultats.} Comme dans l'article, le jumeau aide surtout avec peu d'appareils (Fig.~\ref{fig:pareto}): pour $\mu=0$, +9,8 points de couverture à 1 appareil et +16,1 à 2, puis l'écart disparaît à partir de 4 appareils. Avec $\mu=3$, il faut au moins 4 appareils, et le jumeau reste nettement meilleur jusqu'à 7 (+13,7 points à 4, +17,2 à 5), car sans jumeau l'optimisation surestime les pertes. La qualité de lien va de $-57$ à $-25$~dBm, les mêmes ordres de grandeur que l'article (Fig.~\ref{fig:m3_radio}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=8.6cm, height=5.2cm, xlabel={Nombre d'appareils}, ylabel={Couverture (\%)},
+  xmin=0.5, xmax=10.5, ymin=30, ymax=102, xtick={1,...,10}, grid=major, grid style={gray!25}, legend pos=south east, legend style={font=\scriptsize}, tick label style={font=\scriptsize}, label style={font=\small}]
+\addplot[blue, thick, mark=*] coordinates {(1,44.3)(2,83.5)(3,95.2)(4,98.3)(5,98.8)(6,98.7)(7,99.5)(8,99.7)(9,99.9)(10,99.9)};
+\addplot[blue, dashed, mark=o] coordinates {(1,34.5)(2,67.4)(3,88.6)(4,98.8)(5,98.7)(6,98.6)(7,99.4)(8,99.6)(9,99.9)(10,99.9)};
+\addplot[red, thick, mark=square*] coordinates {(4,72.7)(5,83.6)(6,84.5)(7,93.8)(8,94.8)(9,99.7)(10,99.7)};
+\addplot[red, dashed, mark=square] coordinates {(4,59.0)(5,66.4)(6,68.9)(7,80.0)(8,91.7)(9,92.1)(10,97.7)};
+\legend{avec jumeau $\mu=0$, sans jumeau $\mu=0$, avec jumeau $\mu=3$, sans jumeau $\mu=3$}
+\end{axis}
+\end{tikzpicture}
+\caption{Fronts de Pareto du Duplex (\code{pareto.json}). Les solutions sans jumeau sont évaluées avec les vrais matériaux.}
+\label{fig:pareto}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{images/m3_couverture_radio.png}
+\caption{Couverture radio de la solution avec jumeau à 10 appareils pour $\mu=3$, positions des appareils et liaisons radio}
+\label{fig:m3_radio}
+\end{figure}
+
+\textbf{Écarts à l'article.} Sur la couverture, je retrouve la même forme que les Fig.~4b et~5b pour les quatre courbes: elle monte vite puis plafonne près de 100~\%, le jumeau est toujours au-dessus, et l'écart se réduit quand on ajoute des appareils. Avec $\mu=0$, les valeurs sont même très proches (44~\% avec jumeau et 35~\% sans à 1 appareil, comme dans l'article). Avec $\mu=3$, ma couverture est plus faible avec peu d'appareils (73~\% à 4 appareils contre environ 94~\%), et je trouve des solutions sans jumeau dès 4 appareils alors que l'article n'en trouve qu'à partir de 6. La qualité de lien est aussi plus faible avec peu d'appareils ($-57$~dBm à 1 appareil contre environ $-45$), mais rejoint l'article à 10 appareils.
+
+Ces écarts viennent sûrement de l'environnement. Ma grille couvre deux niveaux séparés par une dalle, alors que celle de l'article ne fait sûrement qu'un étage: avec $\mu=3$, chaque appareil doit en entendre trois autres, ils restent donc groupés et tout un niveau est moins bien couvert. Les voxels de 50~cm épaississent aussi les cloisons, et le placo représente 36~\% des obstacles contre 18~\%. Enfin, avec une seule graine, il faudrait moyenner plusieurs lancements pour conclure solidement.
+
+Certains points de l'article sont aussi ambigus, j'ai donc dû faire des choix. Par exemple, l'article donne les pertes des murs en dB/m, mais avec ce calcul un mur ne coûte presque rien et un seul appareil couvrait tout le Duplex. Je les ai donc comptées en dB par cm traversé.
+
+% ---------------------------------------------------------------------------------------------------------
+\section{M4 – Déploiement SSI}
+
+Le M4 place les équipements de sécurité incendie dans le bâtiment, en repartant des voxels et des espaces du M1.
+
+\textbf{Caméras.} Pour cette partie, j'ai repris le modèle de [PIMRC]~\cite{pimrc} en le passant en 3D (et j'ai été bien aidé par l'assistant sur la partie vision). Il fallait d'abord savoir ce que les caméras doivent voir: les chemins d'évacuation, calculés via un Dijkstra sur les distances pessimistes du M1, puis découpés en voxels à hauteur de visage (1,6~m), chacun avec son sens de marche. Cela donne 231 voxels de chemin sur le Duplex. J'ai ensuite placé les caméras avec un algorithme glouton, en essayant 8 orientations pour chaque position au plafond. Chaque voxel de chemin doit être vu de face dans chacun de ses sens de marche (\emph{full-view}, à 45° près), pour qu'on voie le visage des personnes qui évacuent. Au final, 19 caméras suffisent pour voir en \emph{full-view} 100~\% de ces voxels.
+
+\textbf{Détecteurs et déclencheurs.} Chaque espace occupable doit avoir un détecteur (rayon de 5~m). J'avais d'abord fait un glouton classique, mais je me suis rendu compte que les détecteurs n'étaient souvent pas posés de façon optimale et pouvaient rater des coins. J'ai donc modifié pour tester d'abord la position la plus centrale de la pièce, et je ne passe au glouton que si elle ne couvre pas toute la pièce. On obtient 18 détecteurs, répartis en 2 zones de détection (une par niveau), et 4 déclencheurs manuels, un à moins de 10~m de chaque sortie.
+
+\textbf{Réseau.} Pour que les 41 équipements puissent communiquer, je réutilise le modèle de propagation du M3 avec $\mu=3$. Un problème me restait en tête: PREP-NSGA devient vite très long sur un grand bâtiment, je ne l'ai donc pas relancé ici. Je pars des équipements déjà placés, et si le réseau ne respecte pas $\mu$, j'ajoute des relais par glouton. Sur le Duplex, il n'en faut aucun (il faut déjà couper 4 liaisons pour séparer le réseau). Le déploiement est écrit dans \code{devices.json} et dans le graphe, qui respecte alors les formes F3 à F6 (Fig.~\ref{fig:m4_reseau}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{images/m4_reseau_ssi.png}
+\caption{Réseau SSI du Duplex: 19 caméras (violet), 18 détecteurs de fumée (orange) et 4 déclencheurs manuels (rouge), reliés par des liaisons radio colorées selon la force du signal, du rouge (faible) au vert (fort)}
+\label{fig:m4_reseau}
+\end{figure}
+
+% ---------------------------------------------------------------------------------------------------------
+\section{M5 – Évacuation dynamique}
+\label{sec:m5}
+
+Le M5 rejoue le scénario d'incendie toutes les 10~s pendant 600~s, en suivant l'algorithme~1 de [Pang]~\cite{pang}: l'alarme se déclenche quand l'obscurcissement par les fumées dépasse 0,0328~/m, et un espace devient \emph{Dangerous} au-delà de 60~°C ou de 1\,000~ppm de CO. À chaque pas, je compare deux stratégies pour chaque espace occupé: la stratégie~1 suit la sortie la plus proche sur le plan, sans tenir compte du feu (comme le plan affiché au mur), et la stratégie~2 reprend le Dijkstra du M4 en évitant les espaces dangereux.
+
+\textbf{Résultats.} L'alarme se déclenche à 70~s dans la cuisine A103. Ce que je trouve étonnant, c'est que l'incendie bloque très vite les deux sorties du logement A (A101 et A102 deviennent dangereux à 180~s), et comme il n'y a aucun passage vers le logement B, il n'y a aucun exemple de détour vers une autre sortie: tant qu'une route sûre existe, les deux stratégies donnent la même. Les autres occupants évacuent rapidement, mais à partir de 180~s, il n'y a plus de route sûre pour A202 et A203 (86 cas sur 205), et 3 personnes restent bloquées à l'étage jusqu'à la fin du scénario.
+
+\textbf{Pénalité ou contrainte.} Avec la pénalité de 1\,000~m de Pang, Dijkstra renvoie quand même une route dans ces cas-là, de 1\,018 à 3\,008~m, qui traverse le feu. Comme demandé, j'ai remplacé cette pénalité par une contrainte dure: la forme F8 refuse toute route qui traverse un espace dangereux, et quand il n'y en a plus, le système l'indique et donne la consigne de rester confiné porte fermée et de signaler les personnes aux secours. Tout est écrit dans \code{evacuation\_dynamique.jsonl}. Je ne connais pas les recommandations officielles dans ce cas, mais avec tout un système capable d'observer l'incendie, je me dis qu'une piste d'amélioration pourrait être, quand il n'y a plus de sortie, de diriger les personnes vers l'espace sûr avec une fenêtre le plus éloigné du danger, pour que les pompiers puissent les récupérer.
+
+% ---------------------------------------------------------------------------------------------------------
+\section{M6 – Agent neuro-symbolique}
+
+Comme demandé, l'agent est piloté par un LLM open-weight exécuté localement: \qwen{} via Ollama, à température 0, sans mode de réflexion, et avec une sortie JSON imposée par un schéma. J'avais d'abord pensé utiliser le 8b, mais j'ai finalement choisi le 4b, parce que tout doit pouvoir tourner sur le CPU d'un ordinateur portable pendant une présentation de 10 minutes. Chaque question fait 2 appels au modèle (un routeur qui choisit l'outil, puis le prompt de cet outil, qui traduit la question en commande JSON), ce qui rend les temps prévisibles. Chaque appel est journalisé (prompt, réponse, durée, jetons).
+
+\textbf{Le LLM traduit, le symbolique décide.} J'ai développé 5 outils: SPARQL (la question est traduite en requête puis exécutée sur le graphe), scénario (l'état du bâtiment à un instant de l'incendie), évacuation (le Dijkstra du M5, qui évite les espaces dangereux), Pareto (lecture du front du M3) et SHACL (vérification des formes F1 à F8). Le modèle ne fait que choisir l'outil et traduire la question en JSON, c'est toujours l'outil qui calcule le résultat, jamais le modèle (Fig.~\ref{fig:agent}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{images/m6_agent.png}
+\caption{Fonctionnement de l'agent: le routeur choisit l'outil, puis le prompt de cet outil traduit la question en commande JSON (2 appels au modèle, en bleu). C'est toujours l'outil symbolique (en rose) qui calcule le résultat. La rédaction en français est optionnelle.}
+\label{fig:agent}
+\end{figure}
+
+\textbf{Questions.} Sur les 20 questions, j'obtiens régulièrement entre 16 et 17 bonnes réponses, ce qui me semble cohérent pour un modèle de 4 milliards de paramètres. Les échecs (Q03, Q09, Q11, et Q02 ou Q06 selon la machine) sont des questions qui demandent plusieurs étapes. Ce n'est pas une limite de l'architecture: c'est moi qui me suis imposé 2 appels au modèle par question, donc un seul outil, pour tenir dans une présentation de 10 minutes. Rien n'empêche d'ajouter des outils et d'en appeler plusieurs pour mieux décomposer la question, même avec un petit modèle. Un modèle plus gros réglerait sûrement aussi une partie de ces échecs, mais je voulais garder le plus petit modèle possible. Il serait d'ailleurs intéressant de tester d'autres modèles de même taille, qui seraient peut-être plus précis. Enfin, je n'ai pas voulu ajouter de règles propres à ces questions, car elles ne marcheraient pas sur un autre bâtiment. Les réponses changent aussi un peu d'une machine à l'autre, même à température 0.
+
+\textbf{Demandes de modification.} Pour chaque demande, le modèle la traduit, puis le code l'applique sur une copie du graphe et relance la validation SHACL. Les demandes sont traitées dans l'ordre, selon la politique sécurité des personnes $>$ accessibilité $>$ sobriété:
+\begin{itemize}
+\item \textbf{D1 acceptée}: le détecteur de la cuisine A103 devient un détecteur de chaleur, aucune forme n'est violée.
+\item \textbf{D2 refusée}: déplacer l'équipement du couloir A201 vers A202 laisserait A201 sans détection (F3), et la sécurité des personnes passe avant la connectivité.
+\item \textbf{D3 acceptée avec adaptation}: retirer les détecteurs du niveau 2 pendant les travaux violerait F3, je les transforme donc en détecteurs de chaleur au lieu de les retirer.
+\item \textbf{D4 refusée}: à 200~s, la route habituelle passe par A101, qui est en feu (F8). Il n'y a pas de route sûre, la consigne est donc le confinement.
+\end{itemize}
+C'est toujours le symbolique qui a le dernier mot, pas le modèle. Si le LLM se trompe dans sa traduction, le pire cas est donc un refus à tort, jamais une modification dangereuse.
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Reproductibilité et qualité logicielle}
+
+Comme demandé, toute la chaîne n'utilise que des bibliothèques libres (IfcOpenShell, NumPy, Shapely, rdflib, pySHACL, NetworkX) et un modèle local via Ollama, sans aucun LLM propriétaire par API. Une seule commande rejoue tout, de l'IFC jusqu'aux réponses de l'agent, avec une graine fixe. Le code est couvert par 149 tests automatisés sur tous les modules (avec un faux modèle pour tester l'agent sans Ollama), et les sorties sont vérifiées contre les schémas JSON imposés.
+
+J'ai développé sur un ordinateur fixe (i9-14900K, 64~Go), mais pour vérifier que tout tourne aussi sur la machine de la présentation, j'ai rejoué la chaîne complète sur mon ordinateur portable, sans GPU (Tableau~\ref{tab:temps}). Les livrables sont identiques à ceux du dépôt (même front de Pareto, mêmes décisions D1 à D4), sauf quelques réponses de l'agent: Q02 devient juste et Q06 devient fausse, car le modèle ne répond pas exactement pareil d'une machine à l'autre, même à température 0. Presque tout le temps de calcul vient de l'agent, et la chaîne complète tient en un peu plus de 4 minutes, ce qui laisse de la marge pour un bâtiment plus grand.
+
+\begin{table}[H]
+\centering
+\caption{Temps de calcul sur l'ordinateur portable de la présentation (i7 240H, 32~Go, CPU seul)}
+\label{tab:temps}
+\small
+\begin{tabular}{lr}
+\toprule
+Étape & Temps \\
+\midrule
+M1 + M2 (géométrie, graphe) & 1,8~s \\
+M1.3 voxels, M4 déploiement & 1,7~s \\
+M5 évacuation & 2,2~s \\
+SHACL et écriture du graphe & 3,8~s \\
+M3 (4 scénarios en parallèle) & 19~s (62~s CPU) \\
+M6 questions (40 appels au modèle) & 150~s \\
+M6 demandes (4 appels au modèle) & 75~s \\
+\midrule
+Total & $\approx$ 4~min~15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Usage de l'IA.} J'ai utilisé un assistant IA (Claude Code) pour mieux comprendre les concepts que je ne maîtrisais pas encore, en particulier le format IFC que je découvrais. J'ai défini les objectifs à partir de l'énoncé et des schémas imposés, choisi les méthodes et les bibliothèques, et pris les décisions de modélisation. La majorité du code a été générée par l'assistant, puis relue, testée et modifiée si besoin, et je me suis assuré de comprendre chaque partie pour pouvoir l'expliquer et la modifier.
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Conclusion}
+
+Cet exercice m'a permis de construire une chaîne complète, de la maquette IFC jusqu'à un agent qui répond sur le bâtiment. Le LLM ne fait que traduire et c'est le symbolique qui décide, donc chaque résultat est vérifiable dans le graphe ou par les formes SHACL. Cette chaîne a tout de même des limites, que je vois surtout comme des pistes pour la suite. Le M3 est déjà l'étape la plus longue de la chaîne sur le Duplex, et il deviendrait coûteux sur un grand bâtiment, il faudrait donc accélérer le calcul de couverture. Pour tenir dans une présentation de 10 minutes, j'ai limité l'agent à un seul outil par question, et la suite logique serait de lui permettre de décomposer une question en plusieurs appels.
+
+Sur un plan plus personnel, la plupart des modules abordés touchent à des domaines que je connais, mais dont je ne me prétends pas expert, notamment le BIM et la sécurité incendie. L'usage de l'IA m'a semblé indispensable car c'est la première fois que je fais face à un exercice que je n'aurais pas pu terminer dans les délais sans elle, et ça me montre à quel point l'IA avance, ce qui me motive d'autant plus pour une thèse sur l'IA agentique. Malgré cela, je me suis toujours efforcé de bien comprendre les enjeux de chaque partie et la façon dont chaque étape a été résolue, en gardant en tête que si cette candidature aboutit, chacun des points abordés dans ce sujet me servira plus tard pendant la thèse.
+
+\begin{thebibliography}{9}
+\bibitem{iwcmc} A. Chambon, A. Sahli, A. Rachedi, A. Mebarki, ``Analyzing the Integration of 3D Building Digital Twins for Optimal IoT Networks Deployment'', \emph{IEEE IWCMC}, 2024.
+\bibitem{pimrc} A. Chambon, A. Rachedi, A. Sahli, A. Mebarki, ``Optimal Visual Coverage for Wireless Camera Sensor Networks using Evacuation Plan'', \emph{IEEE PIMRC}, 2023.
+\bibitem{pang} B. Pang \emph{et al.}, ``A Semantic Approach to Dynamic Path Planning for Fire Evacuation through BIM and IoT Data Integration'', \emph{Advances in Civil Engineering}, 2024.
+\bibitem{bot} M. H. Rasmussen \emph{et al.}, ``BOT: the Building Topology Ontology of the W3C Linked Building Data group'', \emph{Semantic Web}, 2021.
+\bibitem{sosa} W3C, ``Semantic Sensor Network Ontology (SOSA/SSN)'', Recommandation W3C, 2017.
+\bibitem{saref} ETSI, ``SAREF: Smart Applications REFerence ontology'', ETSI TS 103 264.
+\end{thebibliography}
+
+\end{document}
